@@ -37,6 +37,21 @@
       width: 13.8
       thickness: 1.5
 
+    - title: The Cost of Discipleship
+      author: Dietrich Bonhoeffer
+      year: 1937        # first published in German as Nachfolge
+      height: 21.5      # estimated
+      width: 14
+      thickness: 2.4
+
+    - title: Life Together
+      author: Dietrich Bonhoeffer
+      year: 1939        # first published in German as Gemeinsames Leben
+      height: 20.2      # estimated
+      width: 13.5
+      thickness: 1.5
+      pale: true
+
     - title: Hit Hard
       author: Pat & Tammy McLeod
       year: 2019
@@ -85,6 +100,13 @@
       height: 21        # first English edition, Beacon Press, 1959 (8 in); no height found for the 1946 one
       width: 13.5
       thickness: 1.7
+
+    - title: Escape from Freedom
+      author: Erich Fromm
+      year: 1941
+      height: 21        # Farrar & Rinehart hardcover, 1941; size estimated
+      width: 14
+      thickness: 2.6
 
     - title: The Art of Loving
       author: Erich Fromm
