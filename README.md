@@ -9,7 +9,6 @@ A Jekyll site that GitHub Pages builds by itself.
 
 ## Add content
 
-- **Writing:** add a file to `_posts` named like `2026-12-30-my-post.md`. Copy the top of `_drafts/template.md`, then write below it in Markdown.
 - **Reviews:** add a file to `_reviews` named like `my-review.md`. Copy the top of `_drafts/review-template.md`, set the title and date, then write below it.
 - **Projects:** on a public repository's page, click the gear beside About and add the topic `portfolio`. It shows with its name and description. Remove the topic to hide it.
 - **Books, music, movies and shows, mobile games, board games, notable figures, snippets:** edit the matching file in `_data`. Each one starts with a short note on its format.

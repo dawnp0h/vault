@@ -48,8 +48,8 @@ section h2, section p { margin: 0; font-size: 17px; }
 section h2 small { display: block; margin-top: 2px; font-size: inherit; font-weight: 400; color: var(--quiet); }
 section ul { list-style: none; margin: 0; padding: 0; }
 section li + li { margin-top: 14px; }
-#writing li, #reviews li { display: flex; justify-content: space-between; gap: 24px; }
-#writing time, #reviews time { flex: none; }
+#reviews li { display: flex; justify-content: space-between; gap: 24px; }
+#reviews time { flex: none; }
 
 /* The small map beside an opened snippet picture */
 .map { position: relative; }

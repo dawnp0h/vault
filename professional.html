@@ -71,19 +71,6 @@ permalink: /professional/
 {% endif %}
 </section>
 
-<section id="writing">
-<h2>Writing</h2>
-{% if site.posts.size > 0 %}
-<ul data-rows="2">
-{% for post in site.posts %}
-<li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a> <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %b %Y" }}</time></li>
-{% endfor %}
-</ul>
-{% else %}
-<p class="empty">Nothing here yet.</p>
-{% endif %}
-</section>
-
 {% if site.data.figures.size > 0 %}
 <section id="notable-figures">
 <h2>Notable Figures</h2>

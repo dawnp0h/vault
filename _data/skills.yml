@@ -14,7 +14,7 @@
 - title: Systematic Review
   groups:
     - label: Submission platform
-      tools: PROSPERO, Open Science Framework
+      tools: PROSPERO (Systematic Reviews), Open Science Framework (Scoping Reviews)
     - label: Protocol submission
       tools: BMC Systematic Reviews, JBI Evidence Synthesis
     - label: Selection phase platform
