@@ -32,6 +32,20 @@
     - label: Software
       tools: ArcGIS Pro
 - title: Grey Literature Writing
+  groups:
+    - label: Aim
+      tools: To stimulate health policy
+    - label: Selected work
+      stacked: true      # one link under another, for long titles
+      links:
+        - text: "Beyond Safe Surgery: Empowering Dignity, Alleviating Fear"
+          url: https://us3.campaign-archive.com/?u=ac18cebbc07fb8dddfda78176&id=60b394921c
+        - text: "Indonesia’s Efforts to Lead Cervical Cancer Elimination"
+          url: https://www.thinkglobalhealth.org/article/indonesias-efforts-to-lead-cervical-cancer-elimination
+        - text: "The Politics of Global Surgery: A Panel Discussion with Policy Experts on Advancing the Field Amid Persistent Challenges"
+          url: https://doi.org/10.52648/JoGS.1253
+        - text: "The Global OR – An Introduction to Global Surgery"
+          url: https://nexbiohealth.org/the-global-or-an-introduction-to-global-surgery/
 - title: Virtual Event Coordination
   groups:
     - label: Platform
