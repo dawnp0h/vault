@@ -1,7 +1,13 @@
-# Skills on the Professional page, with the tools for each one underneath.
+# Skills on the Professional page. tools: one line underneath. groups: labelled lines underneath instead.
 - title: Website Building
   tools: GitHub
 - title: Systematic Review
-  tools: PROSPERO, using Covidence and Rayyan
+  groups:
+    - label: Submission platform
+      tools: PROSPERO, Open Science Framework
+    - label: Protocol submission
+      tools: BMC, JBI Evidence Synthesis
+    - label: Selection phase platform
+      tools: Covidence, Rayyan
 - title: Artificial Intelligence
   tools: Using Claude

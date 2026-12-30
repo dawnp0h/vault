@@ -62,7 +62,9 @@ permalink: /professional/
 <ul class="papers skills">
 {% for skill in site.data.skills %}
 <li><b>{{ skill.title | escape }}</b>
-<p>{{ skill.tools | escape }}</p></li>
+{% if skill.tools %}<p>{{ skill.tools | escape }}</p>{% endif %}
+{% for group in skill.groups %}<p><span>{{ group.label | escape }}</span> {{ group.tools | escape }}</p>
+{% endfor %}</li>
 {% endfor %}
 </ul>
 {% else %}

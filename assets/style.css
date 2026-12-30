@@ -376,6 +376,8 @@ section .papers li + li { margin-top: 36px; }
 .papers strong { font-weight: 600; color: var(--ink); }
 section .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 section .skills li + li { margin-top: 0; }
+.skills p + p { margin-top: 12px; }
+.skills span { display: block; color: var(--ink); }
 @media (max-width: 860px) { section .skills { grid-template-columns: 1fr; } }
 .papers a { display: inline-block; margin-top: 8px; padding-bottom: 1px; border-bottom: 1px solid currentColor; font-size: 15px; line-height: 1.4; color: var(--quiet); text-decoration: none; }
 .papers a:hover { color: var(--link); }
