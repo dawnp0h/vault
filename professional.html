@@ -59,13 +59,15 @@ permalink: /professional/
 <section id="skills">
 <h2>Skills</h2>
 {% if site.data.skills.size > 0 %}
-<ul class="papers skills">
+<div>
+<ul class="papers skills" data-rows="1" data-least="2">
 {% for skill in site.data.skills %}
 <li><b>{{ skill.title | escape }}</b>
 {% for group in skill.groups %}<p{% if group.stacked %} class="stacked"{% endif %}><span>{{ group.label | escape }}</span> {{ group.tools | escape }}{% for link in group.links %}{% assign start = link.url | slice: 0 %}<a href="{% if start == '/' %}{{ link.url | relative_url }}{% else %}{{ link.url | escape }}{% endif %}">{{ link.text | escape }}</a>{% unless forloop.last or group.stacked %}, {% endunless %}{% endfor %}</p>
 {% endfor %}</li>
 {% endfor %}
 </ul>
+</div>
 {% else %}
 <p class="empty">Nothing here yet.</p>
 {% endif %}

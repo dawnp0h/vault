@@ -25,7 +25,9 @@ document.querySelectorAll('[data-rows]').forEach(function (list) {
     items.forEach(function (e) { e.classList.remove('peek', 'gone'); });
     var tops = items.map(function (e) { return e.offsetTop; });
     var rows = tops.filter(function (t, i) { return tops.indexOf(t) === i; });
-    var shown = Number(list.dataset.rows);
+    // data-least: never fewer items than this, for when only one fits in a row
+    var least = items[Number(list.dataset.least || 1) - 1];
+    var shown = Math.max(Number(list.dataset.rows), least ? rows.indexOf(least.offsetTop) + 1 : 0);
     items.forEach(function (e, i) {
       var row = rows.indexOf(tops[i]);
       e.inert = folded && row >= shown;
