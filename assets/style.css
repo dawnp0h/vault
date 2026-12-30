@@ -293,10 +293,11 @@ section .wanted { padding-bottom: 32px; }
 section .figures li + li { margin-top: 0; }
 .figures li { position: relative; outline: none; transition: opacity .3s ease; }
 .figures svg { display: block; width: 100%; height: auto; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: opacity .25s ease; }
-.figures div { position: absolute; top: 50%; left: 0; right: 0; transform: translateY(-50%); display: flex; flex-direction: column; padding: 14px 6px; color: #fff; font-size: 15px; line-height: 1.4; text-align: center; text-wrap: balance; opacity: 0; transition: opacity .25s ease; }
-.figures div::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 16px; background: rgb(8 9 13 / .76); filter: blur(9px); }
+.figures div { position: absolute; z-index: 2; top: 50%; left: 0; right: 0; transform: translateY(-50%); display: flex; flex-direction: column; padding: 14px 6px; color: #fff; font-size: 15px; line-height: 1.4; text-align: center; text-wrap: balance; opacity: 0; transition: opacity .25s ease; }
+.figures li::before { content: ""; position: absolute; z-index: 1; inset: -6px; border-radius: 14px; background: rgb(8 9 13 / .76); filter: blur(6px); opacity: 0; transition: opacity .25s ease; }
+.figures li:is(:hover, :focus)::before { opacity: 1; }
 .figures li:is(:hover, :focus) div { opacity: 1; }
-.figures li:is(:hover, :focus) svg { opacity: .4; }
+.figures li:is(:hover, :focus) svg { opacity: .7; }
 .figures li:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
 .figures b { font-size: 19px; font-weight: 600; line-height: 1.25; }
 .figures span + span { margin-top: 8px; }
@@ -312,10 +313,11 @@ section .figures li + li { margin-top: 0; }
   .figures span + span { margin-top: 4px; }
 }
 @media (max-width: 370px) {
+  .figures li::before { inset: -14px -4px; }
   .figures div { font-size: 10px; line-height: 1.2; }
   .figures b { font-size: 12px; }
 }
-@media (prefers-reduced-motion: reduce) { .figures :is(li, svg, div) { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .figures :is(li, svg, div), .figures li::before { transition: none; } }
 
 /* Mobile games: app icons, as on a phone's home screen */
 .apps { display: flex; flex-wrap: wrap; gap: 28px 20px; }
