@@ -7,6 +7,11 @@
   map: boston
   x: 56.8
   y: 52.8
+- place: New York
+  label: New York, United States
+  map: newyork
+  x: 54.1
+  y: 53.4
 - place: Bangor
   label: Bangor, United Kingdom
   map: bangor
