@@ -27,21 +27,21 @@ permalink: /personal/
 {% endif %}
 </section>
 
-<section id="reviews">
-<h2>Reviews</h2>
-<div>
 {% if site.reviews.size > 0 %}
+<section id="reviews" class="review">
+<h2>Reviews</h2>
 {% assign reviews = site.reviews | sort: "date" | reverse %}
 <ul>
 {% for review in reviews %}
 <li><a href="{{ review.url | relative_url }}">{{ review.title | escape }}</a> <time datetime="{{ review.date | date_to_xmlschema }}">{{ review.date | date: "%-d %b %Y" }}</time></li>
 {% endfor %}
 </ul>
-{% elsif site.data.books == nil and site.data.screen == nil and site.data.music == nil and site.data.games == nil %}
-<p class="empty">Nothing here yet.</p>
+</section>
 {% endif %}
 {% if site.data.books.size > 0 %}
-<h3>Books</h3>
+<section id="books" class="review">
+<h2>Reviews <small>Books</small></h2>
+<div>
 {% for shelf in site.data.books %}
 {% assign sorted = shelf.books | sort: "height" | reverse %}
 {% assign want = sorted | where: "want", true %}
@@ -60,9 +60,14 @@ permalink: /personal/
 {% endfor %}
 </ul>
 {% endfor %}
+</div>
+</section>
 {% endif %}
+
 {% if site.data.music.size > 0 %}
-<h3>Music</h3>
+<section id="music" class="review">
+<h2>Reviews <small>Music</small></h2>
+<div>
 <div class="music">
 {% for group in site.data.music %}
 <div class="genre">
@@ -83,8 +88,14 @@ permalink: /personal/
 </div>
 {% endfor %}
 </div>
+</div>
+</section>
 {% endif %}
+
 {% if site.data.screen.size > 0 %}
+<section id="filmography" class="review">
+<h2>Reviews <small>Filmography</small></h2>
+<div>
 <div class="stream">
 {% for group in site.data.screen %}
 <h3>{{ group.heading | escape }}</h3>
@@ -95,19 +106,22 @@ permalink: /personal/
 </ul>
 {% endfor %}
 </div>
+</div>
+</section>
 {% endif %}
+
 {% if site.data.games.size > 0 %}
-<h3>Mobile games</h3>
+<section id="mobile-games" class="review">
+<h2>Reviews <small>Mobile Games</small></h2>
+<div>
 <ul class="apps">
 {% for game in site.data.games %}
 <li><i aria-hidden="true">{{ game.icon | escape }}</i><b>{{ game.title | escape }}</b></li>
 {% endfor %}
 </ul>
-{% endif %}
 </div>
 </section>
-
-
+{% endif %}
 <dialog id="polaroid" aria-label="Picture">
 <button class="shut" type="button" aria-label="Close picture">&times;</button>
 <div></div>

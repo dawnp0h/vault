@@ -45,9 +45,10 @@ header nav a:hover { color: var(--link); }
 /* Section names sit in the margin, content beside them */
 section { display: grid; grid-template-columns: 200px 1fr; padding: 28px 0 72px; border-top: 1px solid var(--line); }
 section h2, section p { margin: 0; font-size: 17px; }
+section h2 small { display: block; margin-top: 2px; font-size: inherit; font-weight: 400; color: var(--quiet); }
 section ul { list-style: none; margin: 0; padding: 0; }
 section li + li { margin-top: 14px; }
-#writing li, #reviews ul:not(.shelf, .stack, .row, .apps) > li { display: flex; justify-content: space-between; gap: 24px; }
+#writing li, #reviews li { display: flex; justify-content: space-between; gap: 24px; }
 #writing time, #reviews time { flex: none; }
 
 /* The small map beside an opened snippet picture */
@@ -258,7 +259,11 @@ section .wanted { padding-bottom: 32px; }
 .painted::before { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(rgb(0 0 0 / .1), rgb(0 0 0 / .68) 48%, rgb(0 0 0 / .85)); }
 .painted :is(b, time) { position: relative; z-index: 1; text-shadow: 0 0 5px rgb(0 0 0 / .8), 0 1px 2px rgb(0 0 0 / .7); }
 .painted time { opacity: .9; }
-@media (prefers-reduced-motion: reduce) { .row li { transition: none; } }
+/* pointing at it clears the shade and the words, so the whole painting shows */
+.painted::before, .painted :is(b, time) { transition: opacity .25s ease; }
+.row .painted:is(:hover, :focus-visible) { transform: scale(1.25); }
+.painted:is(:hover, :focus-visible)::before, .painted:is(:hover, :focus-visible) :is(b, time) { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .row li, .painted::before, .painted :is(b, time) { transition: none; } }
 
 /* Mobile games: app icons, as on a phone's home screen */
 .apps { display: flex; flex-wrap: wrap; gap: 28px 20px; }
@@ -273,7 +278,7 @@ section .apps li + li { margin-top: 0; }
 .spine, .edge, .apps li { transition: opacity .3s ease; }
 .row li { transition: transform .25s ease, background-color .25s, color .25s, opacity .3s ease; }
 @media (hover: hover) {
-  #reviews:has(.shelf li:hover) .shelf li:not(:hover) .spine,
+  #books:has(.shelf li:hover) .shelf li:not(:hover) .spine,
   .music:has(.stack li:hover) .stack li:not(:hover) .edge,
   .stream:has(.row li:hover) .row li:not(:hover),
   .apps:has(li:hover) li:not(:hover) { opacity: .25; }

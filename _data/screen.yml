@@ -20,6 +20,15 @@
     - title: Last Christmas
       year: 2019
       picture: last-christmas.webp
+    - title: Casablanca
+      year: 1942
+      picture: casablanca.webp
+    - title: Les Misérables
+      year: 2012
+      picture: les-miserables.webp
+
+- heading: Film series
+  items:
     - title: The Twilight Saga
       year: 2008–2012
       picture: twilight.webp
