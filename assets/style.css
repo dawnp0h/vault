@@ -35,7 +35,7 @@ header nav a:hover { color: var(--link); }
 
 /* Landing page: two square paintings side by side, each with its name and sections below */
 .doors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
-.doors a { display: block; text-decoration: none; transition: opacity .3s ease; }
+.doors a { display: block; text-align: center; text-wrap: balance; text-decoration: none; transition: opacity .3s ease; }
 .doors img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; margin-bottom: 20px; transition: transform .3s ease; }
 .doors b { display: block; margin-bottom: 6px; font-size: 36px; line-height: 1.1; font-weight: 600; }
 .doors span { color: var(--quiet); }
@@ -379,6 +379,9 @@ section .papers li + li { margin-top: 36px; }
 /* folded: the first two, then the next one fading into the page */
 .papers.folded li:nth-child(3) { max-height: 120px; overflow: hidden; opacity: .6; mask: linear-gradient(#000 25%, transparent); }
 .papers.folded li:nth-child(n+4) { display: none; }
+/* Publications keep only the first */
+#paper-list.folded li:nth-child(2) { max-height: 120px; overflow: hidden; opacity: .6; mask: linear-gradient(#000 25%, transparent); }
+#paper-list.folded li:nth-child(n+3) { display: none; }
 #awards .folded li:nth-child(3) { max-height: 76px; }
 #awards li + li { margin-top: 28px; }
 .papers b { display: block; margin-bottom: 6px; font-weight: 600; line-height: 1.4; text-wrap: pretty; }

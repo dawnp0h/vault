@@ -32,17 +32,17 @@ permalink: /professional/
 </div>
 </div>
 <div>
-<ul class="papers{% if site.data.publications.size > 2 %} folded{% endif %}" id="paper-list" data-shown="2">
+<ul class="papers{% if site.data.publications.size > 1 %} folded{% endif %}" id="paper-list" data-shown="1">
 {% for paper in site.data.publications %}
-<li{% if forloop.index > 2 %} inert{% endif %}><b>{{ paper.title | escape }}</b>
+<li{% if forloop.index > 1 %} inert{% endif %}><b>{{ paper.title | escape }}</b>
 <p>{{ paper.authors | escape | replace: "Dawn Celine Siaw Chern Poh", "<strong>Dawn Celine Siaw Chern Poh</strong>" }}</p>
 <p><i>{{ paper.journal | escape }}</i>, {{ paper.details | escape }}</p>
 <a href="{{ paper.link | escape }}" target="_blank" rel="noopener" aria-label="View full-text: {{ paper.title | escape }}">View full-text <span aria-hidden="true">→</span></a>
 <div class="tags">{% for tag in paper.tags %}<button class="tag" type="button" aria-pressed="false">{{ tag | escape }}</button>{% endfor %}</div></li>
 {% endfor %}
 </ul>
-{% if site.data.publications.size > 2 %}<button class="more" type="button" aria-expanded="false" aria-controls="paper-list">See more</button>
-<noscript><style>.papers.folded li:nth-child(n) { display: block; max-height: none; opacity: 1; mask: none; } #publications .more { display: none; }</style></noscript>{% endif %}
+{% if site.data.publications.size > 1 %}<button class="more" type="button" aria-expanded="false" aria-controls="paper-list">See more</button>
+<noscript><style>#paper-list.folded li:nth-child(n) { display: block; max-height: none; opacity: 1; mask: none; } #publications .more { display: none; }</style></noscript>{% endif %}
 </div>
 </section>
 {% endif %}
