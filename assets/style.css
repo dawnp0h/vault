@@ -4,6 +4,7 @@
   --ink: light-dark(#15171c, #eceef2);
   --quiet: light-dark(#666b76, #9aa0ad);
   --line: light-dark(#dfe1e6, #343842);
+  --land: light-dark(#e8eaed, #272b33);
   --link: light-dark(#1f3bd6, #9db0ff);
 }
 * { box-sizing: border-box; min-width: 0; }
@@ -27,13 +28,160 @@ header { display: flex; justify-content: space-between; align-items: baseline; g
 .name { font-size: 22px; text-decoration: none; }
 .intro { max-width: 24em; margin: 0 0 80px; font-size: 28px; line-height: 1.35; }
 
-/* Home: section names sit in the margin, content beside them */
+header nav { display: flex; gap: 24px; }
+header nav a { color: var(--quiet); text-decoration: none; }
+header nav a[aria-current] { color: var(--ink); }
+header nav a:hover { color: var(--link); }
+
+/* Landing page: two large links */
+.doors a { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 24px; padding: 36px 0; border-top: 1px solid var(--line); text-decoration: none; }
+.doors a:last-child { border-bottom: 1px solid var(--line); }
+.doors b { font-size: 44px; line-height: 1.1; font-weight: 600; transition: transform .25s ease; }
+.doors span { color: var(--quiet); }
+.doors a:hover { color: inherit; }
+.doors a:is(:hover, :focus-visible) b { transform: translateX(12px); }
+@media (prefers-reduced-motion: reduce) { .doors b { transition: none; } }
+
+/* Section names sit in the margin, content beside them */
 section { display: grid; grid-template-columns: 200px 1fr; padding: 28px 0 72px; border-top: 1px solid var(--line); }
 section h2, section p { margin: 0; font-size: 17px; }
 section ul { list-style: none; margin: 0; padding: 0; }
 section li + li { margin-top: 14px; }
-#writing li, #reviews li { display: flex; justify-content: space-between; gap: 24px; }
+#writing li, #reviews ul:not(.shelf, .stack, .row) > li { display: flex; justify-content: space-between; gap: 24px; }
 #writing time, #reviews time { flex: none; }
+
+/* Travel: a small map for each place, with a dot and a note */
+#travel li + li { margin-top: 48px; }
+.where { display: flex; justify-content: space-between; gap: 24px; margin-bottom: 10px; }
+.where b { font-weight: 400; }
+.where span { color: var(--quiet); text-align: right; }
+.map { position: relative; overflow: hidden; }
+.map svg { display: block; width: 100%; height: auto; stroke-linejoin: round; }
+.map .land { fill: var(--land); stroke: var(--bg); stroke-width: 1.5; }
+.map .own { fill: var(--bg); stroke: var(--ink); stroke-width: 1.6; vector-effect: non-scaling-stroke; }
+.nation { position: absolute; transform: translate(-50%, -50%); font-size: 12px; line-height: 1.2; color: var(--quiet); white-space: nowrap; }
+.map .line { position: absolute; inset: 0; height: 100%; stroke: var(--ink); stroke-width: 1.25; }
+.line line { vector-effect: non-scaling-stroke; }
+.dot { position: absolute; width: 10px; height: 10px; margin: -5px; border-radius: 50%; background: var(--ink); }
+#travel .pin { position: absolute; padding: 7px 12px; transform: translateY(-50%); background: var(--bg); color: var(--ink); border: 1.5px solid var(--ink); border-radius: 3px; font-size: 15px; line-height: 1.3; }
+#travel .pin.right { margin-right: 8px; }
+#travel .pin.left { margin-left: 8px; }
+#travel .pin.top { width: max-content; transform: translate(-50%, -100%); text-align: center; }
+.pin b { display: block; font-weight: 600; }
+.pin span { display: block; font-size: 13px; }
+#travel .credit { margin-top: 14px; font-size: 13px; color: var(--quiet); }
+
+#snippets li { max-width: 34em; }
+#snippets li + li { margin-top: 28px; }
+#snippets li p { font-size: 15px; }
+
+/* Bookshelf: --h, --w and --t are the printed book's size in cm, drawn at 13px per cm */
+section h3 { margin: 0 0 14px; font-size: 17px; font-weight: 400; color: var(--quiet); }
+section h4 { margin: 0; font-size: 15px; font-weight: 400; }
+section .shelf + h4 { margin-top: 40px; }
+ul + h3, .music + h3 { margin-top: 56px; }
+.shelf { --cm: 13px; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 56px 3px; margin: 0; padding: 40px 12px 3px; overflow-x: clip; }
+/* each book carries the shelf line under it, so a full shelf can run on to a second one */
+.shelf li::after { content: ""; position: absolute; top: 100%; left: -12px; width: 100vw; height: 3px; background: var(--ink); }
+.shelf li { position: relative; flex: none; width: calc(var(--t) * 21px); height: calc(var(--h) * var(--cm)); margin: 0; perspective: 1100px; cursor: grab; outline: none; }
+.shelf li + li { margin-top: 0; }
+.book { position: absolute; inset: 0; pointer-events: none; transform-style: preserve-3d; transform-origin: 50% 100%; transition: transform .45s cubic-bezier(.2, .8, .3, 1); }
+.spine, .cover, .pages { position: absolute; background: var(--ink); color: var(--bg); border: 1px solid var(--ink); }
+.pale .spine, .pale .cover { background: var(--bg); color: var(--ink); }
+.spine { inset: 0; display: flex; justify-content: space-between; align-items: center; padding: 12px 0; writing-mode: vertical-rl; gap: 6px; font-size: 12.5px; line-height: 1; white-space: nowrap; }
+.spine b { white-space: normal; line-height: 1.25; }
+.spine span { flex: none; font-size: 11px; }
+.spine .year { writing-mode: horizontal-tb; }
+.shelf b { font-weight: 600; }
+.cover { top: 0; left: 100%; width: calc(var(--w) * var(--cm)); height: 100%; padding: 24px 18px; display: flex; flex-direction: column; justify-content: space-between; font-size: min(24px, calc(var(--w) * 1.85px)); line-height: 1.15; transform-origin: 0 50%; transform: rotateY(90deg); }
+.cover span { font-size: 15px; }
+.cover small { display: block; margin-top: 10px; font-size: 15px; font-weight: 400; }
+.pages { left: 0; bottom: 100%; width: 100%; height: calc(var(--w) * var(--cm)); background: repeating-linear-gradient(90deg, var(--bg) 0 2px, var(--line) 2px 3px); transform-origin: 50% 100%; transform: rotateX(90deg); }
+/* Books not read yet stand at the right end of their shelf, grey with a dotted outline */
+.want :is(.spine, .cover) { background: light-dark(#e3e5e9, #30343d); color: light-dark(#555a65, #b4b9c4); border: 2px dotted light-dark(#858a95, #7d8390); }
+li:not(.want) + .want, .want:first-child { margin-left: auto; }
+section .wanted { padding-bottom: 32px; }
+.wanted li:last-child::before { content: "Want to read"; position: absolute; top: calc(100% + 11px); right: 0; font-size: 13px; line-height: 1.4; white-space: nowrap; color: var(--quiet); }
+.cover, .pages { visibility: hidden; transition: visibility 0s .45s; }
+
+/* Picking a book up: it lifts, comes forward and turns to show its cover; the books after it make room */
+.shelf li:is(:hover, :focus) { z-index: 1; }
+.shelf li:is(:hover, :focus) .book { transform: translate3d(0, -20px, 50px) rotateX(-7deg) rotateY(-42deg) rotateZ(-2deg); }
+/* a book at the right end moves left as it turns, so its cover stays on the page */
+.shelf li.want:is(:hover, :focus) .book { transform: translate3d(calc(var(--w) * -10px), -20px, 50px) rotateX(-7deg) rotateY(-42deg) rotateZ(-2deg); }
+.shelf li:is(:hover, :focus) :is(.cover, .pages) { visibility: visible; transition-delay: 0s; }
+.shelf li:is(:hover, :focus) ~ li:not(.want) .book { transform: translateX(calc(var(--cm) * 10.5)); }
+.shelf:hover li:is(li, .want):focus:not(:hover) .book { transform: none; }
+.shelf li:hover ~ li:not(.want):focus:not(:hover) .book { transform: translateX(calc(var(--cm) * 10.5)); }
+.shelf li:focus-visible .spine { outline: 2px solid var(--link); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .book { transition: none; } }
+
+/* Cassettes: cases lie flat in stacks on a shelf, drawn at 25px per cm from a real case (10.9 x 7 x 1.7 cm) */
+.music { display: flex; flex-wrap: wrap; gap: 40px 24px; }
+.genre { flex: 1 0 292px; display: flex; flex-direction: column; justify-content: space-between; }
+.tapes { display: flex; flex-wrap: wrap; align-items: flex-end; row-gap: 40px; padding-top: 104px; }
+.stack { flex: 1 0 292px; padding: 0 0 0 12px; border-bottom: 3px solid var(--ink); }
+.stack li { position: relative; width: 272px; height: 42px; perspective: 1000px; cursor: grab; outline: none; }
+.stack li + li { margin-top: 2px; }
+.stack li:nth-child(3n + 2) { left: 6px; }
+.stack li:nth-child(4n + 3) { left: -5px; }
+.tape { position: absolute; inset: 0; pointer-events: none; transform-style: preserve-3d; transition: transform .45s cubic-bezier(.2, .8, .3, 1); }
+.edge, .face { position: absolute; background: var(--ink); color: var(--bg); border: 1px solid var(--ink); border-radius: 2px; }
+.pale .edge, .pale .face { background: var(--bg); color: var(--ink); }
+.edge { inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 0 12px; font-size: 14px; line-height: 1.25; }
+.edge b, .edge span, .label span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.edge span { font-size: 12px; }
+.edge .by { display: flex; justify-content: space-between; gap: 8px; letter-spacing: -.02em; }
+.by span:last-child { flex: none; }
+.face, .cover { box-shadow: 0 0 0 1px var(--bg); }
+.stack b { font-weight: 600; }
+.face { left: 0; bottom: 100%; width: 100%; height: 175px; padding: 14px 16px 30px; visibility: hidden; transform-origin: 50% 100%; transform: rotateX(90deg); transition: visibility 0s .45s; }
+.label { height: 100%; gap: 4px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 8px 6px; border: 1px solid currentColor; border-radius: 6px; font-size: 15px; line-height: 1.25; }
+.label b, .label span { max-width: 100%; text-align: center; }
+.label span { font-size: 11px; letter-spacing: -.01em; }
+.window { display: flex; justify-content: space-between; width: 130px; padding: 5px 14px; border: 1px solid currentColor; border-radius: 20px; }
+.window i { width: 28px; height: 28px; border: 6px dashed currentColor; border-radius: 50%; }
+/* With a cover: the picture fills the left of the front, and the title and reels move beside it */
+.art { display: grid; grid-template-columns: 173px 1fr; padding: 0; overflow: hidden; }
+.art img { width: 173px; height: 173px; object-fit: cover; }
+.art .label { padding: 12px 6px; border: 0; font-size: 13px; }
+.art .label span { font-size: 11px; overflow: visible; white-space: normal; }
+.art .window { width: 80px; padding: 4px 7px; }
+.art .window i { width: 20px; height: 20px; border-width: 4px; }
+
+/* Picking a cassette up: it slides out and tips to show its face, and the reels turn */
+.stack li:is(:hover, :focus) { z-index: 1; }
+.stack:hover li:focus:not(:hover) { z-index: 0; }
+.stack li:is(:hover, :focus) .tape { transform: translate3d(0, 44px, 70px) rotateX(-62deg) rotateZ(-2deg); }
+.stack:hover li:focus:not(:hover) .tape { transform: none; }
+.stack li:is(:hover, :focus) .face { visibility: visible; transition-delay: 0s; }
+.stack li:is(:hover, :focus) .window i { animation: reel 3s linear infinite; }
+.stack li:focus-visible .edge { outline: 2px solid var(--link); outline-offset: 2px; }
+@keyframes reel { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .tape { transition: none; } .stack .window i { animation: none !important; } }
+
+/* Movies and shows: a dark screen with a row of tiles for each heading; the tile you point at grows and lights up */
+.music + .stream, .shelf + .stream { margin-top: 64px; }
+.stream { padding: 24px 0 12px; background: #0c0d10; color: #fff; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.stream h3 { margin: 0; padding: 0 24px; font-weight: 600; color: #fff; }
+.stream .row + h3 { margin-top: 8px; }
+.row { display: flex; gap: 10px; padding: 14px 24px 20px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 24px; scrollbar-width: none; }
+.row li { flex: none; width: 172px; height: 106px; display: flex; flex-direction: column; justify-content: flex-end; padding: 12px; background: #2b2e36; border-radius: 4px; scroll-snap-align: start; cursor: pointer; transition: transform .25s ease, background-color .25s, color .25s; }
+.row li + li { margin-top: 0; }
+.row b { font-weight: 600; line-height: 1.25; }
+.row time { font-size: 13px; color: inherit; opacity: .75; }
+.row li:is(:hover, :focus-visible) { position: relative; z-index: 1; transform: scale(1.1); background: #fff; color: #0c0d10; outline: none; }
+@media (prefers-reduced-motion: reduce) { .row li { transition: none; } }
+
+/* Projects with a preview picture */
+.projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 32px 24px; }
+.projects + ul { margin-top: 32px; }
+section .projects li + li { margin-top: 0; }
+.projects a { display: block; text-decoration: none; }
+.projects img { display: block; width: 100%; height: auto; margin-bottom: 14px; border: 1px solid var(--line); border-radius: 4px; transition: transform .25s ease; }
+.projects a:is(:hover, :focus-visible) img { transform: translateY(-4px); border-color: var(--ink); }
+.projects b { font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { .projects img { transition: none; } }
 
 /* Posts */
 article { max-width: 640px; }
@@ -51,6 +199,12 @@ article table { display: block; overflow-x: auto; }
 @media (max-width: 600px) {
   header { padding: 28px 0 64px; }
   section { grid-template-columns: 1fr; gap: 12px; padding: 20px 0 48px; }
+  .row li { width: 160px; height: 96px; font-size: 15px; }
+  header { flex-wrap: wrap; }
+  .doors b { font-size: 34px; }
+  #travel .pin { font-size: 13px; padding: 5px 8px; }
+  .pin span { font-size: 12px; }
+  .nation { font-size: 10px; }
   .intro { font-size: 24px; margin-bottom: 56px; }
   article h1 { font-size: 30px; }
 }

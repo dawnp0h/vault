@@ -1,0 +1,75 @@
+# Cassettes under Reviews. Each heading has its own shelf; cassettes stack six high in this order from the top.
+# Add "pale: true" to a cassette for a white case instead of black.
+# To show the album cover on hover, put a square picture in assets/covers and add its name: "cover: una-mattina.jpg"
+- heading: "Classical: Contemporary"
+  tapes:
+    - title: Nuvole bianche
+      artist: Ludovico Einaudi
+      released: September 2004   # album Una Mattina
+
+    - title: River Flows in You
+      artist: Yiruma
+      released: November 2001    # album First Love; some sources say December
+      pale: true
+
+- heading: "Classical: Romantic"
+  tapes:
+    - title: "Italian Symphony: Allegro vivace"
+      artist: Felix Mendelssohn
+      released: May 1833         # first performance of Symphony No. 4; the linked recording is March 2018
+    - title: Dance of the Sugar Plum Fairy
+      artist: Pyotr Ilyich Tchaikovsky
+      released: March 1892       # first performance, in the Nutcracker Suite; the ballet followed in December 1892
+      pale: true
+
+- heading: Christian Music
+  tapes:
+    - title: The Lord Is My Shepherd (Psalm 23)
+      artist: Keith & Kristyn Getty
+      released: September 2018   # The North Coast Sessions EP
+
+    - title: Christus Victor (Amen)
+      artist: Keith & Kristyn Getty
+      released: October 2024     # live single
+      pale: true
+
+    - title: Psalm 27 (The Lord Is My Light)
+      artist: Laura Story & Jordan Kauflin
+      released: January 2025     # live, from Getty Music's Sing!
+
+- heading: Pop Music
+  tapes:
+    - title: All Too Well (10 Minute Version)
+      artist: Taylor Swift
+      released: November 2021
+
+    - title: The Life of a Showgirl
+      artist: Taylor Swift
+      released: October 2025
+      pale: true
+
+    - title: Cruel Summer
+      artist: Taylor Swift
+      released: August 2019      # on the album Lover
+
+    - title: I Like Me Better
+      artist: Lauv
+      released: May 2017
+      pale: true
+
+- heading: Theatre
+  tapes:
+    - title: Les Misérables
+      artist: Original London Cast
+      released: 1985             # recorded Oct 28 to Nov 12, 1985, so out in Nov or Dec; exact month not found
+    - title: Hamilton
+      artist: Original Broadway Cast
+      released: September 2015
+      pale: true
+    - title: Hadestown
+      artist: Original Broadway Cast
+      released: July 2019
+    - title: The Lion King
+      artist: Original Broadway Cast
+      released: 1997             # month not found; stores list July 8, which is the day the show first opened in Minneapolis
+      pale: true

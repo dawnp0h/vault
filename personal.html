@@ -1,0 +1,114 @@
+---
+layout: default
+title: Personal
+permalink: /personal/
+---
+<section id="snippets">
+<h2>Snippets</h2>
+{% if site.data.snippets.size > 0 %}
+<ul>
+{% for snippet in site.data.snippets %}
+<li>{{ snippet.text | escape }}
+{% if snippet.source or snippet.date %}<p>{{ snippet.source | escape }}{% if snippet.source and snippet.date %}, {% endif %}{{ snippet.date | escape }}</p>{% endif %}</li>
+{% endfor %}
+</ul>
+{% else %}
+<p class="empty">Nothing here yet.</p>
+{% endif %}
+</section>
+
+<section id="reviews">
+<h2>Reviews</h2>
+<div>
+{% if site.reviews.size > 0 %}
+{% assign reviews = site.reviews | sort: "date" | reverse %}
+<ul>
+{% for review in reviews %}
+<li><a href="{{ review.url | relative_url }}">{{ review.title | escape }}</a> <time datetime="{{ review.date | date_to_xmlschema }}">{{ review.date | date: "%-d %b %Y" }}</time></li>
+{% endfor %}
+</ul>
+{% elsif site.data.books == nil and site.data.screen == nil and site.data.music == nil %}
+<p class="empty">Nothing here yet.</p>
+{% endif %}
+{% if site.data.books.size > 0 %}
+<h3>Books</h3>
+{% for shelf in site.data.books %}
+{% assign sorted = shelf.books | sort: "height" | reverse %}
+{% assign want = sorted | where: "want", true %}
+{% assign read = sorted | where_exp: "b", "b.want != true" %}
+{% assign books = read | concat: want %}
+<h4>{{ shelf.heading | escape }}</h4>
+<ul class="shelf{% if want.size > 0 %} wanted{% endif %}">
+{% for book in books %}
+<li tabindex="0"{% if book.want %} class="want"{% endif %} style="--h:{{ book.height }};--w:{{ book.width }};--t:{{ book.thickness }}">
+<div class="book{% if book.pale %} pale{% endif %}">
+<div class="spine" aria-hidden="true"><b>{{ book.title | escape }}</b><span>{{ book.author | escape }}</span><span class="year">{{ book.year }}</span></div>
+<div class="cover"><b>{{ book.title | escape }}{% if book.subtitle %}<small>{{ book.subtitle | escape }}</small>{% endif %}</b><span>{{ book.author | escape }}<br>{{ book.year }}</span></div>
+<div class="pages"></div>
+</div>
+</li>
+{% endfor %}
+</ul>
+{% endfor %}
+{% endif %}
+{% if site.data.music.size > 0 %}
+<h3>Music</h3>
+<div class="music">
+{% for group in site.data.music %}
+<div class="genre">
+<h4>{{ group.heading | escape }}</h4>
+<div class="tapes">
+{% for tape in group.tapes %}
+{% assign place = forloop.index0 | modulo: 6 %}
+{% if place == 0 %}<ul class="stack">{% endif %}
+<li tabindex="0">
+<div class="tape{% if tape.pale %} pale{% endif %}">
+<div class="edge"><b>{{ tape.title | escape }}</b><span class="by"><span>{{ tape.artist | escape }}</span><span>{{ tape.released | escape }}</span></span></div>
+<div class="face{% if tape.cover %} art{% endif %}" aria-hidden="true">{% if tape.cover %}<img src="{{ tape.cover | prepend: '/assets/covers/' | relative_url }}" alt="">{% endif %}<div class="label"><b>{{ tape.title | escape }}</b><div class="window"><i></i><i></i></div><span>{{ tape.artist | escape }}, {{ tape.released | escape }}</span></div></div>
+</div>
+</li>
+{% if place == 5 or forloop.last %}</ul>{% endif %}
+{% endfor %}
+</div>
+</div>
+{% endfor %}
+</div>
+{% endif %}
+{% if site.data.screen.size > 0 %}
+<div class="stream">
+{% for group in site.data.screen %}
+<h3>{{ group.heading | escape }}</h3>
+<ul class="row">
+{% for item in group['items'] %}
+<li tabindex="0"><b>{{ item.title | escape }}</b><time>{{ item.year }}</time></li>
+{% endfor %}
+</ul>
+{% endfor %}
+</div>
+{% endif %}
+</div>
+</section>
+
+<section id="travel">
+<h2>Travel</h2>
+{% if site.data.travel.size > 0 %}
+<div>
+<ul>
+{% for stop in site.data.travel %}
+<li>
+<div class="where"><b>{{ stop.place | escape }}</b> <span>{{ stop.where | escape }}{% if stop.year %}, {{ stop.year }}{% endif %}</span></div>
+{% if stop.map %}<div class="map">
+{% include maps/{{ stop.map }}.html %}
+<svg class="line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="{{ stop.x }}" y1="{{ stop.y }}" x2="{{ stop.box_x }}" y2="{{ stop.box_y }}"/></svg>
+<i class="dot" style="left:{{ stop.x }}%;top:{{ stop.y }}%"></i>
+<p class="pin {{ stop.side }}" style="{% if stop.side == 'left' %}right:{{ 100 | minus: stop.box_x }}%{% else %}left:{{ stop.box_x }}%{% endif %};top:{{ stop.box_y }}%"><b>{{ stop.note | escape }}</b><span>{{ stop.spot | escape }}</span></p>
+</div>{% endif %}
+</li>
+{% endfor %}
+</ul>
+<p class="credit">Map data: <a href="https://www.naturalearthdata.com">Natural Earth</a></p>
+</div>
+{% else %}
+<p class="empty">Nothing here yet.</p>
+{% endif %}
+</section>

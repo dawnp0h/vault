@@ -1,0 +1,27 @@
+# Movies and shows under Reviews, one row of tiles per heading. Add an item under any heading, or a new heading.
+- heading: Movies
+  items:
+    - title: Love Actually
+      year: 2003
+    - title: Se7en
+      year: 1995
+    - title: The Boy in the Striped Pajamas
+      year: 2008
+    - title: Notting Hill
+      year: 1999
+
+- heading: TV shows
+  items:
+    - title: MasterChef Junior (USA), season 7
+      year: 2019
+    - title: Culinary Class Wars
+      year: 2024
+
+- heading: K-dramas
+  items:
+    - title: Crash Landing on You
+      year: 2019
+    - title: The Glory
+      year: 2022
+    - title: 100 Days of Deception
+      year: 2026

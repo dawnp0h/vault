@@ -22,8 +22,10 @@
       }
       list.append(item);
     }
-    note.replaceWith(list);
+    if (note) note.replaceWith(list);
+    else section.querySelector('.projects').after(list);
   } catch {
+    if (!note) return;
     const link = document.createElement('a');
     link.href = `https://github.com/${encodeURIComponent(user)}?tab=repositories`;
     link.textContent = 'See projects on GitHub';

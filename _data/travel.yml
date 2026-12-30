@@ -1,0 +1,44 @@
+# Places under Travel, shown in this order. year is optional.
+# map: a drawing in _includes/maps. x and y: where the dot sits on it, in percent from the left and top.
+# note and spot: the two lines in the text box. side: which side of the dot the box is on, left, right or top.
+# box_x and box_y: where the line from the dot meets the box.
+- place: Bangor
+  where: North Wales
+  map: bangor
+  x: 51.8
+  y: 45.4
+  side: left
+  box_x: 37
+  box_y: 24
+  note: Foundation Doctor 1
+  spot: Ysbyty Gwynedd
+- place: Newcastle upon Tyne
+  where: United Kingdom
+  map: newcastle
+  x: 48.7
+  y: 44.4
+  side: right
+  box_x: 61
+  box_y: 31
+  note: Master of Research (Cancer)
+  spot: Newcastle University
+- place: Kuching
+  where: Sarawak, Malaysia
+  map: kuching
+  x: 54.3
+  y: 66.2
+  side: top
+  box_x: 47
+  box_y: 42
+  note: Home
+  spot: Kuching central
+- place: Seoul
+  where: South Korea
+  map: seoul
+  x: 46.5
+  y: 43.7
+  side: right
+  box_x: 62
+  box_y: 26
+  note: First meal in Seoul
+  spot: Hongdae, trip with family and KL
