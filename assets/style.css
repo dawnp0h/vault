@@ -240,6 +240,8 @@ section .wanted { padding-bottom: 32px; }
 .label { height: 100%; gap: 4px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 8px 6px; border: 1px solid currentColor; border-radius: 6px; font-size: 15px; line-height: 1.25; }
 .label b, .label span { max-width: 100%; text-align: center; }
 .label span { font-size: 11px; letter-spacing: -.01em; }
+.label .album { overflow: visible; font-size: 12px; white-space: normal; text-wrap: balance; }
+.album:lang(zh) em { font-style: normal; }
 .window { display: flex; justify-content: space-between; width: 130px; padding: 5px 14px; border: 1px solid currentColor; border-radius: 20px; }
 .window i { width: 28px; height: 28px; border: 6px dashed currentColor; border-radius: 50%; }
 /* With a painting: it fills the label, with a soft dark patch behind the words only, and the window stays plain */

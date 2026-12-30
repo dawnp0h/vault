@@ -1,16 +1,19 @@
 # Cassettes under Reviews. Each heading has its own shelf; cassettes stack six high in this order from the top.
 # Add "pale: true" to a cassette for a white case instead of black.
+# "album" is the name shown on the front of the cassette on hover; leave it out if there is no single album.
 # To show the album cover on hover, put a square picture in assets/covers and add its name: "cover: una-mattina.jpg"
 # To paint the label on hover, put a wide picture in assets/tapes and add its name: "picture: all-too-well.webp"
 - heading: "Classical: Contemporary"
   tapes:
     - title: Nuvole bianche
       artist: Ludovico Einaudi
+      album: "Una Mattina"
       released: September 2004   # album Una Mattina
       picture: nuvole-bianche.webp
 
     - title: River Flows in You
       artist: Yiruma
+      album: "First Love"
       released: November 2001    # album First Love; some sources say December
       picture: river-flows-in-you.webp
       pale: true
@@ -31,28 +34,33 @@
   tapes:
     - title: The Lord Is My Shepherd (Psalm 23)
       artist: Keith & Kristyn Getty
+      album: "The North Coast Sessions"
       released: September 2018   # The North Coast Sessions EP
       picture: the-lord-is-my-shepherd.webp
 
     - title: Christus Victor (Amen)
       artist: Keith & Kristyn Getty
+      album: "Sing! Songs of the Bible"
       released: October 2024     # live single
       picture: christus-victor.webp
       pale: true
 
     - title: Psalm 27 (The Lord Is My Light)
       artist: Laura Story & Jordan Kauflin
+      album: "Sing! Songs of the Bible"
       released: January 2025     # live, from Getty Music's Sing!
       picture: psalm-27.webp
 
     - title: O Come, All You Unfaithful
       artist: Sovereign Grace Music
+      album: "Heaven Has Come"
       released: October 2020
       picture: o-come-all-you-unfaithful.webp
       pale: true
 
     - title: He Will Be
       artist: CityAlight
+      album: "Hear the Hallelujahs Roar"
       released: February 2025    # live, on Hear the Hallelujahs Roar
       picture: he-will-be.webp
 
@@ -60,33 +68,39 @@
   tapes:
     - title: All Too Well (10 Minute Version)
       artist: Taylor Swift
+      album: "Red (Taylor's Version)"
       released: November 2021
       picture: all-too-well.webp
 
     - title: The Life of a Showgirl
       artist: Taylor Swift
+      album: "The Life of a Showgirl"
       released: October 2025
       picture: the-life-of-a-showgirl.webp
       pale: true
 
     - title: Cruel Summer
       artist: Taylor Swift
+      album: "Lover"
       released: August 2019      # on the album Lover
       picture: cruel-summer.webp
 
     - title: I Like Me Better
       artist: Lauv
+      album: "I met you when I was 18. (the playlist)"
       released: May 2017
       picture: i-like-me-better.webp
       pale: true
 
     - title: Golden
       artist: HUNTR/X
+      album: "KPop Demon Hunters"
       released: June 2025        # from KPop Demon Hunters
       picture: golden.webp
 
     - title: Free
       artist: Rumi & Jinu
+      album: "KPop Demon Hunters"
       released: June 2025        # from KPop Demon Hunters
       picture: free.webp
       pale: true
@@ -95,12 +109,14 @@
   tapes:
     - title: 你，好不好？
       artist: Eric 周興哲
+      album: "愛，教會我們的事"
       released: May 2016          # single; on the album 愛，教會我們的事 (August 2016)
       picture: ni-hao-bu-hao.webp
       lang: zh-Hant
 
     - title: 知足
       artist: Mayday 五月天
+      album: "知足 Just My Pride"
       released: August 2005       # album 知足 Just My Pride 最真傑作選
       picture: zhi-zu.webp
       lang: zh-Hant
@@ -108,12 +124,14 @@
 
     - title: 稻香
       artist: Jay Chou 周杰倫
+      album: "魔杰座"
       released: September 2008    # single; on the album 魔杰座 (October 2008)
       picture: dao-xiang.webp
       lang: zh-Hant
 
     - title: 告白氣球
       artist: Jay Chou 周杰倫
+      album: "周杰倫的床邊故事"
       released: June 2016         # album 周杰倫的床邊故事
       picture: gao-bai-qi-qiu.webp
       lang: zh-Hant
@@ -123,19 +141,23 @@
   tapes:
     - title: Les Misérables
       artist: Original London Cast
+      album: "Original London Cast"
       released: 1985             # recorded Oct 28 to Nov 12, 1985, so out in Nov or Dec; exact month not found
       picture: les-miserables.webp
     - title: Hamilton
       artist: Original Broadway Cast
+      album: "Original Broadway Cast"
       released: September 2015
       picture: hamilton.webp
       pale: true
     - title: Hadestown
       artist: Original Broadway Cast
+      album: "Original Broadway Cast"
       released: July 2019
       picture: hadestown.webp
     - title: The Lion King
       artist: Original Broadway Cast
+      album: "Original Broadway Cast"
       released: 1997             # month not found; stores list July 8, which is the day the show first opened in Minneapolis
       picture: the-lion-king.webp
       pale: true
