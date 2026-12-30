@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title %}{{ page.title | escape }} | {% endif %}{{ site.title | escape }}</title>
+{% if page.excerpt or site.intro != "" %}<meta name="description" content="{{ page.excerpt | default: site.intro | strip_html | strip | truncate: 160 | escape }}">{% endif %}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600&display=swap">
+<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+<link rel="alternate" type="application/atom+xml" title="{{ site.title | escape }}" href="{{ '/feed.xml' | relative_url }}">
+</head>
+<body>
+<header>
+<a class="name" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
+<a href="https://github.com/{{ site.github_username }}">GitHub</a>
+</header>
+<main>
+{{ content }}
+</main>
+</body>
+</html>

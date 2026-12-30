@@ -1,0 +1,51 @@
+---
+layout: default
+---
+{% if site.intro != "" %}<p class="intro">{{ site.intro | escape }}</p>{% endif %}
+
+<section id="writing">
+<h2>Writing</h2>
+{% if site.posts.size > 0 %}
+<ul>
+{% for post in site.posts %}
+<li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a> <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %b %Y" }}</time></li>
+{% endfor %}
+</ul>
+{% else %}
+<p class="empty">Nothing here yet.</p>
+{% endif %}
+</section>
+
+<section id="reviews">
+<h2>Reviews</h2>
+{% if site.reviews.size > 0 %}
+{% assign reviews = site.reviews | sort: "date" | reverse %}
+<ul>
+{% for review in reviews %}
+<li><a href="{{ review.url | relative_url }}">{{ review.title | escape }}</a> <time datetime="{{ review.date | date_to_xmlschema }}">{{ review.date | date: "%-d %b %Y" }}</time></li>
+{% endfor %}
+</ul>
+{% else %}
+<p class="empty">Nothing here yet.</p>
+{% endif %}
+</section>
+
+<section id="projects" data-user="{{ site.github_username | escape }}" data-topic="{{ site.project_topic | escape }}">
+<h2>Projects</h2>
+<p class="empty">Nothing here yet.</p>
+</section>
+
+<section id="skills">
+<h2>Skills</h2>
+{% if site.data.skills.size > 0 %}
+<ul>
+{% for skill in site.data.skills %}
+<li>{{ skill | escape }}</li>
+{% endfor %}
+</ul>
+{% else %}
+<p class="empty">Nothing here yet.</p>
+{% endif %}
+</section>
+
+<script src="{{ '/assets/projects.js' | relative_url }}"></script>

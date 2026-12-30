@@ -1,0 +1,56 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fff, #17191f);
+  --ink: light-dark(#15171c, #eceef2);
+  --quiet: light-dark(#666b76, #9aa0ad);
+  --line: light-dark(#dfe1e6, #343842);
+  --link: light-dark(#1f3bd6, #9db0ff);
+}
+* { box-sizing: border-box; min-width: 0; }
+body {
+  margin: 0 auto;
+  max-width: 880px;
+  padding: 0 24px 96px;
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.6 "Schibsted Grotesk", system-ui, sans-serif;
+  overflow-wrap: break-word;
+}
+html { background: var(--bg); }
+a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 4px; }
+a:hover { color: var(--link); text-decoration-color: currentColor; }
+a:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
+h1, h2, .name { font-weight: 600; }
+time, .empty, li p { color: var(--quiet); }
+
+header { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding: 48px 0 96px; }
+.name { font-size: 22px; text-decoration: none; }
+.intro { max-width: 24em; margin: 0 0 80px; font-size: 28px; line-height: 1.35; }
+
+/* Home: section names sit in the margin, content beside them */
+section { display: grid; grid-template-columns: 200px 1fr; padding: 28px 0 72px; border-top: 1px solid var(--line); }
+section h2, section p { margin: 0; font-size: 17px; }
+section ul { list-style: none; margin: 0; padding: 0; }
+section li + li { margin-top: 14px; }
+#writing li, #reviews li { display: flex; justify-content: space-between; gap: 24px; }
+#writing time, #reviews time { flex: none; }
+
+/* Posts */
+article { max-width: 640px; }
+article h1 { margin: 0 0 8px; font-size: 36px; line-height: 1.15; text-wrap: balance; }
+article h2 { margin: 48px 0 0; font-size: 22px; }
+article h3 { margin: 32px 0 0; font-size: 17px; }
+article time { display: block; margin-bottom: 40px; }
+article a { color: var(--link); }
+article img { max-width: 100%; height: auto; }
+article pre { overflow-x: auto; padding: 16px 0; border-block: 1px solid var(--line); }
+article code { font-size: 15px; }
+article blockquote { margin: 24px 0; padding-left: 24px; color: var(--quiet); }
+article table { display: block; overflow-x: auto; }
+
+@media (max-width: 600px) {
+  header { padding: 28px 0 64px; }
+  section { grid-template-columns: 1fr; gap: 12px; padding: 20px 0 48px; }
+  .intro { font-size: 24px; margin-bottom: 56px; }
+  article h1 { font-size: 30px; }
+}

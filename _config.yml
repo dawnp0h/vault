@@ -1,0 +1,24 @@
+title: dawnp0h            # shown at the top of every page
+intro: ""                 # one line under the title; leave "" to hide it
+github_username: dawnp0h
+project_topic: portfolio  # repos with this GitHub topic appear under Projects
+
+baseurl: /vault          # the repository name; use "" if it is renamed to dawnp0h.github.io
+permalink: /:title/
+timezone: Asia/Kuching
+markdown: kramdown
+collections:
+  reviews:
+    output: true
+    permalink: /reviews/:name/
+plugins:
+  - jekyll-feed
+exclude:
+  - README.md
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+  - scope: { path: "", type: reviews }
+    values: { layout: post }
+  - scope: { path: "", type: drafts }
+    values: { layout: post }
