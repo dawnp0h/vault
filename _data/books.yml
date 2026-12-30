@@ -146,7 +146,7 @@
       height: 20        # Ediciones Urano, 2016
       width: 13.5
       thickness: 1.9
-      pale: true
+      want: true
 
 - heading: Non-Fiction
   books:
