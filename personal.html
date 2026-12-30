@@ -68,6 +68,40 @@ permalink: /personal/
 </section>
 {% endif %}
 
+{% if site.data.screen.size > 0 %}
+<section id="filmography" class="review">
+<h2>Reviews <small>Filmography</small></h2>
+<div>
+<div class="stream" data-rows="2">
+{% for group in site.data.screen %}
+<div class="tier">
+<h3>{{ group.heading | escape }}</h3>
+<ul class="row">
+{% for item in group['items'] %}
+<li tabindex="0"{% if item.picture %} class="painted"{% endif %}>{% if item.picture %}<img src="{{ '/assets/films/' | append: item.picture | relative_url }}" alt="" width="640" height="395" loading="lazy">{% endif %}<b>{{ item.title | escape }}</b><time>{{ item.year }}</time></li>
+{% endfor %}
+</ul>
+</div>
+{% endfor %}
+</div>
+</div>
+</section>
+{% endif %}
+
+{% if site.data.figures.size > 0 %}
+<section id="notable-figures">
+<h2>Notable Figures</h2>
+<div>
+<ul class="figures" data-rows="2">
+{% for person in site.data.figures %}
+<li tabindex="0">{% include figures/{{ person.drawing }}.html %}
+<div><b>{{ person.name | escape }}</b><span>{{ person.years | escape }}</span><span>{{ person.known | escape }}</span></div></li>
+{% endfor %}
+</ul>
+</div>
+</section>
+{% endif %}
+
 {% if site.data.music.size > 0 %}
 <section id="music" class="review">
 <h2>Reviews <small>Music</small></h2>
@@ -89,26 +123,6 @@ permalink: /personal/
 {% if place == 5 or forloop.last %}</ul>{% endif %}
 {% endfor %}
 </div>
-</div>
-{% endfor %}
-</div>
-</div>
-</section>
-{% endif %}
-
-{% if site.data.screen.size > 0 %}
-<section id="filmography" class="review">
-<h2>Reviews <small>Filmography</small></h2>
-<div>
-<div class="stream" data-rows="2">
-{% for group in site.data.screen %}
-<div class="tier">
-<h3>{{ group.heading | escape }}</h3>
-<ul class="row">
-{% for item in group['items'] %}
-<li tabindex="0"{% if item.picture %} class="painted"{% endif %}>{% if item.picture %}<img src="{{ '/assets/films/' | append: item.picture | relative_url }}" alt="" width="640" height="395" loading="lazy">{% endif %}<b>{{ item.title | escape }}</b><time>{{ item.year }}</time></li>
-{% endfor %}
-</ul>
 </div>
 {% endfor %}
 </div>

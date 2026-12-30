@@ -1,0 +1,18 @@
+# Notable figures, each drawn with one unbroken line. The words show when the cursor is on a drawing.
+# drawing: a file in _includes/figures (without .html), holding a single path.
+- name: Marie Curie
+  years: 1867–1934
+  known: Discovering polonium and radium, and winning Nobel Prizes in two sciences
+  drawing: marie-curie
+- name: John Calvin
+  years: 1509–1564
+  known: Leading the Reformation in Geneva and writing the Institutes of the Christian Religion
+  drawing: john-calvin
+- name: Paul Farmer
+  years: 1959–2022
+  known: Co-founding Partners In Health to bring health care to the world’s poorest
+  drawing: paul-farmer
+- name: Lee Kuan Yew
+  years: 1923–2015
+  known: Being Singapore’s first prime minister and building the modern nation
+  drawing: lee-kuan-yew

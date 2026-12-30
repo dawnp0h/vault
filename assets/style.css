@@ -288,6 +288,20 @@ section .wanted { padding-bottom: 32px; }
 .painted:is(:hover, :focus-visible)::before, .painted:is(:hover, :focus-visible) :is(b, time) { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { .row li, .painted::before, .painted :is(b, time) { transition: none; } }
 
+/* Notable figures: one-line drawings. The name, years and what they are known for show only while the cursor is on one */
+.figures { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 18px; }
+section .figures li + li { margin-top: 0; }
+.figures li { outline: none; transition: opacity .3s ease; }
+.figures svg { display: block; width: 100%; height: auto; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.figures div { min-height: 128px; margin-top: 12px; font-size: 13px; line-height: 1.4; text-align: center; opacity: 0; transition: opacity .25s ease; }
+.figures li:is(:hover, :focus) div { opacity: 1; }
+.figures li:focus-visible svg { outline: 2px solid var(--link); outline-offset: 4px; }
+.figures b { display: block; font-size: 15px; font-weight: 600; }
+.figures span { display: block; color: var(--quiet); }
+.figures span + span { margin-top: 4px; color: var(--ink); }
+@media (max-width: 600px) { .figures { grid-template-columns: repeat(2, minmax(0, 1fr)); } .figures div { min-height: 108px; } }
+@media (prefers-reduced-motion: reduce) { .figures li, .figures div { transition: none; } }
+
 /* Mobile games: app icons, as on a phone's home screen */
 .apps { display: flex; flex-wrap: wrap; gap: 28px 20px; }
 .apps li { width: 92px; display: flex; flex-direction: column; align-items: center; text-align: center; font-size: 14px; line-height: 1.35; }
@@ -320,6 +334,7 @@ section .boxes li + li { margin-top: 0; }
   #books:has(.shelf li:hover) .shelf li:not(:hover) .spine,
   .music:has(.stack li:hover) .stack li:not(:hover) .edge,
   .stream:has(.row li:hover) .row li:not(:hover),
+  .figures:has(li:hover) li:not(:hover),
   .apps:has(li:hover) li:not(:hover),
   .boxes:has(li:hover) li:not(:hover) { opacity: .25; }
 }
