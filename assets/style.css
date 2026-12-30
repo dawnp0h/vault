@@ -305,6 +305,7 @@ section .figures li + li { margin-top: 0; }
 }
 @media (max-width: 600px) {
   .figures { gap: 20px 10px; }
+  .figures .peek { max-height: 84px; }
   .figures div { inset: 0 -4px; padding: 0; font-size: 11px; line-height: 1.25; }
   .figures b { font-size: 13px; line-height: 1.2; }
   .figures span + span { margin-top: 4px; }
@@ -373,6 +374,9 @@ section .papers li + li { margin-top: 36px; }
 .papers b { display: block; margin-bottom: 6px; font-weight: 600; line-height: 1.4; text-wrap: pretty; }
 .papers p { font-size: 15px; }
 .papers strong { font-weight: 600; color: var(--ink); }
+section .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+section .skills li + li { margin-top: 0; }
+@media (max-width: 860px) { section .skills { grid-template-columns: 1fr; } }
 .papers a { display: inline-block; margin-top: 8px; padding-bottom: 1px; border-bottom: 1px solid currentColor; font-size: 15px; line-height: 1.4; color: var(--quiet); text-decoration: none; }
 .papers a:hover { color: var(--link); }
 

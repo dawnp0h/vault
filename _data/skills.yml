@@ -1,3 +1,7 @@
-# One skill per line, for example:
-# - Python
-# - Interface design
+# Skills on the Professional page, with the tools for each one underneath.
+- title: Website Building
+  tools: GitHub
+- title: Systematic Review
+  tools: PROSPERO, using Covidence and Rayyan
+- title: Artificial Intelligence
+  tools: Using Claude

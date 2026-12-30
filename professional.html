@@ -59,9 +59,10 @@ permalink: /professional/
 <section id="skills">
 <h2>Skills</h2>
 {% if site.data.skills.size > 0 %}
-<ul data-rows="2">
+<ul class="papers skills">
 {% for skill in site.data.skills %}
-<li>{{ skill | escape }}</li>
+<li><b>{{ skill.title | escape }}</b>
+<p>{{ skill.tools | escape }}</p></li>
 {% endfor %}
 </ul>
 {% else %}
@@ -86,7 +87,7 @@ permalink: /professional/
 <section id="notable-figures">
 <h2>Notable Figures</h2>
 <div>
-<ul class="figures" data-rows="3">
+<ul class="figures" data-rows="1">
 {% for person in site.data.figures %}
 <li tabindex="0">{% include figures/{{ person.drawing }}.html %}
 <div><b>{{ person.name | escape }}</b><span>{{ person.years | escape }}</span><span>{{ person.known | escape }}</span></div></li>
