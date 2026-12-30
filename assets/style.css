@@ -94,9 +94,9 @@ section li + li { margin-top: 14px; }
 #snippets .folded li:nth-child(n+4) figure { aspect-ratio: 2; overflow: hidden; }
 #snippets .folded li:nth-child(n+7) { display: none; }
 /* the same quiet pill as on the Screen2Treat site, without its arrow */
-#snippets .more { display: block; margin: 20px auto 0; padding: 8px 18px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--ink); font: inherit; font-size: 14px; font-weight: 500; letter-spacing: .02em; line-height: 1.2; cursor: pointer; transition: border-color .2s ease; }
-#snippets .more:is(:hover, :focus-visible) { border-color: var(--ink); }
-#snippets .more:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+.more { display: block; margin: 20px auto 0; padding: 8px 18px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--ink); font: inherit; font-size: 14px; font-weight: 500; letter-spacing: .02em; line-height: 1.2; cursor: pointer; transition: border-color .2s ease; }
+.more:is(:hover, :focus-visible) { border-color: var(--ink); }
+.more:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
 
 /* An opened picture: a polaroid on a black screen. It stays white in dark mode */
 #polaroid { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgb(0 0 0 / .96); overflow: auto; }
@@ -222,12 +222,11 @@ section .wanted { padding-bottom: 32px; }
 .label span { font-size: 11px; letter-spacing: -.01em; }
 .window { display: flex; justify-content: space-between; width: 130px; padding: 5px 14px; border: 1px solid currentColor; border-radius: 20px; }
 .window i { width: 28px; height: 28px; border: 6px dashed currentColor; border-radius: 50%; }
-/* With a painting: it fills the label, faded dark behind the words, and the window stays plain */
+/* With a painting: it fills the label, with a soft dark patch behind the words only, and the window stays plain */
 .oil { position: relative; overflow: hidden; color: #fff; background: #17181c; }
 .oil img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.oil::before { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(rgb(0 0 0 / .78), rgb(0 0 0 / .66) 24%, rgb(0 0 0 / .05) 40%, rgb(0 0 0 / .05) 62%, rgb(0 0 0 / .7) 78%, rgb(0 0 0 / .82)); }
 .oil :is(b, span, .window) { position: relative; z-index: 2; }
-.oil :is(b, span) { text-shadow: 0 0 4px rgb(0 0 0 / .9), 0 1px 2px rgb(0 0 0 / .8); }
+.oil :is(b, span) { border-radius: 8px; background: rgb(0 0 0 / .62); box-shadow: 0 0 7px 4px rgb(0 0 0 / .62); text-shadow: 0 1px 2px rgb(0 0 0 / .8); }
 .oil .window { background: #17181c; }
 /* With a cover: the picture fills the left of the front, and the title and reels move beside it */
 .art { display: grid; grid-template-columns: 173px 1fr; padding: 0; overflow: hidden; }
@@ -320,8 +319,13 @@ section .projects li + li { margin-top: 0; }
 .projects b { font-weight: 600; }
 @media (prefers-reduced-motion: reduce) { .projects img { transition: none; } }
 
-/* Publications: title, authors, journal, then a quiet underlined link to the paper */
+/* Publications (title, authors, journal, then a quiet underlined link to the paper) and Awards */
 section .papers li + li { margin-top: 36px; }
+/* folded: the first two, then the next one fading into the page */
+.papers.folded li:nth-child(3) { max-height: 120px; overflow: hidden; opacity: .6; mask: linear-gradient(#000 25%, transparent); }
+.papers.folded li:nth-child(n+4) { display: none; }
+#awards .folded li:nth-child(3) { max-height: 76px; }
+#awards li + li { margin-top: 28px; }
 .papers b { display: block; margin-bottom: 6px; font-weight: 600; line-height: 1.4; text-wrap: pretty; }
 .papers p { font-size: 15px; }
 .papers strong { font-weight: 600; color: var(--ink); }

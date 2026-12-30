@@ -1,17 +1,3 @@
-// See more shows every snippet; See less folds them back to the first three
-(function () {
-  var more = document.querySelector('#snippets .more');
-  if (!more) return;
-  var list = document.getElementById('snippet-list');
-  more.addEventListener('click', function () {
-    var folded = list.classList.toggle('folded');
-    list.querySelectorAll('li:nth-child(n+4)').forEach(function (li) { li.inert = folded; });
-    more.textContent = folded ? 'See more' : 'See less';
-    more.setAttribute('aria-expanded', String(!folded));
-    if (folded) more.scrollIntoView({ block: 'nearest' });
-  });
-})();
-
 // Opens a snippet picture full screen as a polaroid, with arrows in its white frame to the ones before and after
 (function () {
   var box = document.getElementById('polaroid');

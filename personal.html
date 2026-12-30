@@ -7,7 +7,7 @@ permalink: /personal/
 <h2>Snippets</h2>
 {% if site.data.snippets.size > 0 %}
 <div>
-<ul id="snippet-list"{% if site.data.snippets.size > 3 %} class="folded"{% endif %}>
+<ul id="snippet-list" data-shown="3"{% if site.data.snippets.size > 3 %} class="folded"{% endif %}>
 {% for snippet in site.data.snippets %}
 <li id="snippet-{{ forloop.index }}"{% if snippet.image %} class="picture"{% endif %}{% if forloop.index > 3 %} inert{% endif %}>{% if snippet.image %}<figure>
 <button class="open" type="button"><img src="{{ '/assets/snippets/' | append: snippet.image | relative_url }}" alt="{{ snippet.alt | escape }}" width="1600" height="1600" loading="lazy"></button>
@@ -140,4 +140,5 @@ permalink: /personal/
 <button class="shut" type="button" aria-label="Close picture">&times;</button>
 <div></div>
 </dialog>
+<script src="{{ '/assets/more.js' | relative_url }}"></script>
 <script src="{{ '/assets/snippets.js' | relative_url }}"></script>
