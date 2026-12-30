@@ -263,11 +263,11 @@ section .wanted { padding-bottom: 32px; }
 .stream { margin: 0 -24px; }
 .stream h3 { margin: 0; padding: 0 24px; font-weight: 600; color: #fff; }
 .stream .row + h3 { margin-top: 8px; }
-.row { display: flex; gap: 10px; padding: 14px 24px 20px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 24px; scrollbar-width: none; }
-.row li { flex: none; width: 172px; min-height: 106px; display: flex; flex-direction: column; justify-content: flex-end; padding: 12px; background: #2b2e36; border-radius: 4px; scroll-snap-align: start; cursor: pointer; transition: transform .25s ease, background-color .25s, color .25s; }
+.row { display: flex; gap: 14px; padding: 16px 24px 24px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 24px; scrollbar-width: none; }
+.row li { flex: none; width: 264px; min-height: 163px; display: flex; flex-direction: column; justify-content: flex-end; padding: 16px; background: #2b2e36; border-radius: 4px; scroll-snap-align: start; font-size: 20px; cursor: pointer; transition: transform .25s ease, background-color .25s, color .25s; }
 .row li + li { margin-top: 0; }
 .row b { font-weight: 600; line-height: 1.25; }
-.row time { font-size: 13px; color: inherit; opacity: .75; }
+.row time { font-size: 15px; color: inherit; opacity: .75; }
 .row li:is(:hover, :focus-visible) { position: relative; z-index: 1; transform: scale(1.1); background: #fff; color: #0c0d10; outline: none; }
 /* a tile with a painting: the title and year sit over it, on a shade that keeps them readable */
 .row .painted { position: relative; overflow: hidden; }
@@ -278,7 +278,7 @@ section .wanted { padding-bottom: 32px; }
 .painted time { opacity: .9; }
 /* pointing at it clears the shade and the words, so the whole painting shows */
 .painted::before, .painted :is(b, time) { transition: opacity .25s ease; }
-.row .painted:is(:hover, :focus-visible) { transform: scale(1.25); }
+.row .painted:is(:hover, :focus-visible) { transform: scale(1.15); }
 .painted:is(:hover, :focus-visible)::before, .painted:is(:hover, :focus-visible) :is(b, time) { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { .row li, .painted::before, .painted :is(b, time) { transition: none; } }
 
@@ -357,7 +357,7 @@ article table { display: block; overflow-x: auto; }
 @media (max-width: 600px) {
   header { padding: 28px 0 64px; }
   section { grid-template-columns: 1fr; gap: 12px; padding: 20px 0 48px; }
-  .row li { width: 160px; min-height: 96px; font-size: 15px; }
+  .row li { width: 232px; min-height: 143px; font-size: 18px; }
   header { flex-wrap: wrap; }
   .doors b { font-size: 34px; }
   .nation { font-size: 10px; }
