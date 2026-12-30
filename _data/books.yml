@@ -1,6 +1,8 @@
 # Books under Reviews, one shelf per heading. Each shelf is sorted tallest first.
 # subtitle: optional, shown only on the cover.
+# short: optional, a shorter author line for the spine.
 # want: true marks a book you want to read. It moves to the right end of its shelf, in grey. Remove the line once read.
+# pale: true gives a white book instead of a black one.
 # year: when the first edition came out.
 # height and width: the first printed edition, in cm. thickness only sets how wide the spine looks.
 - heading: Christian Books
@@ -11,6 +13,7 @@
       height: 24        # Dutton hardcover, 2011
       width: 15.5
       thickness: 2.6
+      pale: true
 
     - title: The Discipline of Grace
       author: Jerry Bridges
@@ -18,7 +21,6 @@
       height: 21        # NavPress, 1994
       width: 14
       thickness: 1.7
-      pale: true        # white cover instead of black
 
     - title: The Screwtape Letters
       author: C. S. Lewis
@@ -26,6 +28,31 @@
       height: 20        # from the 160-page 1945 Saunders printing; 1942 Geoffrey Bles height not found
       width: 13
       thickness: 2
+      pale: true
+
+    - title: A Grief Observed
+      author: C. S. Lewis
+      year: 1961        # first published under the pen name N. W. Clerk
+      height: 20.5      # Faber and Faber, 1961
+      width: 13.8
+      thickness: 1.5
+
+    - title: Hit Hard
+      author: Pat & Tammy McLeod
+      year: 2019
+      height: 20.9      # Tyndale paperback, 2019
+      width: 14
+      thickness: 2.1
+      pale: true
+
+    - title: Pressed but Not Crushed
+      subtitle: Encouragement for Christian Junior Doctors
+      author: Hao Yi Tan, Nigel Fong & Soo-Inn Tan
+      short: Tan, Fong & Tan
+      year: 2024
+      height: 20.3      # Graceworks paperback, 2024
+      width: 12.7
+      thickness: 1.9
       pale: true
 
     - title: The Prodigal God
@@ -49,7 +76,6 @@
       height: 27        # Oxford University Press hardcover, June 2017
       width: 19
       thickness: 3.6
-      pale: true
 
 - heading: Philosophy
   books:
@@ -76,13 +102,22 @@
       height: 25        # Random House hardcover, 2023
       width: 16
       thickness: 2.6
+      pale: true
+
     - title: The Road Less Traveled
       author: M. Scott Peck
       year: 1978
       height: 21        # Simon and Schuster, 1978
       width: 14
       thickness: 2.5
-      pale: true
+
+    - title: Quiet
+      author: Susan Cain
+      year: 2012
+      height: 25        # Crown hardcover, 2012
+      width: 16
+      thickness: 2.6
+
     - title: Ikigai
       author: Héctor García & Francesc Miralles
       year: 2016        # first published in Spanish, Barcelona; in English in 2017

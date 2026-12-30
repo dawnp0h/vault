@@ -37,6 +37,15 @@
       artist: Laura Story & Jordan Kauflin
       released: January 2025     # live, from Getty Music's Sing!
 
+    - title: O Come, All You Unfaithful
+      artist: Sovereign Grace Music
+      released: October 2020
+      pale: true
+
+    - title: He Will Be
+      artist: CityAlight
+      released: February 2025    # live, on Hear the Hallelujahs Roar
+
 - heading: Pop Music
   tapes:
     - title: All Too Well (10 Minute Version)
@@ -56,6 +65,22 @@
       artist: Lauv
       released: May 2017
       pale: true
+
+    - title: Golden
+      artist: HUNTR/X
+      released: June 2025        # from KPop Demon Hunters
+
+    - title: Free
+      artist: Rumi & Jinu
+      released: June 2025        # from KPop Demon Hunters
+      pale: true
+
+- heading: Mandopop
+  tapes:
+    - title: 你，好不好？
+      artist: Eric 周興哲
+      released: May 2016          # single; on the album 愛，教會我們的事 (August 2016)
+      lang: zh-Hant
 
 - heading: Theatre
   tapes:

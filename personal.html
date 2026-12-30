@@ -27,7 +27,7 @@ permalink: /personal/
 <li><a href="{{ review.url | relative_url }}">{{ review.title | escape }}</a> <time datetime="{{ review.date | date_to_xmlschema }}">{{ review.date | date: "%-d %b %Y" }}</time></li>
 {% endfor %}
 </ul>
-{% elsif site.data.books == nil and site.data.screen == nil and site.data.music == nil %}
+{% elsif site.data.books == nil and site.data.screen == nil and site.data.music == nil and site.data.games == nil %}
 <p class="empty">Nothing here yet.</p>
 {% endif %}
 {% if site.data.books.size > 0 %}
@@ -42,7 +42,7 @@ permalink: /personal/
 {% for book in books %}
 <li tabindex="0"{% if book.want %} class="want"{% endif %} style="--h:{{ book.height }};--w:{{ book.width }};--t:{{ book.thickness }}">
 <div class="book{% if book.pale %} pale{% endif %}">
-<div class="spine" aria-hidden="true"><b>{{ book.title | escape }}</b><span>{{ book.author | escape }}</span><span class="year">{{ book.year }}</span></div>
+<div class="spine" aria-hidden="true"><b>{{ book.title | escape }}</b><span>{{ book.short | default: book.author | escape }}</span><span class="year">{{ book.year }}</span></div>
 <div class="cover"><b>{{ book.title | escape }}{% if book.subtitle %}<small>{{ book.subtitle | escape }}</small>{% endif %}</b><span>{{ book.author | escape }}<br>{{ book.year }}</span></div>
 <div class="pages"></div>
 </div>
@@ -62,7 +62,7 @@ permalink: /personal/
 {% assign place = forloop.index0 | modulo: 6 %}
 {% if place == 0 %}<ul class="stack">{% endif %}
 <li tabindex="0">
-<div class="tape{% if tape.pale %} pale{% endif %}">
+<div class="tape{% if tape.pale %} pale{% endif %}"{% if tape.lang %} lang="{{ tape.lang }}"{% endif %}>
 <div class="edge"><b>{{ tape.title | escape }}</b><span class="by"><span>{{ tape.artist | escape }}</span><span>{{ tape.released | escape }}</span></span></div>
 <div class="face{% if tape.cover %} art{% endif %}" aria-hidden="true">{% if tape.cover %}<img src="{{ tape.cover | prepend: '/assets/covers/' | relative_url }}" alt="">{% endif %}<div class="label"><b>{{ tape.title | escape }}</b><div class="window"><i></i><i></i></div><span>{{ tape.artist | escape }}, {{ tape.released | escape }}</span></div></div>
 </div>
@@ -86,6 +86,14 @@ permalink: /personal/
 {% endfor %}
 </div>
 {% endif %}
+{% if site.data.games.size > 0 %}
+<h3>Mobile games</h3>
+<ul class="apps">
+{% for game in site.data.games %}
+<li><i aria-hidden="true">{{ game.icon | escape }}</i><b>{{ game.title | escape }}</b></li>
+{% endfor %}
+</ul>
+{% endif %}
 </div>
 </section>
 
@@ -99,7 +107,7 @@ permalink: /personal/
 <div class="where"><b>{{ stop.place | escape }}</b> <span>{{ stop.where | escape }}{% if stop.year %}, {{ stop.year }}{% endif %}</span></div>
 {% if stop.map %}<div class="map">
 {% include maps/{{ stop.map }}.html %}
-<svg class="line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="{{ stop.x }}" y1="{{ stop.y }}" x2="{{ stop.box_x }}" y2="{{ stop.box_y }}"/></svg>
+<svg class="line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line class="halo" x1="{{ stop.x }}" y1="{{ stop.y }}" x2="{{ stop.box_x }}" y2="{{ stop.box_y }}"/><line x1="{{ stop.x }}" y1="{{ stop.y }}" x2="{{ stop.box_x }}" y2="{{ stop.box_y }}"/></svg>
 <i class="dot" style="left:{{ stop.x }}%;top:{{ stop.y }}%"></i>
 <p class="pin {{ stop.side }}" style="{% if stop.side == 'left' %}right:{{ 100 | minus: stop.box_x }}%{% else %}left:{{ stop.box_x }}%{% endif %};top:{{ stop.box_y }}%"><b>{{ stop.note | escape }}</b><span>{{ stop.spot | escape }}</span></p>
 </div>{% endif %}

@@ -9,12 +9,21 @@
       year: 2008
     - title: Notting Hill
       year: 1999
+    - title: KPop Demon Hunters
+      year: 2025
+    - title: Last Christmas
+      year: 2019
 
 - heading: TV shows
   items:
     - title: MasterChef Junior (USA), season 7
       year: 2019
     - title: Culinary Class Wars
+      year: 2024
+
+- heading: US dramas
+  items:
+    - title: "Monsters: The Lyle and Erik Menendez Story"
       year: 2024
 
 - heading: K-dramas
