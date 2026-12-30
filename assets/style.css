@@ -74,13 +74,13 @@ section li + li { margin-top: 14px; }
 
 #snippets li { max-width: 34em; }
 #snippets li p { font-size: 15px; }
-#snippets ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 32px 24px; }
+#snippets ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 28px 20px; }
 #snippets li { grid-column: 1 / -1; margin: 0; }
 #snippets li + li { margin: 0; }
 #snippets li.picture { grid-column: auto; }
 #snippets figure { margin: 0; max-width: 480px; }
 #snippets img { display: block; width: 100%; height: auto; }
-#snippets figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; margin-top: 10px; font-size: 15px; }
+#snippets figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; margin-top: 10px; font-size: 14px; line-height: 1.45; }
 #snippets figcaption span { color: var(--quiet); }
 #snippets figcaption b { flex: 0 0 100%; font-weight: 400; }
 #snippets .open { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; transition: transform .3s ease; }
