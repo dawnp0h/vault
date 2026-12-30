@@ -13,7 +13,7 @@ permalink: /personal/
 <figcaption>{% if snippet.caption %}<b>{{ snippet.caption | escape }}</b>{% endif %}{% if snippet.story %}<q hidden>{{ snippet.story | escape }}</q>{% endif %}{% if snippet.place %}<i>{{ snippet.place | escape }}</i> {% endif %}<span>{{ snippet.credit | escape }}</span></figcaption>
 {% assign spot = site.data.places | where: "place", snippet.place | first %}{% if spot %}<div class="spot" hidden><div class="map">
 {% include maps/{{ spot.map }}.html %}
-<i class="dot" style="left:{{ spot.x }}%;top:{{ spot.y }}%"></i></div><b>{{ spot.place | escape }}</b></div>
+{% if spot.x %}<i class="dot" style="left:{{ spot.x }}%;top:{{ spot.y }}%"></i>{% endif %}</div><b>{{ spot.place | escape }}</b></div>
 {% endif %}</figure>{% endif %}{{ snippet.text | escape }}
 {% if snippet.source or snippet.date %}<p>{{ snippet.source | escape }}{% if snippet.source and snippet.date %}, {% endif %}{{ snippet.date | escape }}</p>{% endif %}</li>
 {% endfor %}

@@ -1,5 +1,6 @@
 # Where the snippet pictures were taken. place: the same name as in snippets.yml.
 # map: a drawing in _includes/maps, made from Natural Earth (public domain). x and y: where the dot sits on it, in percent from the left and top.
+# Leave x and y out to show the country without a dot.
 - place: Boston
   map: boston
   x: 56.8
@@ -20,3 +21,5 @@
   map: seoul
   x: 46.5
   y: 43.7
+- place: Indonesia
+  map: indonesia
