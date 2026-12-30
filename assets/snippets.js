@@ -18,29 +18,19 @@
         spot.className = 'spot';
         spot.href = link.getAttribute('href');
         spot.append(map.cloneNode(true));
-        ['b', 'small'].forEach(function (tag, i) {
-          var words = stop.querySelector(i ? '.where span' : '.where b').textContent;
-          var line = document.createElement(tag);
-          line.textContent = words;
-          if (words) spot.append(line);
-        });
+        var name = document.createElement('b');
+        name.textContent = stop.querySelector('.where b').textContent;
+        spot.append(name);
         frame.append(spot);
       }
       box.showModal();
       box.scrollTop = 0;
     });
   });
-  // keep each hover label inside the window
-  document.querySelectorAll('#snippets figure').forEach(function (f) {
-    var place = function () {
-      var r = f.getBoundingClientRect(), c = r.left + r.width / 2, half = 105, w = document.documentElement.clientWidth;
-      f.style.setProperty('--shift', Math.max(8 + half - c, Math.min(0, w - 8 - half - c)) + 'px');
-    };
-    f.addEventListener('pointerenter', place);
-    f.addEventListener('focusin', place);
-  });
   // the x, a link, or anywhere outside the polaroid closes it; Esc does too
   box.addEventListener('click', function (e) {
+    var card = e.target.closest('figure');
+    if (card && matchMedia('(hover: none)').matches) card.classList.toggle('words');
     if (e.target.closest('.shut, a') || !e.target.closest('figure, .spot')) box.close();
   });
 })();

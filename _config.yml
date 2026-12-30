@@ -5,7 +5,7 @@ project_topic: portfolio  # repos with this GitHub topic appear under Projects
 
 baseurl: /vault          # the repository name; use "" if it is renamed to dawnp0h.github.io
 permalink: /:title/
-timezone: Asia/Kuching
+timezone: Asia/Kuala_Lumpur
 markdown: kramdown
 collections:
   reviews:

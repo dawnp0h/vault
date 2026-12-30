@@ -5,6 +5,13 @@
 # A picture: image is a square file in assets/snippets, and alt describes it for people who can't see it.
 # caption: optional, a line about the picture. story: optional, shown only when the picture is opened. credit: who took it and when.
 # place: optional, the same name as in travel.yml. It links the picture and that map to each other.
+- image: borneo-moka.webp
+  alt: Oil painting style picture of a hand holding a white coffee cup with a big red bow sleeve, in a cafe with a snowy Christmas tree covered in red and gold baubles
+  caption: Christmas at MOKA Grounds Coffee
+  story: Weekly Sunday reflection and journalling on the week. In love with the Christmasy detail on the coffee zarf, and overall cosiness of the cafe.
+  place: Borneo
+  credit: "Picture: DCSCP (taken 29th November 2026). Edited with AI."
+
 - image: boston-esplanade.webp
   alt: Oil painting style picture of sunset over a wide river, with glowing clouds in a blue sky, a dark city skyline and a tour boat on the water
   caption: Walking by the Esplanade with MNR
@@ -24,3 +31,17 @@
   story: Managed to catch a glimpse of spring wildflowers on the patch of grass outside the hospital accommodation in late spring.
   place: Bangor
   credit: "Picture: DCSCP (taken 9th May 2024). Edited with AI."
+
+- image: newcastle-leper-window.webp
+  alt: Oil painting style picture of a small arched window recess in the thick, pale wall of a medieval church
+  caption: Leper Window in a medieval church in Newcastle
+  story: Used for people infected with leprosy to observe mass in medieval times at St Mary the Virgin, Ovingham, Newcastle. Hiking trip with Prof EO and daughter.
+  place: Newcastle upon Tyne
+  credit: "Picture: DCSCP (taken 18th April 2022). Edited with AI."
+
+- image: seoul-namsan.webp
+  alt: Oil painting style picture of a blue post with Dawn & Keren were here 12.03.16 painted on it in yellow, orange and red, beside a dark hill under a pale evening sky
+  caption: Shenanigans at Namsan Tower
+  story: Family and friend spent the whole day by Namsan Tower, Seoul.
+  place: Seoul
+  credit: "Picture: DCSCP (taken 12th March 2016). Edited with AI."

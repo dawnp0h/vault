@@ -32,19 +32,18 @@
   box_y: 31
   note: Master of Research (Cancer)
   spot: Newcastle University
-- place: Kuching
+- place: Borneo
   where: Sarawak, Malaysia
-  map: kuching
+  map: borneo
   x: 54.3
   y: 66.2
   side: top
   box_x: 47
   box_y: 42
   note: Home
-  spot: Kuching central
 - place: Sibu
   where: Sarawak, Malaysia
-  map: kuching
+  map: borneo
   x: 61.0
   y: 60.4
   side: top
