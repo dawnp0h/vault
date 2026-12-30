@@ -31,6 +31,10 @@
   groups:
     - label: Software
       tools: ArcGIS Pro
+    - label: Coursework completed
+      tools: Summer Cohort 2025, Center for Geographic Analysis, Harvard University
+    - label: Location
+      tools: CGIS Knafel Building, Cambridge, Massachusetts
 - title: Grey Literature Writing
   groups:
     - label: Aim
