@@ -1,42 +1,58 @@
 # Movies and shows under Reviews, one row of tiles per heading. Add an item under any heading, or a new heading.
+# picture: optional, an original painting in assets/films (never a still, a poster or the actors). The title and year show over it.
 - heading: Movies
   items:
     - title: Love Actually
       year: 2003
+      picture: love-actually.webp
     - title: Se7en
       year: 1995
+      picture: seven.webp
     - title: The Boy in the Striped Pajamas
       year: 2008
+      picture: striped-pajamas.webp
     - title: Notting Hill
       year: 1999
+      picture: notting-hill.webp
     - title: KPop Demon Hunters
       year: 2025
+      picture: kpop-demon-hunters.webp
     - title: Last Christmas
       year: 2019
+      picture: last-christmas.webp
     - title: The Twilight Saga
       year: 2008–2012
+      picture: twilight.webp
     - title: The Divergent Series
       year: 2014–2016
+      picture: divergent.webp
 
 - heading: TV shows
   items:
     - title: MasterChef Junior (USA), season 7
       year: 2019
+      picture: masterchef-junior.webp
     - title: Culinary Class Wars
       year: 2024
+      picture: culinary-class-wars.webp
 
 - heading: US dramas
   items:
     - title: "Monsters: The Lyle and Erik Menendez Story"
       year: 2024
+      picture: menendez.webp
     - title: The Murder of JonBenét Ramsey
       year: 2026
+      picture: jonbenet-ramsey.webp
 
 - heading: K-dramas
   items:
     - title: Crash Landing on You
       year: 2019
+      picture: crash-landing-on-you.webp
     - title: The Glory
       year: 2022
+      picture: the-glory.webp
     - title: 100 Days of Deception
       year: 2026
+      picture: 100-days-of-deception.webp

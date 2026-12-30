@@ -90,7 +90,7 @@ permalink: /personal/
 <h3>{{ group.heading | escape }}</h3>
 <ul class="row">
 {% for item in group['items'] %}
-<li tabindex="0"><b>{{ item.title | escape }}</b><time>{{ item.year }}</time></li>
+<li tabindex="0"{% if item.picture %} class="painted"{% endif %}>{% if item.picture %}<img src="{{ '/assets/films/' | append: item.picture | relative_url }}" alt="" width="640" height="395" loading="lazy">{% endif %}<b>{{ item.title | escape }}</b><time>{{ item.year }}</time></li>
 {% endfor %}
 </ul>
 {% endfor %}
