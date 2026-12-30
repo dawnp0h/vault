@@ -58,6 +58,34 @@ permalink: /personal/
 </ul>
 </section>
 {% endif %}
+{% if site.data.music.size > 0 %}
+<section id="music" class="review">
+<h2>Reviews <small>Music</small></h2>
+<div>
+<div class="music" data-rows="2">
+{% for group in site.data.music %}
+<div class="genre">
+<h4>{{ group.heading | escape }}</h4>
+<div class="tapes">
+{% for tape in group.tapes %}
+{% assign place = forloop.index0 | modulo: 6 %}
+{% if place == 0 %}<ul class="stack">{% endif %}
+<li tabindex="0">
+<div class="tape{% if tape.pale %} pale{% endif %}"{% if tape.lang %} lang="{{ tape.lang }}"{% endif %}>
+<div class="edge"><b>{{ tape.title | escape }}</b><span class="by"><span>{{ tape.artist | escape }}</span><span>{{ tape.released | escape }}</span></span></div>
+<div class="face{% if tape.cover %} art{% endif %}" aria-hidden="true">{% if tape.cover %}<img src="{{ tape.cover | prepend: '/assets/covers/' | relative_url }}" alt="">{% endif %}<div class="label{% if tape.picture %} oil{% endif %}">{% if tape.picture %}<img src="{{ tape.picture | prepend: '/assets/tapes/' | relative_url }}" alt="">{% endif %}<b>{{ tape.title | escape }}</b><div class="window"><i></i><i></i></div><span>{{ tape.artist | escape }}, {{ tape.released | escape }}</span></div></div>
+</div>
+</li>
+{% if place == 5 or forloop.last %}</ul>{% endif %}
+{% endfor %}
+</div>
+</div>
+{% endfor %}
+</div>
+</div>
+</section>
+{% endif %}
+
 {% if site.data.books.size > 0 %}
 <section id="books" class="review">
 <h2>Reviews <small>Books</small></h2>
@@ -81,34 +109,6 @@ permalink: /personal/
 </li>
 {% endfor %}
 </ul>
-</div>
-{% endfor %}
-</div>
-</div>
-</section>
-{% endif %}
-
-{% if site.data.music.size > 0 %}
-<section id="music" class="review">
-<h2>Reviews <small>Music</small></h2>
-<div>
-<div class="music" data-rows="2">
-{% for group in site.data.music %}
-<div class="genre">
-<h4>{{ group.heading | escape }}</h4>
-<div class="tapes">
-{% for tape in group.tapes %}
-{% assign place = forloop.index0 | modulo: 6 %}
-{% if place == 0 %}<ul class="stack">{% endif %}
-<li tabindex="0">
-<div class="tape{% if tape.pale %} pale{% endif %}"{% if tape.lang %} lang="{{ tape.lang }}"{% endif %}>
-<div class="edge"><b>{{ tape.title | escape }}</b><span class="by"><span>{{ tape.artist | escape }}</span><span>{{ tape.released | escape }}</span></span></div>
-<div class="face{% if tape.cover %} art{% endif %}" aria-hidden="true">{% if tape.cover %}<img src="{{ tape.cover | prepend: '/assets/covers/' | relative_url }}" alt="">{% endif %}<div class="label{% if tape.picture %} oil{% endif %}">{% if tape.picture %}<img src="{{ tape.picture | prepend: '/assets/tapes/' | relative_url }}" alt="">{% endif %}<b>{{ tape.title | escape }}</b><div class="window"><i></i><i></i></div><span>{{ tape.artist | escape }}, {{ tape.released | escape }}</span></div></div>
-</div>
-</li>
-{% if place == 5 or forloop.last %}</ul>{% endif %}
-{% endfor %}
-</div>
 </div>
 {% endfor %}
 </div>

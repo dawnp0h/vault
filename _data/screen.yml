@@ -1,6 +1,6 @@
 # Movies and shows under Reviews, one row of tiles per heading. Add an item under any heading, or a new heading.
 # picture: optional, an original painting in assets/films (never a still, a poster or the actors). The title and year show over it.
-- heading: Movies
+- heading: "Movies: Love and romance"
   items:
     - title: Love Actually
       year: 2003
@@ -8,48 +8,57 @@
     - title: Crazy Rich Asians
       year: 2018
       picture: crazy-rich-asians.webp
-    - title: Lion
-      year: 2016
-      picture: lion.webp
-    - title: Se7en
-      year: 1995
-      picture: seven.webp
-    - title: The Boy in the Striped Pajamas
-      year: 2008
-      picture: striped-pajamas.webp
     - title: Notting Hill
       year: 1999
       picture: notting-hill.webp
-    - title: KPop Demon Hunters
-      year: 2025
-      picture: kpop-demon-hunters.webp
     - title: Last Christmas
       year: 2019
       picture: last-christmas.webp
     - title: Casablanca
       year: 1942
       picture: casablanca.webp
-    - title: Les Misérables
-      year: 2012
-      picture: les-miserables.webp
-    - title: Proxies
-      year: 2026
-      picture: proxies.webp
-    - title: "Taylor Swift: The Eras Tour"
-      year: 2023
-      picture: eras-tour.webp
-    - title: "Avengers: Doomsday"
-      year: 2026
-      picture: doomsday.webp
     - title: When Harry Met Sally
       year: 1989
       picture: when-harry-met-sally.webp
+
+- heading: "Movies: Courage and survival"
+  items:
+    - title: Lion
+      year: 2016
+      picture: lion.webp
+    - title: The Boy in the Striped Pajamas
+      year: 2008
+      picture: striped-pajamas.webp
+    - title: Les Misérables
+      year: 2012
+      picture: les-miserables.webp
     - title: Unbroken
       year: 2014
       picture: unbroken.webp
     - title: 12 Years a Slave
       year: 2013
       picture: 12-years-a-slave.webp
+
+- heading: "Movies: Crime and mystery"
+  items:
+    - title: Se7en
+      year: 1995
+      picture: seven.webp
+    - title: Proxies
+      year: 2026
+      picture: proxies.webp
+
+- heading: "Movies: Music and heroes"
+  items:
+    - title: KPop Demon Hunters
+      year: 2025
+      picture: kpop-demon-hunters.webp
+    - title: "Taylor Swift: The Eras Tour"
+      year: 2023
+      picture: eras-tour.webp
+    - title: "Avengers: Doomsday"
+      year: 2026
+      picture: doomsday.webp
 
 - heading: Film series
   items:

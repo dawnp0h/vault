@@ -12,3 +12,6 @@
   pale: true
 - title: Wavelength
   drawing: wavelength
+- title: Bananagrams
+  drawing: bananagrams
+  pale: true
