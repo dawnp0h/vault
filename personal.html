@@ -62,7 +62,7 @@ permalink: /personal/
 <section id="music" class="review">
 <h2>Reviews <small>Music</small></h2>
 <div>
-<div class="music" data-rows="2">
+<div class="music" data-rows="1">
 {% for group in site.data.music %}
 <div class="genre">
 <h4>{{ group.heading | escape }}</h4>
@@ -90,7 +90,7 @@ permalink: /personal/
 <section id="books" class="review">
 <h2>Reviews <small>Books</small></h2>
 <div>
-<div class="shelves" data-rows="2">
+<div class="shelves" data-rows="1">
 {% for shelf in site.data.books %}
 {% assign sorted = shelf.books | sort: "height" | reverse %}
 {% assign want = sorted | where: "want", true %}
