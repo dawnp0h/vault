@@ -103,6 +103,9 @@ section li + li { margin-top: 14px; }
 #polaroid figcaption b { font-size: 1.07em; font-weight: 600; }
 #polaroid figcaption q { quotes: none; }
 #polaroid figcaption span { color: #d0d3da; font-size: .87em; }
+@media (max-width: 480px) {
+  #polaroid figcaption { padding: 8px 10px; font-size: 12px; line-height: 1.3; }
+}
 /* where it was taken: a small map at the left of the screen, halfway down */
 #polaroid .spot { grid-column: 1; grid-row: 1; color-scheme: light; box-sizing: border-box; width: 100%; padding: 5px; border: 0; background: #fff; color: #15171c; font-size: 12px; line-height: 1.3; animation: fade .6s ease; }
 #polaroid .spot b { display: block; margin-top: 5px; font-weight: 600; }
