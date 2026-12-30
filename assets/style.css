@@ -70,19 +70,25 @@ section li + li { margin-top: 14px; }
 #travel .pin.left { margin-left: 8px; }
 #travel .pin.top { width: max-content; transform: translate(-50%, -100%); text-align: center; }
 .pin b { display: block; font-weight: 600; }
-.pin span { display: block; font-size: 13px; }
+.pin span { display: block; font-size: 13px; text-wrap: balance; }
 
 #snippets li { max-width: 34em; }
 #snippets li p { font-size: 15px; }
-#snippets ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 28px 20px; }
+#snippets ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 14px; }
 #snippets li { grid-column: 1 / -1; margin: 0; }
 #snippets li + li { margin: 0; }
 #snippets li.picture { grid-column: auto; }
 #snippets figure { margin: 0; max-width: 480px; }
 #snippets img { display: block; width: 100%; height: auto; }
-#snippets figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; margin-top: 10px; font-size: 14px; line-height: 1.45; }
-#snippets figcaption span { color: var(--quiet); }
-#snippets figcaption b { flex: 0 0 100%; font-weight: 400; }
+/* the words: a small black label under the picture, shown on hover or keyboard focus. --shift keeps it on the screen, and it stays narrow while hidden so the page never scrolls sideways */
+#snippets figure { position: relative; }
+#snippets figcaption { position: absolute; z-index: 5; top: calc(100% + 10px); left: 0; width: 100%; box-sizing: border-box; padding: 9px 12px; background: var(--ink); color: var(--bg); border-radius: 3px; font-size: 13px; line-height: 1.4; opacity: 0; visibility: hidden; pointer-events: none; }
+#snippets figcaption :is(b, a, span) { display: block; color: inherit; border: 0; text-decoration: none; }
+#snippets figcaption b { font-size: 14px; font-weight: 600; }
+#snippets .open:focus-visible + figcaption { left: 50%; width: 210px; opacity: 1; visibility: visible; transform: translate(calc(-50% + var(--shift, 0px)), 0); animation: fade .2s ease; }
+@media (hover: hover) {
+  #snippets .open:hover + figcaption { left: 50%; width: 210px; opacity: 1; visibility: visible; transform: translate(calc(-50% + var(--shift, 0px)), 0); animation: fade .2s ease; }
+}
 #snippets .open { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; transition: transform .3s ease; }
 #snippets .open:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
 #snippets .picture { transition: opacity .3s ease; }
@@ -94,22 +100,33 @@ section li + li { margin-top: 14px; }
 /* An opened picture: a polaroid on a black screen. It stays white in dark mode */
 #polaroid { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgb(0 0 0 / .96); overflow: auto; }
 #polaroid::backdrop { background: none; }
-#polaroid div { display: grid; place-items: center; min-height: 100%; padding: 64px 20px 32px; box-sizing: border-box; }
-#polaroid figure { box-sizing: border-box; width: min(100%, max(300px, 100dvh - 270px)); margin: 0; padding: 18px 18px 26px; background: #fff; color: #15171c; transform: rotate(-1deg); }
+#polaroid > div { display: grid; gap: 24px; place-items: center; align-content: center; min-height: 100%; padding: 64px 20px 32px; box-sizing: border-box; }
+#polaroid figure { box-sizing: border-box; width: min(100%, max(300px, 100dvh - 270px)); margin: 0; padding: 18px 18px 26px; background: #fff; color: #15171c; }
 #polaroid img { display: block; width: 100%; height: auto; }
 #polaroid figcaption { display: grid; gap: 6px; margin-top: 16px; font-size: 16px; line-height: 1.45; }
 #polaroid figcaption b { font-weight: 600; }
 #polaroid figcaption q { quotes: none; }
 #polaroid figcaption a { justify-self: start; color: inherit; }
 #polaroid figcaption span { color: #666b76; font-size: 14px; }
+/* where it was taken: a small map to the left of the picture, or under it on a phone */
+#polaroid .spot { color-scheme: light; box-sizing: border-box; width: 200px; padding: 10px 10px 8px; border: 0; background: #fff; color: #15171c; font-size: 14px; line-height: 1.35; text-decoration: none; animation: fade .6s ease; }
+#polaroid .spot :is(.nation, .pin, .line) { display: none; }
+#polaroid .spot :is(b, small) { display: block; font-weight: 600; }
+#polaroid .spot b { margin-top: 8px; }
+#polaroid .spot small { font-size: 12px; font-weight: 400; color: #666b76; }
+@media (min-width: 720px) {
+  #polaroid > div:has(.spot) { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+  #polaroid > div:has(.spot) figure { grid-column: 2; grid-row: 1; width: min(100vw - 400px, max(300px, 100dvh - 270px)); }
+  #polaroid .spot { grid-column: 1; grid-row: 1; justify-self: start; width: min(100%, 260px); }
+}
 #polaroid .shut { position: fixed; z-index: 1; top: 12px; right: 16px; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: #fff; font-family: inherit; font-size: 36px; line-height: 1; cursor: pointer; }
 #polaroid .shut:focus-visible { outline: 2px solid #9db0ff; }
 #polaroid[open] { animation: fade .25s ease; }
 #polaroid[open] figure { animation: drop .5s cubic-bezier(.2, .9, .3, 1.15); }
 @keyframes fade { from { opacity: 0; } }
-@keyframes drop { from { opacity: 0; transform: translateY(60px) rotate(-9deg) scale(.8); } }
+@keyframes drop { from { opacity: 0; transform: translateY(60px) scale(.85); } }
 @media (prefers-reduced-motion: reduce) {
-  #polaroid[open], #polaroid[open] figure { animation: none; }
+  #polaroid[open], #polaroid[open] figure, #polaroid .spot, #snippets figcaption { animation: none !important; }
   #snippets .open, #snippets .picture { transition: none; }
   #snippets .open:hover { transform: none; }
 }
