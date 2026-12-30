@@ -96,5 +96,5 @@ permalink: /professional/
 </section>
 {% endif %}
 
-<script src="{{ '/assets/more.js' | relative_url }}"></script>
-<script src="{{ '/assets/projects.js' | relative_url }}"></script>
+<script src="{{ '/assets/more.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/projects.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
