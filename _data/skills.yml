@@ -1,4 +1,12 @@
 # Skills on the Professional page, each with labelled groups. links: use instead of tools when the words should be links.
+- title: Systematic Review
+  groups:
+    - label: Submission platform
+      tools: PROSPERO (Systematic Reviews), Open Science Framework (Scoping Reviews)
+    - label: Protocol submission
+      tools: BMC Systematic Reviews, JBI Evidence Synthesis
+    - label: Selection phase platform
+      tools: Covidence, Rayyan
 - title: Website Development
   groups:
     - label: Platform
@@ -11,14 +19,6 @@
           url: https://dawnp0h.github.io/screen2treat/
         - text: This website
           url: /
-- title: Systematic Review
-  groups:
-    - label: Submission platform
-      tools: PROSPERO (Systematic Reviews), Open Science Framework (Scoping Reviews)
-    - label: Protocol submission
-      tools: BMC Systematic Reviews, JBI Evidence Synthesis
-    - label: Selection phase platform
-      tools: Covidence, Rayyan
 - title: AI-Assisted Development
   groups:
     - label: Tool
@@ -27,3 +27,18 @@
       tools: Website development, design iteration, image creation
     - label: Practice
       tools: Directing, reviewing and approving all AI-assisted work
+- title: Geospatial Analysis
+  groups:
+    - label: Software
+      tools: ArcGIS Pro
+- title: Grey Literature Writing
+- title: Virtual Event Coordination
+  groups:
+    - label: Platform
+      tools: Zoom
+    - label: Event series
+      links:
+        - text: A Comprehensive Approach to Financing Global Surgical Care
+          url: https://www.pgssc.org/financing-series
+    - label: Host
+      tools: Program in Global Surgery and Social Change (PGSSC), Harvard Medical School
