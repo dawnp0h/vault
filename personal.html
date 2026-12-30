@@ -12,9 +12,9 @@ permalink: /personal/
 <li id="snippet-{{ forloop.index }}"{% if snippet.image %} class="picture"{% endif %}{% if forloop.index > 3 %} inert{% endif %}>{% if snippet.image %}<figure>
 <button class="open" type="button"><img src="{{ '/assets/snippets/' | append: snippet.image | relative_url }}" alt="{{ snippet.alt | escape }}" width="1600" height="1600" loading="lazy"></button>
 <figcaption>{% if snippet.caption %}<b>{{ snippet.caption | escape }}</b>{% endif %}{% if snippet.story %}<q hidden>{{ snippet.story | escape }}</q>{% endif %}{% if snippet.place %}<i>{{ snippet.place | escape }}</i> {% endif %}<span>{{ snippet.credit | escape }}</span></figcaption>
-{% assign spot = site.data.places | where: "place", snippet.place | first %}{% if spot %}<div class="spot" hidden><div class="map">
+{% assign spot = site.data.places | where: "place", snippet.place | first %}{% if spot %}<div class="spot" hidden><div class="map"{% if spot.label %} tabindex="0"{% endif %}>
 {% include maps/{{ spot.map }}.html %}
-{% if spot.x %}<i class="dot" style="left:{{ spot.x }}%;top:{{ spot.y }}%"></i>{% endif %}</div><b>{{ spot.place | escape }}</b></div>
+{% if spot.x %}<i class="dot" style="left:{{ spot.x }}%;top:{{ spot.y }}%"></i><span class="tip" style="--x:{{ spot.x }}%;top:{{ spot.y }}%">{{ spot.label | default: spot.place | escape }}</span>{% endif %}</div><b>{{ spot.place | escape }}</b></div>
 {% endif %}</figure>{% endif %}{{ snippet.text | escape }}
 {% if snippet.source or snippet.date %}<p>{{ snippet.source | escape }}{% if snippet.source and snippet.date %}, {% endif %}{{ snippet.date | escape }}</p>{% endif %}</li>
 {% endfor %}
