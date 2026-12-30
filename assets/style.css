@@ -346,9 +346,46 @@ section .boxes li + li { margin-top: 0; }
 .lid::after { top: 100%; left: -1px; width: 150px; height: 14px; transform: skewX(45deg); transform-origin: 0 0; }
 .lid b { font-weight: 600; font-size: 17px; line-height: 1.2; text-align: center; }
 .lid svg { flex: 0 1 auto; min-height: 0; }
-.lid svg { width: 118px; height: auto; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.lid svg { overflow: visible; width: 118px; height: auto; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .lid .fill { fill: currentColor; }
-.boxes li:hover .lid { transform: translate(-3px, -6px); }
+.boxes li:is(:hover, :focus) .lid { transform: translate(-3px, -6px); }
+.boxes li { outline: none; }
+.boxes li:focus-visible .lid { outline: 2px solid var(--link); outline-offset: 4px; }
+/* While the cursor is on a box (or after a tap), the drawing on its lid moves in a way that suits the game */
+.lid g { transform-box: fill-box; transform-origin: 50% 50%; }
+.lid :is(.palm, .needle, .howl) { transform-box: view-box; }
+.lid .palm { transform-origin: 50px 50px; }
+.lid .needle { transform-origin: 60px 68px; }
+.lid .howl { transform-origin: 48px 68px; }
+.lid .tail { transform-origin: 100% 100%; }
+.lid .hat { transform-origin: 90% 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  .boxes li:is(:hover, :focus) .pop { animation: pop 2.1s ease-in-out calc(var(--i) * .12s) infinite; }
+  .boxes li:is(:hover, :focus) .palm { animation: palm 2.4s ease-in-out infinite; }
+  .boxes li:is(:hover, :focus) .boat { animation: boat 2.4s ease-in-out infinite; }
+  .boxes li:is(:hover, :focus) .wave { animation: wave 2.4s ease-in-out infinite; }
+  .boxes li:is(:hover, :focus) .back { animation-direction: reverse; }
+  .boxes li:is(:hover, :focus) .flip { animation: flip 2.4s ease-in-out calc(var(--i) * .16s) infinite; }
+  .boxes li:is(:hover, :focus) .hat { animation: hat 2.4s ease-in-out infinite; }
+  .boxes li:is(:hover, :focus) .howl { animation: howl 2.6s ease-in-out infinite; }
+  .boxes li:is(:hover, :focus) .tail { animation: tail .65s ease-in-out infinite; }
+  .boxes li:is(:hover, :focus) .twinkle { animation: twinkle 1.3s ease-in-out calc(var(--i) * .3s) infinite; }
+  .boxes li:is(:hover, :focus) .needle { animation: needle 3s cubic-bezier(.45, 0, .4, 1) infinite; }
+  .boxes li:is(:hover, :focus) .sway { animation: sway 1.6s ease-in-out infinite; }
+  .boxes li:is(:hover, :focus) .hop { animation: hop 1.8s ease-in-out calc(var(--i) * .13s) infinite; }
+}
+@keyframes pop { 0%, 40%, 100% { transform: none; } 20% { transform: translateY(-4px) scale(1.14); } }
+@keyframes palm { 0%, 100% { transform: none; } 30% { transform: rotate(7deg); } 70% { transform: rotate(-5deg); } }
+@keyframes boat { 0%, 100% { transform: none; } 30% { transform: translate(3px, -2px) rotate(-5deg); } 70% { transform: translate(-3px, 1px) rotate(5deg); } }
+@keyframes wave { 0%, 100% { transform: none; } 50% { transform: translateX(5px); } }
+@keyframes flip { 0%, 45%, 100% { transform: none; } 22% { transform: scaleX(0); } }
+@keyframes hat { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(-4px) rotate(9deg); } }
+@keyframes howl { 0%, 75%, 100% { transform: none; } 25%, 50% { transform: rotate(-8deg); } }
+@keyframes tail { 0%, 100% { transform: none; } 50% { transform: rotate(16deg); } }
+@keyframes twinkle { 0%, 100% { transform: none; opacity: 1; } 50% { transform: scale(.4) rotate(45deg); opacity: .4; } }
+@keyframes needle { 0%, 100% { transform: none; } 18% { transform: rotate(-42deg); } 48% { transform: rotate(74deg); } 60%, 80% { transform: rotate(62deg); } }
+@keyframes sway { 0%, 100% { transform: none; } 30% { transform: rotate(-9deg); } 70% { transform: rotate(7deg); } }
+@keyframes hop { 0%, 45%, 100% { transform: none; } 22% { transform: translateY(-6px) rotate(12deg); } }
 @media (prefers-reduced-motion: reduce) { .lid { transition: none; } }
 
 /* Pointing at one book, cassette, tile, game or box dims the others in its section */

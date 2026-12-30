@@ -135,7 +135,7 @@ permalink: /personal/
 <div>
 <ul class="boxes" data-rows="2">
 {% for game in site.data.boardgames %}
-<li{% if game.pale %} class="pale"{% endif %}><div class="lid">{% if game.drawing %}{% include boxes/{{ game.drawing }}.html %}{% endif %}<b>{{ game.title | escape }}</b></div></li>
+<li tabindex="0"{% if game.pale %} class="pale"{% endif %}><div class="lid">{% if game.drawing %}{% include boxes/{{ game.drawing }}.html %}{% endif %}<b>{{ game.title | escape }}</b></div></li>
 {% endfor %}
 </ul>
 </div>
