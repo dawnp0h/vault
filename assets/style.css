@@ -298,6 +298,8 @@ section .wanted { padding-bottom: 32px; }
 section .figures li + li { margin-top: 0; }
 .figures li { position: relative; outline: none; transition: opacity .3s ease; }
 .figures svg { display: block; width: 100%; height: auto; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: opacity .25s ease; }
+/* the person is drawn smaller than the frame, which keeps its size */
+.figures path { transform: scale(.75); transform-origin: 100px 120px; stroke-width: 2.4; }
 .figures div { position: absolute; z-index: 2; top: 50%; left: 0; right: 0; transform: translateY(-50%); display: flex; flex-direction: column; padding: 14px 6px; color: #fff; font-size: 15px; line-height: 1.4; text-align: center; text-wrap: balance; opacity: 0; transition: opacity .25s ease; }
 .figures li::before { content: ""; position: absolute; z-index: 1; inset: -6px; border-radius: 14px; background: rgb(8 9 13 / .76); filter: blur(6px); opacity: 0; transition: opacity .25s ease; }
 .figures li:is(:hover, :focus)::before { opacity: 1; }
