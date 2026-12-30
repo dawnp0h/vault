@@ -79,7 +79,7 @@ permalink: /personal/
 <li tabindex="0">
 <div class="tape{% if tape.pale %} pale{% endif %}"{% if tape.lang %} lang="{{ tape.lang }}"{% endif %}>
 <div class="edge"><b>{{ tape.title | escape }}</b><span class="by"><span>{{ tape.artist | escape }}</span><span>{{ tape.released | escape }}</span></span></div>
-<div class="face{% if tape.cover %} art{% endif %}" aria-hidden="true">{% if tape.cover %}<img src="{{ tape.cover | prepend: '/assets/covers/' | relative_url }}" alt="">{% endif %}<div class="label"><b>{{ tape.title | escape }}</b><div class="window"><i></i><i></i></div><span>{{ tape.artist | escape }}, {{ tape.released | escape }}</span></div></div>
+<div class="face{% if tape.cover %} art{% endif %}" aria-hidden="true">{% if tape.cover %}<img src="{{ tape.cover | prepend: '/assets/covers/' | relative_url }}" alt="">{% endif %}<div class="label{% if tape.picture %} oil{% endif %}">{% if tape.picture %}<img src="{{ tape.picture | prepend: '/assets/tapes/' | relative_url }}" alt="">{% endif %}<b>{{ tape.title | escape }}</b><div class="window"><i></i><i></i></div><span>{{ tape.artist | escape }}, {{ tape.released | escape }}</span></div></div>
 </div>
 </li>
 {% if place == 5 or forloop.last %}</ul>{% endif %}
