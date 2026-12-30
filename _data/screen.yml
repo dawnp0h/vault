@@ -26,6 +26,12 @@
     - title: Les Misérables
       year: 2012
       picture: les-miserables.webp
+    - title: Proxies
+      year: 2026
+      picture: proxies.webp
+    - title: "Taylor Swift: The Eras Tour"
+      year: 2023
+      picture: eras-tour.webp
 
 - heading: Film series
   items:
