@@ -77,9 +77,15 @@
 
 - heading: K-dramas
   items:
+    - title: When Life Gives You Tangerines
+      year: 2025
+      picture: when-life-gives-you-tangerines.webp
     - title: Crash Landing on You
       year: 2019
       picture: crash-landing-on-you.webp
+    - title: Descendants of the Sun
+      year: 2016
+      picture: descendants-of-the-sun.webp
     - title: The Glory
       year: 2022
       picture: the-glory.webp
