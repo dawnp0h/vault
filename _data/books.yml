@@ -125,3 +125,30 @@
       width: 13.5
       thickness: 1.9
       want: true
+
+- heading: Non-Fiction
+  books:
+    - title: The Immortal Life of Henrietta Lacks
+      author: Rebecca Skloot
+      year: 2010
+      height: 25        # Crown hardcover, 2010
+      width: 16
+      thickness: 3
+
+    - title: Reimagining Global Health
+      subtitle: An Introduction
+      author: Paul Farmer, Jim Yong Kim, Arthur Kleinman & Matthew Basilico
+      short: Paul Farmer et al.
+      year: 2013
+      height: 24        # University of California Press, 2013
+      width: 15.2
+      thickness: 3.4
+      pale: true
+
+    - title: Our Bodies, Ourselves
+      author: Boston Women's Health Book Collective
+      year: 1973        # first edition under this title in book form; began in 1970 as the booklet Women and Their Bodies
+      height: 28        # Simon and Schuster, 1973
+      width: 21.5
+      thickness: 2.2
+      want: true

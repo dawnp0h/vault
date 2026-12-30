@@ -1,4 +1,19 @@
-# Short notes, newest first. Only text is needed; source and date are optional.
+# Short notes and pictures, newest first. A note needs only text; source and date are optional.
 # - text: A short thought, quote or note.
 #   source: Where it came from
 #   date: 30 Dec 2026
+# A picture: image is a square file in assets/snippets, and alt describes it for people who can't see it.
+# caption: optional, a line about the picture. story: optional, shown only when the picture is opened. credit: who took it and when.
+# place: optional, the same name as in travel.yml. It links the picture and that map to each other.
+- image: boston-esplanade.webp
+  alt: Oil painting style picture of sunset over a wide river, with glowing clouds in a blue sky, a dark city skyline and a tour boat on the water
+  caption: Walking by the Esplanade with MNR
+  place: Boston
+  credit: "Picture: DCSCP (taken 10th July 2026). Edited with AI."
+
+- image: boston-sunset.webp
+  alt: Oil painting style picture of an orange and purple sunset over a Boston street, with a tall chimney, a green and white tram, a bus and cars on a wet road
+  caption: Sunset by the Brigham Circle junction
+  story: MAJ decided to watch the sunset halfway through lemon zesting for a pilot cake intended for BHF.
+  place: Boston
+  credit: "Picture: MAJ (taken 23rd June 2026). Edited with AI."

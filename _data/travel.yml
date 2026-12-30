@@ -1,7 +1,17 @@
 # Places under Travel, shown in this order. year is optional.
-# map: a drawing in _includes/maps. x and y: where the dot sits on it, in percent from the left and top.
+# map: a drawing in _includes/maps, made from Natural Earth (public domain). x and y: where the dot sits on it, in percent from the left and top.
 # note and spot: the two lines in the text box. side: which side of the dot the box is on, left, right or top.
 # box_x and box_y: where the line from the dot meets the box.
+- place: Boston
+  where: Massachusetts, United States
+  map: boston
+  x: 56.8
+  y: 52.8
+  side: top
+  box_x: 63
+  box_y: 31
+  note: Paul Farmer Global Surgery Fellowship
+  spot: Harvard
 - place: Bangor
   where: North Wales
   map: bangor
@@ -32,6 +42,15 @@
   box_y: 42
   note: Home
   spot: Kuching central
+- place: Sibu
+  where: Sarawak, Malaysia
+  map: kuching
+  x: 61.0
+  y: 60.4
+  side: top
+  box_x: 51
+  box_y: 40
+  note: Second home
 - place: Seoul
   where: South Korea
   map: seoul
@@ -42,3 +61,11 @@
   box_y: 26
   note: First meal in Seoul
   spot: Hongdae, trip with family and KL
+- place: Singapore
+  map: singapore
+  x: 49.5
+  y: 55.0
+  side: right
+  box_x: 61
+  box_y: 58
+  note: Occasional trips to see aunt
