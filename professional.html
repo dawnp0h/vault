@@ -23,14 +23,22 @@ permalink: /professional/
 
 {% if site.data.publications.size > 0 %}
 <section id="publications">
+<div>
 <h2>Publications</h2>
+<div class="find" hidden>
+<p id="find-label">Find by tag</p>
+<div class="tags" role="group" aria-labelledby="find-label">{% for tag in site.data.tags %}<button class="tag" type="button" aria-pressed="false">{{ tag | escape }}</button>{% endfor %}</div>
+<p><span role="status"></span> <button class="all" type="button" hidden>Show all</button></p>
+</div>
+</div>
 <div>
 <ul class="papers{% if site.data.publications.size > 2 %} folded{% endif %}" id="paper-list" data-shown="2">
 {% for paper in site.data.publications %}
 <li{% if forloop.index > 2 %} inert{% endif %}><b>{{ paper.title | escape }}</b>
 <p>{{ paper.authors | escape | replace: "Dawn Celine Siaw Chern Poh", "<strong>Dawn Celine Siaw Chern Poh</strong>" }}</p>
 <p><i>{{ paper.journal | escape }}</i>, {{ paper.details | escape }}</p>
-<a href="{{ paper.link | escape }}" target="_blank" rel="noopener" aria-label="View full-text: {{ paper.title | escape }}">View full-text <span aria-hidden="true">→</span></a></li>
+<a href="{{ paper.link | escape }}" target="_blank" rel="noopener" aria-label="View full-text: {{ paper.title | escape }}">View full-text <span aria-hidden="true">→</span></a>
+<div class="tags">{% for tag in paper.tags %}<button class="tag" type="button" aria-pressed="false">{{ tag | escape }}</button>{% endfor %}</div></li>
 {% endfor %}
 </ul>
 {% if site.data.publications.size > 2 %}<button class="more" type="button" aria-expanded="false" aria-controls="paper-list">See more</button>
@@ -88,4 +96,5 @@ permalink: /professional/
 {% endif %}
 
 <script src="{{ '/assets/more.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/tags.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <script src="{{ '/assets/projects.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
