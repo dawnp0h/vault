@@ -27,6 +27,26 @@ permalink: /personal/
 {% endif %}
 </section>
 
+{% if site.data.screen.size > 0 %}
+<section id="filmography" class="review">
+<h2>Reviews <small>Filmography</small></h2>
+<div>
+<div class="stream" data-rows="2">
+{% for group in site.data.screen %}
+<div class="tier">
+<h3>{{ group.heading | escape }}</h3>
+<ul class="row">
+{% for item in group['items'] %}
+<li tabindex="0"{% if item.picture %} class="painted"{% endif %}>{% if item.picture %}<img src="{{ '/assets/films/' | append: item.picture | relative_url }}" alt="" width="640" height="395" loading="lazy">{% endif %}<b>{{ item.title | escape }}</b><time>{{ item.year }}</time></li>
+{% endfor %}
+</ul>
+</div>
+{% endfor %}
+</div>
+</div>
+</section>
+{% endif %}
+
 {% if site.reviews.size > 0 %}
 <section id="reviews" class="review">
 <h2>Reviews</h2>
@@ -59,26 +79,6 @@ permalink: /personal/
 <div class="pages"></div>
 </div>
 </li>
-{% endfor %}
-</ul>
-</div>
-{% endfor %}
-</div>
-</div>
-</section>
-{% endif %}
-
-{% if site.data.screen.size > 0 %}
-<section id="filmography" class="review">
-<h2>Reviews <small>Filmography</small></h2>
-<div>
-<div class="stream" data-rows="2">
-{% for group in site.data.screen %}
-<div class="tier">
-<h3>{{ group.heading | escape }}</h3>
-<ul class="row">
-{% for item in group['items'] %}
-<li tabindex="0"{% if item.picture %} class="painted"{% endif %}>{% if item.picture %}<img src="{{ '/assets/films/' | append: item.picture | relative_url }}" alt="" width="640" height="395" loading="lazy">{% endif %}<b>{{ item.title | escape }}</b><time>{{ item.year }}</time></li>
 {% endfor %}
 </ul>
 </div>
