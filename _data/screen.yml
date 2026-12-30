@@ -1,26 +1,5 @@
 # Movies and shows under Reviews, one row of tiles per heading. Add an item under any heading, or a new heading.
 # picture: optional, an original painting in assets/films (never a still, a poster or the actors). The title and year show over it.
-- heading: "Movies: Love and romance"
-  items:
-    - title: Love Actually
-      year: 2003
-      picture: love-actually.webp
-    - title: Crazy Rich Asians
-      year: 2018
-      picture: crazy-rich-asians.webp
-    - title: Notting Hill
-      year: 1999
-      picture: notting-hill.webp
-    - title: Last Christmas
-      year: 2019
-      picture: last-christmas.webp
-    - title: Casablanca
-      year: 1942
-      picture: casablanca.webp
-    - title: When Harry Met Sally
-      year: 1989
-      picture: when-harry-met-sally.webp
-
 - heading: "Movies: Courage and survival"
   items:
     - title: Lion
@@ -47,6 +26,27 @@
     - title: Proxies
       year: 2026
       picture: proxies.webp
+
+- heading: "Movies: Love and romance"
+  items:
+    - title: Love Actually
+      year: 2003
+      picture: love-actually.webp
+    - title: Crazy Rich Asians
+      year: 2018
+      picture: crazy-rich-asians.webp
+    - title: Notting Hill
+      year: 1999
+      picture: notting-hill.webp
+    - title: Last Christmas
+      year: 2019
+      picture: last-christmas.webp
+    - title: Casablanca
+      year: 1942
+      picture: casablanca.webp
+    - title: When Harry Met Sally
+      year: 1989
+      picture: when-harry-met-sally.webp
 
 - heading: "Movies: Music and heroes"
   items:
