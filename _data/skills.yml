@@ -1,6 +1,16 @@
-# Skills on the Professional page. tools: one line underneath. groups: labelled lines underneath instead.
-- title: Website Building
-  tools: GitHub
+# Skills on the Professional page, each with labelled groups. links: use instead of tools when the words should be links.
+- title: Website Development
+  groups:
+    - label: Platform
+      tools: GitHub, GitHub Pages
+    - label: Site framework
+      tools: Jekyll (this website)
+    - label: Selected work
+      links:
+        - text: Screen to Treat
+          url: https://dawnp0h.github.io/screen2treat/
+        - text: This website
+          url: /
 - title: Systematic Review
   groups:
     - label: Submission platform
@@ -9,5 +19,11 @@
       tools: BMC, JBI Evidence Synthesis
     - label: Selection phase platform
       tools: Covidence, Rayyan
-- title: Artificial Intelligence
-  tools: Using Claude
+- title: AI-Assisted Development
+  groups:
+    - label: Tool
+      tools: Claude (Anthropic)
+    - label: Applications
+      tools: Website development, design iteration, image creation
+    - label: Practice
+      tools: Directing, reviewing and approving all AI-assisted work
