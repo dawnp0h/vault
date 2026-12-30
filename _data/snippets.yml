@@ -4,7 +4,7 @@
 #   date: 30 Dec 2026
 # A picture: image is a square file in assets/snippets, and alt describes it for people who can't see it.
 # caption: optional, a line about the picture. story: optional, shown only when the picture is opened. credit: who took it and when.
-# place: optional, the same name as in travel.yml. It links the picture and that map to each other.
+# place: optional, the same name as in places.yml. It puts a small map beside the opened picture.
 - image: borneo-moka.webp
   alt: Oil painting style picture of a hand holding a white coffee cup with a big red bow sleeve, in a cafe with a snowy Christmas tree covered in red and gold baubles
   caption: Christmas at MOKA Grounds Coffee

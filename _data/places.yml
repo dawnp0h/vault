@@ -1,0 +1,22 @@
+# Where the snippet pictures were taken. place: the same name as in snippets.yml.
+# map: a drawing in _includes/maps, made from Natural Earth (public domain). x and y: where the dot sits on it, in percent from the left and top.
+- place: Boston
+  map: boston
+  x: 56.8
+  y: 52.8
+- place: Bangor
+  map: bangor
+  x: 51.8
+  y: 45.4
+- place: Newcastle upon Tyne
+  map: newcastle
+  x: 48.7
+  y: 44.4
+- place: Borneo
+  map: borneo
+  x: 54.3
+  y: 66.2
+- place: Seoul
+  map: seoul
+  x: 46.5
+  y: 43.7

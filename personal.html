@@ -10,8 +10,11 @@ permalink: /personal/
 {% for snippet in site.data.snippets %}
 <li id="snippet-{{ forloop.index }}"{% if snippet.image %} class="picture"{% endif %}>{% if snippet.image %}<figure>
 <button class="open" type="button"><img src="{{ '/assets/snippets/' | append: snippet.image | relative_url }}" alt="{{ snippet.alt | escape }}" width="1600" height="1600" loading="lazy"></button>
-<figcaption>{% if snippet.caption %}<b>{{ snippet.caption | escape }}</b>{% endif %}{% if snippet.story %}<q hidden>{{ snippet.story | escape }}</q>{% endif %}{% if snippet.place %}<a href="#travel-{{ snippet.place | slugify }}">{{ snippet.place | escape }}</a> {% endif %}<span>{{ snippet.credit | escape }}</span></figcaption>
-</figure>{% endif %}{{ snippet.text | escape }}
+<figcaption>{% if snippet.caption %}<b>{{ snippet.caption | escape }}</b>{% endif %}{% if snippet.story %}<q hidden>{{ snippet.story | escape }}</q>{% endif %}{% if snippet.place %}<i>{{ snippet.place | escape }}</i> {% endif %}<span>{{ snippet.credit | escape }}</span></figcaption>
+{% assign spot = site.data.places | where: "place", snippet.place | first %}{% if spot %}<div class="spot" hidden><div class="map">
+{% include maps/{{ spot.map }}.html %}
+<i class="dot" style="left:{{ spot.x }}%;top:{{ spot.y }}%"></i></div><b>{{ spot.place | escape }}</b></div>
+{% endif %}</figure>{% endif %}{{ snippet.text | escape }}
 {% if snippet.source or snippet.date %}<p>{{ snippet.source | escape }}{% if snippet.source and snippet.date %}, {% endif %}{{ snippet.date | escape }}</p>{% endif %}</li>
 {% endfor %}
 </ul>
@@ -100,29 +103,6 @@ permalink: /personal/
 </div>
 </section>
 
-<section id="travel">
-<h2>Travel</h2>
-{% if site.data.travel.size > 0 %}
-<div>
-<ul>
-{% for stop in site.data.travel %}
-<li id="travel-{{ stop.place | slugify }}">
-<div class="where"><b>{{ stop.place | escape }}</b> <span>{{ stop.where | escape }}{% if stop.year %}, {{ stop.year }}{% endif %}</span></div>
-{% if stop.map %}<div class="map">
-{% include maps/{{ stop.map }}.html %}
-<svg class="line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line class="halo" x1="{{ stop.x }}" y1="{{ stop.y }}" x2="{{ stop.box_x }}" y2="{{ stop.box_y }}"/><line x1="{{ stop.x }}" y1="{{ stop.y }}" x2="{{ stop.box_x }}" y2="{{ stop.box_y }}"/></svg>
-<i class="dot" style="left:{{ stop.x }}%;top:{{ stop.y }}%"></i>
-<p class="pin {{ stop.side }}" style="{% if stop.side == 'left' %}right:{{ 100 | minus: stop.box_x }}%{% else %}left:{{ stop.box_x }}%{% endif %};top:{{ stop.box_y }}%"><b>{{ stop.note | escape }}</b>{% if stop.spot %}<span>{{ stop.spot | escape }}</span>{% endif %}</p>
-</div>{% endif %}
-{% assign seen = site.data.snippets | where: "place", stop.place %}{% for snippet in site.data.snippets %}{% if snippet.place and snippet.place == stop.place %}<p class="seen"><a href="#snippet-{{ forloop.index }}">See the picture{% if seen.size > 1 %}s{% endif %} from {{ stop.place | escape }}</a></p>
-{% break %}{% endif %}{% endfor %}</li>
-{% endfor %}
-</ul>
-</div>
-{% else %}
-<p class="empty">Nothing here yet.</p>
-{% endif %}
-</section>
 
 <dialog id="polaroid" aria-label="Picture">
 <button class="shut" type="button" aria-label="Close picture">&times;</button>
