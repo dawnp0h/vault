@@ -274,16 +274,32 @@ section .apps li + li { margin-top: 0; }
 .apps b { font-weight: 400; }
 @media (prefers-reduced-motion: reduce) { .apps i { transition: none; } }
 
-/* Pointing at one book, cassette, tile or game dims the others in its section */
-.spine, .edge, .apps li { transition: opacity .3s ease; }
+/* Board games: square boxes, with their right and bottom sides showing */
+.boxes { display: flex; flex-wrap: wrap; gap: 32px 28px; }
+section .boxes li + li { margin-top: 0; }
+.lid { position: relative; width: 150px; height: 150px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 18px 10px 14px; background: var(--ink); color: var(--bg); border: 1px solid var(--ink); transition: transform .25s ease; }
+.pale .lid { background: var(--bg); color: var(--ink); }
+.lid::before, .lid::after { content: ""; box-sizing: border-box; position: absolute; background: inherit; border: 1px solid var(--ink); outline: 1px solid var(--bg); outline-offset: -2px; }
+.pale .lid::before, .pale .lid::after { outline: 0; }
+.lid::before { top: -1px; left: 100%; width: 14px; height: 150px; transform: skewY(45deg); transform-origin: 0 0; }
+.lid::after { top: 100%; left: -1px; width: 150px; height: 14px; transform: skewX(45deg); transform-origin: 0 0; }
+.lid b { font-weight: 600; font-size: 17px; line-height: 1.2; }
+.lid svg { width: 118px; height: auto; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.lid .fill { fill: currentColor; }
+.boxes li:hover .lid { transform: translate(-3px, -6px); }
+@media (prefers-reduced-motion: reduce) { .lid { transition: none; } }
+
+/* Pointing at one book, cassette, tile, game or box dims the others in its section */
+.spine, .edge, .apps li, .boxes li { transition: opacity .3s ease; }
 .row li { transition: transform .25s ease, background-color .25s, color .25s, opacity .3s ease; }
 @media (hover: hover) {
   #books:has(.shelf li:hover) .shelf li:not(:hover) .spine,
   .music:has(.stack li:hover) .stack li:not(:hover) .edge,
   .stream:has(.row li:hover) .row li:not(:hover),
-  .apps:has(li:hover) li:not(:hover) { opacity: .25; }
+  .apps:has(li:hover) li:not(:hover),
+  .boxes:has(li:hover) li:not(:hover) { opacity: .25; }
 }
-@media (prefers-reduced-motion: reduce) { .spine, .edge, .row li, .apps li { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .spine, .edge, .row li, .apps li, .boxes li { transition: none; } }
 
 /* Projects with a preview picture */
 .projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 32px 24px; }

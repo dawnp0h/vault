@@ -1,0 +1,7 @@
+# Board games under Reviews, shown as game boxes.
+# title: the name on the lid. drawing: optional, a file in _includes/boxes (without .html). pale: true makes a white box.
+- title: Cascadia
+  drawing: cascadia
+- title: Hellapagos
+  drawing: hellapagos
+  pale: true

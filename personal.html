@@ -122,6 +122,20 @@ permalink: /personal/
 </div>
 </section>
 {% endif %}
+
+{% if site.data.boardgames.size > 0 %}
+<section id="board-games" class="review">
+<h2>Reviews <small>Board Games</small></h2>
+<div>
+<ul class="boxes">
+{% for game in site.data.boardgames %}
+<li{% if game.pale %} class="pale"{% endif %}><div class="lid">{% if game.drawing %}{% include boxes/{{ game.drawing }}.html %}{% endif %}<b>{{ game.title | escape }}</b></div></li>
+{% endfor %}
+</ul>
+</div>
+</section>
+{% endif %}
+
 <dialog id="polaroid" aria-label="Picture">
 <button class="shut" type="button" aria-label="Close picture">&times;</button>
 <div></div>
