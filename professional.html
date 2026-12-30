@@ -82,5 +82,19 @@ permalink: /professional/
 {% endif %}
 </section>
 
+{% if site.data.figures.size > 0 %}
+<section id="notable-figures">
+<h2>Notable Figures</h2>
+<div>
+<ul class="figures" data-rows="3">
+{% for person in site.data.figures %}
+<li tabindex="0">{% include figures/{{ person.drawing }}.html %}
+<div><b>{{ person.name | escape }}</b><span>{{ person.years | escape }}</span><span>{{ person.known | escape }}</span></div></li>
+{% endfor %}
+</ul>
+</div>
+</section>
+{% endif %}
+
 <script src="{{ '/assets/more.js' | relative_url }}"></script>
 <script src="{{ '/assets/projects.js' | relative_url }}"></script>

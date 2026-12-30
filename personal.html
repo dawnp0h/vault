@@ -88,20 +88,6 @@ permalink: /personal/
 </section>
 {% endif %}
 
-{% if site.data.figures.size > 0 %}
-<section id="notable-figures">
-<h2>Notable Figures</h2>
-<div>
-<ul class="figures" data-rows="2">
-{% for person in site.data.figures %}
-<li tabindex="0">{% include figures/{{ person.drawing }}.html %}
-<div><b>{{ person.name | escape }}</b><span>{{ person.years | escape }}</span><span>{{ person.known | escape }}</span></div></li>
-{% endfor %}
-</ul>
-</div>
-</section>
-{% endif %}
-
 {% if site.data.music.size > 0 %}
 <section id="music" class="review">
 <h2>Reviews <small>Music</small></h2>
