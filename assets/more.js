@@ -9,3 +9,44 @@ document.querySelectorAll('.more').forEach(function (more) {
     if (folded) more.scrollIntoView({ block: 'nearest' });
   });
 });
+
+// A list with data-rows folds by what fits on the screen: that many rows stay in view, the next one fades, the rest wait behind See more
+document.querySelectorAll('[data-rows]').forEach(function (list) {
+  var items = [].slice.call(list.children);
+  var folded = true;
+  var width = 0;
+  var more = document.createElement('button');
+  more.type = 'button';
+  more.className = 'more';
+  more.hidden = true;
+  list.after(more);
+
+  function lay() {
+    items.forEach(function (e) { e.classList.remove('peek', 'gone'); });
+    var tops = items.map(function (e) { return e.offsetTop; });
+    var rows = tops.filter(function (t, i) { return tops.indexOf(t) === i; });
+    var shown = Number(list.dataset.rows);
+    items.forEach(function (e, i) {
+      var row = rows.indexOf(tops[i]);
+      e.inert = folded && row >= shown;
+      e.classList.toggle('peek', folded && row === shown);
+      e.classList.toggle('gone', folded && row > shown);
+    });
+    more.hidden = rows.length <= shown;
+    more.textContent = folded ? 'See more' : 'See less';
+    more.setAttribute('aria-expanded', String(!folded));
+  }
+
+  more.addEventListener('click', function () {
+    folded = !folded;
+    lay();
+    if (folded) more.scrollIntoView({ block: 'nearest' });
+  });
+  lay();
+  // again when the window changes width, which changes how many fit in a row
+  new ResizeObserver(function () {
+    if (list.clientWidth === width) return;
+    width = list.clientWidth;
+    lay();
+  }).observe(list);
+});

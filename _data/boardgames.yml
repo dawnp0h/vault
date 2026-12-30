@@ -5,3 +5,8 @@
 - title: Hellapagos
   drawing: hellapagos
   pale: true
+- title: Codenames
+  drawing: codenames
+- title: One Night Werewolf
+  drawing: werewolf
+  pale: true

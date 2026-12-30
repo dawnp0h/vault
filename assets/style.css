@@ -106,6 +106,12 @@ section li + li { margin-top: 14px; }
 .more { display: block; margin: 20px auto 0; padding: 8px 18px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--ink); font: inherit; font-size: 14px; font-weight: 500; letter-spacing: .02em; line-height: 1.2; cursor: pointer; transition: border-color .2s ease; }
 .more:is(:hover, :focus-visible) { border-color: var(--ink); }
 .more:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+.more[hidden] { display: none; }
+/* Longer sections: two rows, then the top of the next one fading into the page (more.js decides which) */
+.peek { max-height: 130px; overflow: hidden; opacity: .6; mask: linear-gradient(#000 25%, transparent); }
+.shelves .peek { max-height: 200px; }
+.music .peek { max-height: 215px; }
+.gone { display: none !important; }
 
 /* An opened picture: a polaroid on a black screen. It stays white in dark mode */
 #polaroid { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgb(0 0 0 / .96); overflow: auto; }
@@ -168,7 +174,7 @@ section li + li { margin-top: 14px; }
 /* Bookshelf: --h, --w and --t are the printed book's size in cm, drawn at 13px per cm */
 section h3 { margin: 0 0 14px; font-size: 17px; font-weight: 400; color: var(--quiet); }
 section h4 { margin: 0; font-size: 15px; font-weight: 400; }
-section .shelf + h4 { margin-top: 40px; }
+.shelves .tier + .tier { margin-top: 40px; }
 ul + h3, .music + h3, .stream + h3 { margin-top: 56px; }
 .shelf { --cm: 13px; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 56px 3px; margin: 0; padding: 40px 12px 3px; overflow-x: clip; }
 /* each book carries the shelf line under it, so a full shelf can run on to a second one */
@@ -262,7 +268,7 @@ section .wanted { padding-bottom: 32px; }
 #filmography + section { border-top-color: transparent; }
 .stream { margin: 0 -24px; }
 .stream h3 { margin: 0; padding: 0 24px; font-weight: 600; color: #fff; }
-.stream .row + h3 { margin-top: 8px; }
+.stream .tier + .tier { margin-top: 8px; }
 .row { display: flex; gap: 14px; padding: 16px 24px 24px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 24px; scrollbar-width: none; }
 .row li { flex: none; width: 264px; min-height: 163px; display: flex; flex-direction: column; justify-content: flex-end; padding: 16px; background: #2b2e36; border-radius: 4px; scroll-snap-align: start; font-size: 20px; cursor: pointer; transition: transform .25s ease, background-color .25s, color .25s; }
 .row li + li { margin-top: 0; }
@@ -300,7 +306,8 @@ section .boxes li + li { margin-top: 0; }
 .pale .lid::before, .pale .lid::after { outline: 0; }
 .lid::before { top: -1px; left: 100%; width: 14px; height: 150px; transform: skewY(45deg); transform-origin: 0 0; }
 .lid::after { top: 100%; left: -1px; width: 150px; height: 14px; transform: skewX(45deg); transform-origin: 0 0; }
-.lid b { font-weight: 600; font-size: 17px; line-height: 1.2; }
+.lid b { font-weight: 600; font-size: 17px; line-height: 1.2; text-align: center; }
+.lid svg { flex: 0 1 auto; min-height: 0; }
 .lid svg { width: 118px; height: auto; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .lid .fill { fill: currentColor; }
 .boxes li:hover .lid { transform: translate(-3px, -6px); }

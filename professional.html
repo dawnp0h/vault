@@ -59,7 +59,7 @@ permalink: /professional/
 <section id="skills">
 <h2>Skills</h2>
 {% if site.data.skills.size > 0 %}
-<ul>
+<ul data-rows="2">
 {% for skill in site.data.skills %}
 <li>{{ skill | escape }}</li>
 {% endfor %}
@@ -72,7 +72,7 @@ permalink: /professional/
 <section id="writing">
 <h2>Writing</h2>
 {% if site.posts.size > 0 %}
-<ul>
+<ul data-rows="2">
 {% for post in site.posts %}
 <li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a> <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %b %Y" }}</time></li>
 {% endfor %}
