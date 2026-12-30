@@ -141,23 +141,23 @@
   tapes:
     - title: Les Misérables
       artist: Original London Cast
-      album: "Original London Cast"
+      album: "Les Misérables (Original London Cast Recording)"
       released: 1985             # recorded Oct 28 to Nov 12, 1985, so out in Nov or Dec; exact month not found
       picture: les-miserables.webp
     - title: Hamilton
       artist: Original Broadway Cast
-      album: "Original Broadway Cast"
+      album: "Hamilton (Original Broadway Cast Recording)"
       released: September 2015
       picture: hamilton.webp
       pale: true
     - title: Hadestown
       artist: Original Broadway Cast
-      album: "Original Broadway Cast"
+      album: "Hadestown (Original Broadway Cast Recording)"
       released: July 2019
       picture: hadestown.webp
     - title: The Lion King
       artist: Original Broadway Cast
-      album: "Original Broadway Cast"
+      album: "The Lion King (Original Broadway Cast Recording)"
       released: 1997             # month not found; stores list July 8, which is the day the show first opened in Minneapolis
       picture: the-lion-king.webp
       pale: true
