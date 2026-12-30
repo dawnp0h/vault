@@ -33,14 +33,19 @@ header nav a { color: var(--quiet); text-decoration: none; }
 header nav a[aria-current] { color: var(--ink); }
 header nav a:hover { color: var(--link); }
 
-/* Landing page: two large links */
-.doors a { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 24px; padding: 36px 0; border-top: 1px solid var(--line); text-decoration: none; }
-.doors a:last-child { border-bottom: 1px solid var(--line); }
-.doors b { font-size: 44px; line-height: 1.1; font-weight: 600; transition: transform .25s ease; }
+/* Landing page: two square paintings side by side, each with its name and sections below */
+.doors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+.doors a { display: block; text-decoration: none; transition: opacity .3s ease; }
+.doors img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; margin-bottom: 20px; transition: transform .3s ease; }
+.doors b { display: block; margin-bottom: 6px; font-size: 36px; line-height: 1.1; font-weight: 600; }
 .doors span { color: var(--quiet); }
 .doors a:hover { color: inherit; }
-.doors a:is(:hover, :focus-visible) b { transform: translateX(12px); }
-@media (prefers-reduced-motion: reduce) { .doors b { transition: none; } }
+.doors a:focus-visible img { transform: translateY(-4px); }
+@media (hover: hover) {
+  .doors a:hover img { transform: translateY(-4px); }
+  .doors:has(a:hover) a:not(:hover) { opacity: .4; }
+}
+@media (prefers-reduced-motion: reduce) { .doors a, .doors img { transition: none; } }
 
 /* Section names sit in the margin, content beside them */
 section { display: grid; grid-template-columns: 200px 1fr; padding: 28px 0 72px; border-top: 1px solid var(--line); }
@@ -406,7 +411,10 @@ article table { display: block; overflow-x: auto; }
   section { grid-template-columns: 1fr; gap: 12px; padding: 20px 0 48px; }
   .row li { width: 232px; min-height: 143px; font-size: 18px; }
   header { flex-wrap: wrap; }
-  .doors b { font-size: 34px; }
+  .doors { gap: 16px; }
+  .doors img { margin-bottom: 14px; }
+  .doors b { font-size: 22px; }
+  .doors span { display: block; font-size: 14px; line-height: 1.45; }
   .nation { font-size: 10px; }
   .intro { font-size: 24px; margin-bottom: 56px; }
   article h1 { font-size: 30px; }
