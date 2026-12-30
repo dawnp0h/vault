@@ -101,6 +101,7 @@
 
   var tiles = document.querySelectorAll('.painted');
   var still = matchMedia('(prefers-reduced-motion: reduce)');
+  var touch = matchMedia('(hover: none)'); // on a phone a tap starts it, and a tap elsewhere stops it
   var spare = [];
 
   function rgb(hex) { return [1, 3, 5].map(function (i) { return parseInt(hex.substr(i, 2), 16) / 255; }); }
@@ -187,8 +188,8 @@
     }
 
     tile.addEventListener('mouseenter', start);
-    tile.addEventListener('mouseleave', stop);
-    tile.addEventListener('focus', function () { if (tile.matches(':focus-visible')) start(); });
+    tile.addEventListener('mouseleave', function () { if (!(touch.matches && document.activeElement === tile)) stop(); });
+    tile.addEventListener('focus', function () { if (touch.matches || tile.matches(':focus-visible')) start(); });
     tile.addEventListener('blur', stop);
   });
 })();

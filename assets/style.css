@@ -296,6 +296,7 @@ section .wanted { padding-bottom: 32px; }
 .painted::before, .painted :is(b, time) { transition: opacity .25s ease; }
 .row .painted:is(:hover, :focus-visible) { transform: scale(1.15); }
 .painted:is(:hover, :focus-visible)::before, .painted:is(:hover, :focus-visible) :is(b, time) { opacity: 0; }
+@media (hover: none) { .painted:focus { outline: none; } .painted:focus::before, .painted:focus :is(b, time) { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .row li, .painted::before, .painted :is(b, time) { transition: none; } }
 
 /* Notable figures: one-line drawings, three across. While the cursor is on one it fades back and the words come up over it */
