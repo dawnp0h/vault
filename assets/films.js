@@ -5,6 +5,7 @@
 //   grow: swells and shrinks              wave: water, extra is how fine the ripples are   flag: cloth in wind, fixed on the left
 //   leaf: leaves, grass, flames           rings: ripples spreading from the centre         burst: a firework going off
 //   glow: light that breathes, extra 1 makes it flicker like a flame                       twinkle: small lights, extra is how many across
+//   spin: a clock hand, going round in ticks
 // fall: dabs of paint that drift over the scene, with n (how many across), v (speed right and down), size, long, two colours, and box (left, top, right, bottom)
 (function () {
   var snow = { n: 15, v: [.05, .16], size: .13, long: 1, a: '#ffffff', b: '#d5e2ff', den: .6 };
@@ -28,7 +29,7 @@
     'twilight': { parts: [['grow', .67, .74, .13, .2, .14, 0, 1.3], ['glow', .6, .75, .07, .12, .4, 0, 2.6], ['glow', .75, .75, .07, .12, .4, 0, 2.6], ['leaf', .5, .5, .5, .25, .006, 8, 1.5], ['leaf', .14, .87, .18, .15, .01, 12, 2], ['leaf', .88, .88, .14, .12, .01, 12, 2], ['glow', .71, .23, .15, .24, .2, 0, 1.4]], fall: { n: 19, v: [-.08, .7], size: .06, long: 5, a: '#cfdde2', b: '#ffffff', den: .5, alpha: .4 } },
     'divergent': { parts: [['turn', .242, .54, .155, .22, .35, 0, 1], ['move', .77, .5, .32, .13, .034, -.012, 1.2], ['leaf', .5, .77, .5, .13, .01, 12, 1.8], ['wave', .5, .93, .5, .1, .008, 40, 1.8], ['glow', .25, .28, .2, .3, .16, 0, 1.4]] },
     'maze-runner': { parts: [['leaf', .13, .22, .2, .34, .012, 9, 1.8], ['leaf', .87, .22, .2, .34, .012, 9, 1.8, 2], ['leaf', .12, .88, .16, .13, .009, 12, 2], ['leaf', .9, .88, .14, .13, .009, 12, 2], ['glow', .5, .36, .14, .38, .28, 0, 1.6], ['sway', .505, .68, .035, .12, .14, .76, 5]], fall: { n: 9, v: [.05, .11], size: .13, long: 1.8, a: '#5fae3a', b: '#b5e06a', den: .28, spin: 1 } },
-    'masterchef-junior': { parts: [['sway', .09, .3, .05, .22, .13, .12, 2.2], ['sway', .165, .26, .045, .18, .13, .12, 2.4, 1], ['sway', .24, .24, .04, .14, .13, .12, 2.6, 2], ['sway', .81, .38, .16, .32, .06, .12, 1.7], ['turn', .49, .44, .13, .2, .1, 0, 3], ['move', .105, .81, .07, .15, 0, .018, 3], ['move', .66, .81, .06, .15, 0, .018, 3, 1], ['move', .775, .81, .06, .15, 0, .018, 3, 2], ['move', .89, .81, .06, .15, 0, .018, 3, 3]] },
+    'masterchef-junior': { parts: [['spin', .5, .164, .0535, .0867, 0, 0, 1.6], ['sway', .09, .3, .065, .24, .1, .12, 2.2], ['sway', .165, .26, .055, .2, .08, .12, 2.4, 1], ['sway', .24, .24, .04, .14, .13, .12, 2.6, 2], ['sway', .81, .38, .16, .32, .06, .12, 1.7], ['turn', .49, .44, .13, .2, .1, 0, 3], ['move', .105, .81, .07, .15, 0, .018, 3], ['move', .66, .81, .06, .15, 0, .018, 3, 1], ['move', .775, .81, .06, .15, 0, .018, 3, 2], ['move', .89, .81, .06, .15, 0, .018, 3, 3]] },
     'culinary-class-wars': { parts: [['leaf', .8, .44, .19, .24, .024, 9, 7], ['glow', .8, .4, .2, .4, .35, 1, 4], ['sway', .43, .33, .1, .28, .07, .6, 2.2], ['sway', .57, .33, .1, .28, .07, .6, 2.2, 3.1], ['glow', .8, .88, .12, .07, .4, 1, 4]], fall: { n: 13, v: [.02, -.26], size: .1, long: 1.6, a: '#ff8a1c', b: '#ffe06a', den: .6, box: [.62, 0, .97, .6] } },
     'menendez': { parts: [['sway', .09, .2, .17, .26, .05, .9, 1.4], ['sway', .92, .2, .17, .26, .05, .9, 1.4, 1], ['leaf', .1, .16, .17, .2, .011, 9, 1.8], ['leaf', .9, .16, .17, .2, .011, 9, 1.8], ['sway', .28, .42, .1, .2, .06, .7, 1.7, 2], ['sway', .67, .45, .09, .2, .06, .7, 1.7, 3], ['glow', .5, .5, .2, .24, .22, 0, 1.5]] },
     'jonbenet-ramsey': { parts: [['glow', .505, .53, .11, .2, .4, 1, 2], ['twinkle', .15, .7, .1, .08, .5, 20, 1.6], ['twinkle', .83, .7, .1, .08, .5, 20, 1.6], ['sway', .325, .72, .045, .24, .05, .95, 1.6], ['sway', .66, .67, .04, .2, .05, .82, 1.6, 1]], fall: snow },
@@ -43,7 +44,7 @@
   };
 
   var MOST = 16;
-  var kinds = ['', 'move', 'sway', 'wave', 'flag', 'leaf', 'turn', 'grow', 'rings', 'glow', 'twinkle', 'burst'];
+  var kinds = ['', 'move', 'sway', 'wave', 'flag', 'leaf', 'turn', 'grow', 'rings', 'glow', 'twinkle', 'burst', 'spin'];
   var vertex = 'attribute vec2 p; varying vec2 v; void main() { v = vec2(p.x, 1. - p.y); gl_Position = vec4(p * 2. - 1., 0., 1.); }';
   var fragment = [
     'precision highp float;',
@@ -80,9 +81,10 @@
     '    else if (k < 8.5) { float r = length(q); d += oval(q) * on * h.x * normalize(q + 1e-4) * sin(r * h.y - t * h.z) * min(1., r * 4.) ; }',
     '    else if (k < 9.5) { float w = 1. - smoothstep(0., 1., length(q)); light += w * on * h.x * mix(s * .55 + .2, 1.3 * noise(vec2(t * h.z * 2.4, h.w * 9.)) - .4, h.y); }',
     '    else if (k < 10.5) { float m = noise(v * S * h.y * .5 + h.w); spark += square(q) * on * h.x * 1.5 * sin(t * h.z + 9. * m); }',
+    '    else if (k > 11.5) { float n = t * h.z, a = -(floor(n) + smoothstep(0., .3, fract(n))) * .5236; vec2 r = mat2(cos(a), sin(a), -sin(a), cos(a)) * q; d += (q - r) * b.zw * (1. - smoothstep(.97, 1., length(q))); }',
     '  }',
     '  vec3 c = texture2D(img, clamp(v - d, .002, .998)).rgb;',
-    '  for (int i = 0; i < 16; i++) { float k = kind[i]; if (k < .5) break; if (k < 10.5) continue;',
+    '  for (int i = 0; i < 16; i++) { float k = kind[i]; if (k < .5) break; if (k < 10.5 || k > 11.5) continue;',
     '    vec4 b = place[i], h = how[i]; vec2 q = (v - b.xy) / b.zw; float r = length(q); if (r > 1.) continue;',
     '    float f = fract(t * h.z + h.w + .45), open = smoothstep(0., .4, f), dim = smoothstep(.72, 1., f);',
     '    vec2 side = vec2(b.z * 1.1, .03); vec3 sky = mix(texture2D(img, b.xy - side).rgb, texture2D(img, b.xy + side).rgb, q.x * .5 + .5) * (.75 + .4 * noise(v * S * 26.));',

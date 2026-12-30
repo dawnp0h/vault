@@ -18,15 +18,6 @@
       year: 2013
       picture: 12-years-a-slave.webp
 
-- heading: "Movies: Crime and mystery"
-  items:
-    - title: Se7en
-      year: 1995
-      picture: seven.webp
-    - title: Proxies
-      year: 2026
-      picture: proxies.webp
-
 - heading: "Movies: Love and romance"
   items:
     - title: Love Actually
@@ -47,6 +38,15 @@
     - title: When Harry Met Sally
       year: 1989
       picture: when-harry-met-sally.webp
+
+- heading: "Movies: Crime and mystery"
+  items:
+    - title: Se7en
+      year: 1995
+      picture: seven.webp
+    - title: Proxies
+      year: 2026
+      picture: proxies.webp
 
 - heading: "Movies: Music and heroes"
   items:
