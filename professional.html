@@ -21,6 +21,20 @@ permalink: /professional/
 </div>
 </section>
 
+{% if site.data.publications.size > 0 %}
+<section id="publications">
+<h2>Publications</h2>
+<ul class="papers">
+{% for paper in site.data.publications %}
+<li><b>{{ paper.title | escape }}</b>
+<p>{{ paper.authors | escape | replace: "Poh DCSC", "<strong>Poh DCSC</strong>" }}</p>
+<p><i>{{ paper.journal | escape }}</i>, {{ paper.details | escape }}</p>
+<a href="{{ paper.link | escape }}" target="_blank" rel="noopener" aria-label="View full-text: {{ paper.title | escape }}">View full-text <span aria-hidden="true">→</span></a></li>
+{% endfor %}
+</ul>
+</section>
+{% endif %}
+
 <section id="skills">
 <h2>Skills</h2>
 {% if site.data.skills.size > 0 %}
