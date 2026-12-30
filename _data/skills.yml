@@ -16,7 +16,7 @@
     - label: Submission platform
       tools: PROSPERO, Open Science Framework
     - label: Protocol submission
-      tools: BMC, JBI Evidence Synthesis
+      tools: BMC Systematic Reviews, JBI Evidence Synthesis
     - label: Selection phase platform
       tools: Covidence, Rayyan
 - title: AI-Assisted Development
