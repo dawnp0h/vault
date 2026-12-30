@@ -145,10 +145,27 @@
       thickness: 3.4
       pale: true
 
+    - title: Crying in H Mart
+      subtitle: A Memoir
+      author: Michelle Zauner
+      year: 2021
+      height: 21.6      # Knopf hardcover, 2021
+      width: 14.5
+      thickness: 2.5
+
     - title: Our Bodies, Ourselves
       author: Boston Women's Health Book Collective
       year: 1973        # first edition under this title in book form; began in 1970 as the booklet Women and Their Bodies
       height: 28        # Simon and Schuster, 1973
       width: 21.5
       thickness: 2.2
+      want: true
+
+    - title: Minor Feelings
+      subtitle: An Asian American Reckoning
+      author: Cathy Park Hong
+      year: 2020
+      height: 22        # One World hardcover, 2020
+      width: 14.5
+      thickness: 2.5
       want: true
