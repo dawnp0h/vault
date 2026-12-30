@@ -44,6 +44,12 @@
     - title: When Harry Met Sally
       year: 1989
       picture: when-harry-met-sally.webp
+    - title: Unbroken
+      year: 2014
+      picture: unbroken.webp
+    - title: 12 Years a Slave
+      year: 2013
+      picture: 12-years-a-slave.webp
 
 - heading: Film series
   items:
@@ -86,6 +92,9 @@
     - title: Descendants of the Sun
       year: 2016
       picture: descendants-of-the-sun.webp
+    - title: D.P.
+      year: 2021
+      picture: dp.webp
     - title: The Glory
       year: 2022
       picture: the-glory.webp
