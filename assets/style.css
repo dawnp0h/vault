@@ -241,9 +241,11 @@ section .wanted { padding-bottom: 32px; }
 @keyframes reel { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .tape { transition: none; } .stack .window i { animation: none !important; } }
 
-/* Movies and shows: a dark screen with a row of tiles for each heading; the tile you point at grows and lights up */
-.music + .stream, .shelf + .stream { margin-top: 64px; }
-.stream { padding: 24px 0 12px; background: #0c0d10; color: #fff; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+/* Movies and shows: a dark section with a row of tiles for each heading; the tile you point at grows and lights up */
+/* the whole section is dark, from one edge of the window to the other */
+#filmography { color-scheme: dark; border-top-color: transparent; background: #0c0d10; color: #fff; box-shadow: 0 0 0 100vmax #0c0d10; clip-path: inset(0 -100vmax); }
+#filmography + section { border-top-color: transparent; }
+.stream { margin: 0 -24px; }
 .stream h3 { margin: 0; padding: 0 24px; font-weight: 600; color: #fff; }
 .stream .row + h3 { margin-top: 8px; }
 .row { display: flex; gap: 10px; padding: 14px 24px 20px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 24px; scrollbar-width: none; }
