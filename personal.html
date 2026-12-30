@@ -6,9 +6,10 @@ permalink: /personal/
 <section id="snippets">
 <h2>Snippets</h2>
 {% if site.data.snippets.size > 0 %}
-<ul>
+<div>
+<ul id="snippet-list"{% if site.data.snippets.size > 3 %} class="folded"{% endif %}>
 {% for snippet in site.data.snippets %}
-<li id="snippet-{{ forloop.index }}"{% if snippet.image %} class="picture"{% endif %}>{% if snippet.image %}<figure>
+<li id="snippet-{{ forloop.index }}"{% if snippet.image %} class="picture"{% endif %}{% if forloop.index > 3 %} inert{% endif %}>{% if snippet.image %}<figure>
 <button class="open" type="button"><img src="{{ '/assets/snippets/' | append: snippet.image | relative_url }}" alt="{{ snippet.alt | escape }}" width="1600" height="1600" loading="lazy"></button>
 <figcaption>{% if snippet.caption %}<b>{{ snippet.caption | escape }}</b>{% endif %}{% if snippet.story %}<q hidden>{{ snippet.story | escape }}</q>{% endif %}{% if snippet.place %}<i>{{ snippet.place | escape }}</i> {% endif %}<span>{{ snippet.credit | escape }}</span></figcaption>
 {% assign spot = site.data.places | where: "place", snippet.place | first %}{% if spot %}<div class="spot" hidden><div class="map">
@@ -18,6 +19,9 @@ permalink: /personal/
 {% if snippet.source or snippet.date %}<p>{{ snippet.source | escape }}{% if snippet.source and snippet.date %}, {% endif %}{{ snippet.date | escape }}</p>{% endif %}</li>
 {% endfor %}
 </ul>
+{% if site.data.snippets.size > 3 %}<button class="more" type="button" aria-expanded="false" aria-controls="snippet-list">See more</button>
+<noscript><style>#snippets ul.folded li { display: block; opacity: 1; mask: none; } #snippets ul.folded figure { aspect-ratio: auto; } #snippets .more { display: none; }</style></noscript>
+{% endif %}</div>
 {% else %}
 <p class="empty">Nothing here yet.</p>
 {% endif %}
