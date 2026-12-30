@@ -285,7 +285,10 @@ section .wanted { padding-bottom: 32px; }
 /* a tile with a painting: the title and year sit over it, on a shade that keeps them readable */
 .row .painted { position: relative; overflow: hidden; }
 .row .painted:is(:hover, :focus-visible) { color: #fff; background: #2b2e36; }
-.painted img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.painted :is(img, canvas) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* the moving copy of the painting, drawn by films.js */
+.painted canvas { transition: opacity .25s ease; }
+.painted .leaving { opacity: 0; }
 .painted::before { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(rgb(0 0 0 / .1), rgb(0 0 0 / .68) 48%, rgb(0 0 0 / .85)); }
 .painted :is(b, time) { position: relative; z-index: 1; text-shadow: 0 0 5px rgb(0 0 0 / .8), 0 1px 2px rgb(0 0 0 / .7); }
 .painted time { opacity: .9; }

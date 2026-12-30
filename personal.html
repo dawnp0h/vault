@@ -37,7 +37,7 @@ permalink: /personal/
 <h3>{{ group.heading | escape }}</h3>
 <ul class="row">
 {% for item in group['items'] %}
-<li tabindex="0"{% if item.picture %} class="painted"{% endif %}>{% if item.picture %}<img src="{{ '/assets/films/' | append: item.picture | relative_url }}?v={{ site.time | date: '%s' }}" alt="" width="640" height="395" loading="lazy">{% endif %}<b>{{ item.title | escape }}</b><time>{{ item.year }}</time></li>
+<li tabindex="0"{% if item.picture %} class="painted"{% endif %}>{% if item.picture %}<img src="{{ '/assets/films/' | append: item.picture | relative_url }}?v={{ site.time | date: '%s' }}" alt="" width="640" height="395" loading="lazy" data-film="{{ item.picture | remove: '.webp' }}">{% endif %}<b>{{ item.title | escape }}</b><time>{{ item.year }}</time></li>
 {% endfor %}
 </ul>
 </div>
@@ -147,4 +147,5 @@ permalink: /personal/
 <div></div>
 </dialog>
 <script src="{{ '/assets/more.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/films.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <script src="{{ '/assets/snippets.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
