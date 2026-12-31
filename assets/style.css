@@ -21,11 +21,13 @@ html { background: var(--bg); }
 a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 4px; }
 a:hover { color: var(--link); text-decoration-color: currentColor; }
 a:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
-h1, h2, .name { font-weight: 600; }
+h1, h2 { font-weight: 600; }
 time, .empty, li p { color: var(--quiet); }
 
 header { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding: 48px 0 96px; }
-.name { font-size: 22px; text-decoration: none; }
+/* the site name, in an italic font kept in assets/fonts */
+@font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 600; src: url(fonts/cormorant-garamond.woff2) format("woff2"); font-display: swap; }
+.name { font: italic 600 36px/1 "Cormorant Garamond", serif; text-decoration: none; }
 .intro { max-width: 24em; margin: 0 0 80px; font-size: 28px; line-height: 1.35; }
 
 header nav { display: flex; gap: 24px; }
@@ -472,7 +474,9 @@ article table { display: block; overflow-x: auto; }
   header { padding: 28px 0 64px; }
   section { grid-template-columns: 1fr; gap: 12px; padding: 20px 0 48px; }
   .row li { width: 232px; min-height: 143px; font-size: 18px; }
-  header { flex-wrap: wrap; }
+  header { flex-wrap: wrap; column-gap: 16px; }
+  header nav { gap: 18px; }
+  .name { font-size: 32px; }
   .doors { gap: 16px; }
   .doors img { margin-bottom: 14px; }
   .doors b { font-size: 22px; }
