@@ -218,7 +218,6 @@
       height: 21.6      # Knopf hardcover, 2021
       width: 14.5
       thickness: 2.5
-      want: true
 
     - title: Our Bodies, Ourselves
       author: Boston Women's Health Book Collective
@@ -243,3 +242,4 @@
       height: 19        # Random House hardcover, 2016
       width: 12.7
       thickness: 2.2
+      pale: true

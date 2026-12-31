@@ -38,6 +38,9 @@
     - title: When Harry Met Sally
       year: 1989
       picture: when-harry-met-sally.webp
+    - title: "Hachi: A Dog's Tale"
+      year: 2009
+      picture: hachi.webp
 
 - heading: "Movies: Crime and mystery"
   items:
@@ -59,6 +62,21 @@
     - title: "Avengers: Doomsday"
       year: 2026
       picture: doomsday.webp
+    - title: Bohemian Rhapsody
+      year: 2018
+      picture: bohemian-rhapsody.webp
+
+- heading: "Movies: Animation"
+  items:
+    - title: Toy Story
+      year: 1995
+      picture: toy-story.webp
+    - title: Frozen
+      year: 2013
+      picture: frozen.webp
+    - title: Ice Age
+      year: 2002
+      picture: ice-age.webp
 
 - heading: Film series
   items:
@@ -74,12 +92,12 @@
 
 - heading: TV shows
   items:
-    - title: MasterChef Junior (USA), season 7
-      year: 2019
-      picture: masterchef-junior.webp
     - title: Culinary Class Wars
       year: 2024
       picture: culinary-class-wars.webp
+    - title: MasterChef Junior (USA), season 7
+      year: 2019
+      picture: masterchef-junior.webp
 
 - heading: US dramas
   items:
@@ -89,6 +107,9 @@
     - title: The Murder of JonBenét Ramsey
       year: 2026
       picture: jonbenet-ramsey.webp
+    - title: The Walking Dead
+      year: 2010
+      picture: the-walking-dead.webp
 
 - heading: K-dramas
   items:

@@ -18,6 +18,11 @@
       picture: river-flows-in-you.webp
       pale: true
 
+    - title: Beethoven Virus
+      artist: BanYa
+      released: December 2000    # first heard in the game Pump It Up: The Perfect Collection; after Beethoven's Pathétique Sonata, third movement
+      picture: beethoven-virus.webp
+
 - heading: "Classical: Romantic"
   tapes:
     - title: "Italian Symphony: Allegro vivace"
