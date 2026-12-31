@@ -19,7 +19,19 @@
     turn.querySelector('span').textContent = (i + 1) + ' of ' + notes.length;
     turn.firstElementChild.disabled = i === 0;
     turn.lastElementChild.disabled = i === notes.length - 1;
+    fit();
   }
+
+  // a longer reflection is written smaller, so that it fits on the page; past the smallest size it scrolls
+  function fit() {
+    var text = note.querySelector('p');
+    if (!text) return;
+    for (var size = 23; size >= 17; size--) {
+      text.style.fontSize = size + 'px';
+      if (text.scrollHeight <= text.clientHeight) break;
+    }
+  }
+  addEventListener('resize', function () { if (box.open) fit(); });
 
   function go(step) {
     var i = at + step;
@@ -66,8 +78,8 @@
       tome.querySelector('.first > b').textContent = title;
       notes = found;
       turning = false;
-      show(0);
       box.showModal();
+      show(0);
     }
     li.addEventListener('click', open);
     li.addEventListener('keydown', function (e) {
