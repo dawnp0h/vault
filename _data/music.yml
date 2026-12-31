@@ -11,17 +11,24 @@
       released: September 2004   # album Una Mattina
       picture: nuvole-bianche.webp
 
+    - title: Flower Dance
+      artist: DJ Okawari
+      album: "Kaleidoscope"
+      released: June 2011        # album Kaleidoscope; one store lists the song on a 2010 collection too
+      picture: flower-dance.webp
+      pale: true
+
     - title: River Flows in You
       artist: Yiruma
       album: "First Love"
       released: November 2001    # album First Love; some sources say December
       picture: river-flows-in-you.webp
-      pale: true
 
     - title: Beethoven Virus
       artist: BanYa
       released: December 2000    # first heard in the game Pump It Up: The Perfect Collection; after Beethoven's Pathétique Sonata, third movement
       picture: beethoven-virus.webp
+      pale: true
 
 - heading: "Classical: Romantic"
   tapes:
