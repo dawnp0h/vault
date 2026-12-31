@@ -30,10 +30,14 @@ header { display: flex; justify-content: space-between; align-items: baseline; g
 .name { font: italic 600 36px/1 "Cormorant Garamond", serif; text-decoration: none; }
 .intro { max-width: 24em; margin: 0 0 80px; font-size: 28px; line-height: 1.35; }
 
-header nav { display: flex; gap: 24px; }
-header nav a { color: var(--quiet); text-decoration: none; }
+/* lifted so that the links sit level with the middle of the larger name, not at its foot */
+:is(header nav, footer div) { position: relative; top: -6px; display: flex; gap: 24px; }
+:is(header nav, footer div) a { color: var(--quiet); text-decoration: none; }
 header nav a[aria-current] { color: var(--ink); }
-header nav a:hover { color: var(--link); }
+:is(header nav, footer div) a:hover { color: var(--link); }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 20px 24px; padding: 36px 0 0; border-top: 1px solid var(--line); }
+/* sections bring their own space below; other pages need it here */
+main:not(:has(> section)) + footer { margin-top: 72px; }
 
 /* Landing page: two square paintings side by side, each with its name and sections below */
 .doors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
@@ -481,8 +485,11 @@ article table { display: block; overflow-x: auto; }
   header { padding: 28px 0 64px; }
   section { grid-template-columns: 1fr; gap: 12px; padding: 20px 0 48px; }
   .row li { width: 232px; min-height: 143px; font-size: 18px; }
-  header { flex-wrap: wrap; column-gap: 16px; }
-  header nav { gap: 18px; }
+  header { gap: 16px; }
+  header nav { top: -5px; gap: 18px; }
+  footer { column-gap: 16px; padding-top: 28px; }
+  footer .name { font-size: 28px; }
+  footer div { top: -4px; gap: 14px; font-size: 15px; }
   .name { font-size: 32px; }
   .doors { gap: 16px; }
   .doors img { margin-bottom: 14px; }
@@ -491,4 +498,10 @@ article table { display: block; overflow-x: auto; }
   .nation { font-size: 10px; }
   .intro { font-size: 24px; margin-bottom: 56px; }
   article h1 { font-size: 30px; }
+}
+
+/* very narrow phones: the name and both links still fit on one line */
+@media (max-width: 350px) {
+  .name { font-size: 28px; }
+  header nav { top: -4px; gap: 12px; font-size: 15px; }
 }

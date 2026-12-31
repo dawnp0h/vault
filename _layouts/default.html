@@ -20,5 +20,11 @@
 <main>
 {{ content }}
 </main>
+{% if site.data.contact.size > 0 %}<footer>
+<a class="name" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
+<div>
+{% for contact in site.data.contact %}<a href="{{ contact.link | escape }}"{% unless contact.link contains 'mailto:' %} target="_blank" rel="noopener me"{% endunless %}>{{ contact.name | escape }}</a>
+{% endfor %}</div>
+</footer>{% endif %}
 </body>
 </html>
