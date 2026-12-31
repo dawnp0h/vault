@@ -1,19 +1,61 @@
-// A book with a note opens when it is clicked: the cover swings back, a few pages turn, and the note pops up on the first page
+// A book with reflections opens when it is clicked: the cover swings back, a few pages turn, and the newest one pops up on
+// the first page. With more than one, arrows (or the arrow keys) turn a page to the next
 (function () {
   var box = document.getElementById('opened');
   if (!box || !box.showModal) return;
   var tome = box.querySelector('.tome');
+  var note = box.querySelector('.note');
+  var turn = box.querySelector('.turn');
+  var leaf = box.querySelector('.leaf');   // the last page to turn, on top of the others
+  var still = matchMedia('(prefers-reduced-motion: reduce)');
+  var notes = [];
+  var at = 0;
+  var turning = false;
+
+  function show(i) {
+    at = i;
+    note.replaceChildren.apply(note, [].map.call(notes[i].children, function (e) { return e.cloneNode(true); }));
+    turn.hidden = notes.length < 2;
+    turn.querySelector('span').textContent = (i + 1) + ' of ' + notes.length;
+    turn.firstElementChild.disabled = i === 0;
+    turn.lastElementChild.disabled = i === notes.length - 1;
+  }
+
+  function go(step) {
+    var i = at + step;
+    if (turning || !notes[i]) return;
+    if (still.matches) return show(i);
+    turning = true;
+    var lies = { transform: 'rotateY(-180deg)' };
+    var covers = { transform: 'none' };
+    function pop() {
+      note.animate([{ opacity: 0, transform: 'translateY(-40%) rotate(5deg) scale(.5)' }, {}], { duration: 450, easing: 'cubic-bezier(.2, .9, .3, 1.4)' });
+    }
+    if (step > 0) show(i);   // the page turning over uncovers it
+    leaf.animate(step > 0 ? [covers, lies] : [lies, covers], { duration: 600, easing: 'cubic-bezier(.4, 0, .3, 1)' }).onfinish = function () {
+      if (step < 0) { show(i); pop(); }
+      turning = false;
+    };
+  }
+
+  turn.firstElementChild.addEventListener('click', function () { go(-1); });
+  turn.lastElementChild.addEventListener('click', function () { go(1); });
+  box.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') go(-1);
+    if (e.key === 'ArrowRight') go(1);
+  });
 
   document.querySelectorAll('.shelf .noted').forEach(function (li) {
     var book = li.querySelector('.book');
     var cover = li.querySelector('.cover');
     var title = cover.querySelector('b').firstChild.textContent;   // without the subtitle
+    var found = li.querySelector('template').content.children;
     var hint = document.createElement('em');
-    hint.textContent = 'Open for a note';
+    hint.textContent = 'Read ' + found.length + (found.length === 1 ? ' reflection' : ' reflections');
     cover.append(hint);
     li.setAttribute('role', 'button');
     li.setAttribute('aria-haspopup', 'dialog');
-    li.setAttribute('aria-label', title + ', open for a note');
+    li.setAttribute('aria-label', title + '. ' + hint.textContent);
 
     function open() {
       var front = tome.querySelector('.front i');
@@ -22,7 +64,9 @@
       tome.style.setProperty('--w', li.style.getPropertyValue('--w'));
       tome.style.setProperty('--h', li.style.getPropertyValue('--h'));
       tome.querySelector('.first > b').textContent = title;
-      tome.querySelector('.note').replaceChildren(li.querySelector('template').content.cloneNode(true));
+      notes = found;
+      turning = false;
+      show(0);
       box.showModal();
     }
     li.addEventListener('click', open);
@@ -33,6 +77,6 @@
     });
   });
 
-  // closes from the cross, or from anywhere outside the note
-  box.addEventListener('click', function (e) { if (!e.target.closest('.note')) box.close(); });
+  // closes from the cross, or from anywhere outside the note and its arrows
+  box.addEventListener('click', function (e) { if (!e.target.closest('.note, .turn')) box.close(); });
 })();

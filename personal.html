@@ -100,13 +100,13 @@ permalink: /personal/
 <h4>{{ shelf.heading | escape }}</h4>
 <ul class="shelf{% if want.size > 0 %} wanted{% endif %}">
 {% for book in books %}
-<li tabindex="0"{% if book.want or book.note %} class="{% if book.want %}want{% endif %}{% if book.want and book.note %} {% endif %}{% if book.note %}noted{% endif %}"{% endif %} style="--h:{{ book.height }};--w:{{ book.width }};--t:{{ book.thickness }}">
+<li tabindex="0"{% if book.want or book.notes %} class="{% if book.want %}want{% endif %}{% if book.want and book.notes %} {% endif %}{% if book.notes %}noted{% endif %}"{% endif %} style="--h:{{ book.height }};--w:{{ book.width }};--t:{{ book.thickness }}">
 <div class="book{% if book.pale %} pale{% endif %}">
-<div class="spine" aria-hidden="true"><b>{{ book.title | escape }}</b><span>{{ book.short | default: book.author | escape }}</span>{% if book.year %}<span class="year">{{ book.year }}</span>{% endif %}</div>
+<div class="spine" aria-hidden="true">{% if book.notes %}<i class="ribbon">{{ book.notes.size }}</i>{% endif %}<b>{{ book.title | escape }}</b><span>{{ book.short | default: book.author | escape }}</span>{% if book.year %}<span class="year">{{ book.year }}</span>{% endif %}</div>
 <div class="cover"><b>{{ book.title | escape }}{% if book.subtitle %}<small>{{ book.subtitle | escape }}</small>{% endif %}</b><span>{{ book.author | escape }}{% if book.year %}<br>{{ book.year }}{% endif %}</span></div>
 <div class="pages"></div>
 </div>
-{% if book.note %}<template><time>{{ book.note.date | escape }}</time><p>{{ book.note.text | escape }}</p></template>
+{% if book.notes %}<template>{% for note in book.notes %}<div><time>{{ note.date | escape }}</time><p>{{ note.text | escape }}</p></div>{% endfor %}</template>
 {% endif %}</li>
 {% endfor %}
 </ul>
@@ -143,10 +143,11 @@ permalink: /personal/
 </section>
 {% endif %}
 
-<dialog id="opened" aria-label="Note in a book">
+<dialog id="opened" aria-label="Reflections in a book">
 <button class="shut" type="button" aria-label="Close">×</button>
 <div class="tome">
-<div class="first"><b></b><div class="note"></div></div>
+<div class="first"><b></b><div class="note"></div>
+<div class="turn" hidden><button type="button" aria-label="Newer reflection"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><span role="status"></span><button type="button" aria-label="Older reflection"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div></div>
 <div class="leaf"><i></i><i></i></div>
 <div class="leaf"><i></i><i></i></div>
 <div class="leaf"><i></i><i></i></div>
