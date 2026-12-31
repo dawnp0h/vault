@@ -21,3 +21,29 @@
 - title: Hari Gawai
   picture: gawai-card.webp
   stamp: gawai.webp
+
+- title: Dragon Boat Festival
+  picture: dragonboat-card.webp
+  stamp: dragonboat.webp
+
+- title: Winter Solstice Festival
+  picture: solstice-card.webp
+  stamp: solstice.webp
+
+- title: Sarawak Day
+  date: 22 July
+  picture: sarawakday-card.webp
+  stamp: sarawakday.webp
+
+- title: Malaysia Independence Day
+  date: 31 August
+  picture: merdeka-card.webp
+  stamp: merdeka.webp
+
+- title: Christmas
+  picture: christmas-card.webp
+  stamp: christmas.webp
+
+- title: Easter
+  picture: easter-card.webp
+  stamp: easter.webp
