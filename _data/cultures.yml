@@ -13,3 +13,11 @@
   text: "Red packet: a red envelope that contains money, intended as a gesture of blessing. Culturally, married couples are obliged to give them to individuals who are not married."
   picture: newyear-card.webp
   stamp: newyear.webp
+
+- title: Hari Raya Aidilfitri
+  picture: raya-card.webp
+  stamp: raya.webp
+
+- title: Hari Gawai
+  picture: gawai-card.webp
+  stamp: gawai.webp
