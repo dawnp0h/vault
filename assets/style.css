@@ -547,6 +547,7 @@ section .boxes li + li { margin-top: 0; }
 /* cards in a row are one height, though some titles take two lines */
 .post { padding-top: 4px; }
 .post .postcard { height: 100%; }
+:is(.postcard, .message) small { display: block; margin-top: 2px; font-size: .82em; font-weight: 400; }
 section .post li + li { margin-top: 0; }
 .post li { outline: none; cursor: pointer; }
 .postcard { display: flex; flex-direction: column; box-sizing: border-box; padding: 5% 5% 0; background: #fff; color: #15171c; box-shadow: 0 0 0 1px #c9ccd3, 0 6px 16px rgb(0 0 0 / .12); transition: transform .3s ease, box-shadow .3s ease; }

@@ -1,5 +1,6 @@
 # Cultures and Festivals, one postcard each. Click a postcard and it opens: the moving picture on the left, the written side on the right.
 # picture: an original painting in assets/cultures, half as tall again as it is wide. stamp: a square one, on the written side.
+# subtitle: optional, smaller, under the title.
 # by: optional, who organised it. date: optional, short, such as 5 Dec 2026, inside the postmark.
 # text: optional, a few words about it, without a date.
 # notes: optional, a list of reflections, newest first, each with a date and text.
@@ -26,6 +27,15 @@
   text: "Red packet: a red envelope that contains money, intended as a gesture of blessing. Culturally, married couples are obliged to give them to individuals who are not married."
   picture: newyear-tall.webp
   stamp: newyear.webp
+
+- title: Chap Goh Meh
+  subtitle: 15th night of Chinese New Year
+  picture: chapgohmeh-tall.webp
+  stamp: chapgohmeh.webp
+
+- title: Hungry Ghost Festival
+  picture: ghost-tall.webp
+  stamp: ghost.webp
 
 - title: Hari Raya Aidilfitri
   picture: raya-tall.webp
