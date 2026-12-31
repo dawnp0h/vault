@@ -10,7 +10,8 @@ document.querySelectorAll('.more').forEach(function (more) {
   });
 });
 
-// A list with data-rows folds by what fits on the screen: that many rows stay in view, the next one fades, the rest wait behind See more
+// A list with data-rows folds by what fits on the screen: that many rows stay in view, the next one fades, the rest wait behind See more.
+// data-phone is how many on a phone, when that is not the same
 document.querySelectorAll('[data-rows]').forEach(function (list) {
   var items = [].slice.call(list.children);
   var folded = true;
@@ -27,7 +28,8 @@ document.querySelectorAll('[data-rows]').forEach(function (list) {
     var rows = tops.filter(function (t, i) { return tops.indexOf(t) === i; });
     // data-least: never fewer items than this, for when only one fits in a row
     var least = items[Math.min(Number(list.dataset.least || 1), items.length) - 1];
-    var shown = Math.max(Number(list.dataset.rows), least ? rows.indexOf(least.offsetTop) + 1 : 0);
+    var stay = list.dataset.phone && matchMedia('(max-width: 640px)').matches ? list.dataset.phone : list.dataset.rows;
+    var shown = Math.max(Number(stay), least ? rows.indexOf(least.offsetTop) + 1 : 0);
     items.forEach(function (e, i) {
       var row = rows.indexOf(tops[i]);
       e.inert = folded && row >= shown;

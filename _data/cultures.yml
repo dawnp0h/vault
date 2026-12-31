@@ -1,77 +1,104 @@
-# Cultures and Festivals, one postcard each. Click a postcard and it opens: the moving picture on the left, the written side on the right.
+# Cultures and Festivals, in groups, one postcard each. Click a postcard and it opens: the moving picture on the left, the written side on the right.
 # picture: an original painting in assets/cultures, half as tall again as it is wide. stamp: a square one, on the written side.
 # subtitle: optional, smaller, under the title.
 # by: optional, who organised it. date: optional, short, such as 5 Dec 2026, inside the postmark.
 # text: optional, a few words about it, without a date.
 # notes: optional, a list of reflections, newest first, each with a date and text.
 # photos: optional, a list of pictures in assets/cultures, each with an image and alt, the words for people who cannot see it.
-- title: Shabbat
-  by: Organised by GYH
-  picture: shabbat-tall.webp
-  stamp: shabbat.webp
+- heading: Jewish and Christian
+  cards:
+    - title: Shabbat
+      by: Organised by GYH
+      picture: shabbat-tall.webp
+      stamp: shabbat.webp
 
-- title: Christmas
-  picture: christmas-tall.webp
-  stamp: christmas.webp
+    - title: Christmas
+      picture: christmas-tall.webp
+      stamp: christmas.webp
 
-- title: Thanksgiving
-  picture: thanksgiving-tall.webp
-  stamp: thanksgiving.webp
+    - title: Easter
+      picture: easter-tall.webp
+      stamp: easter.webp
 
-- title: Chinese New Year's Eve
-  text: Large family dinners, spectacular fireworks, and smoky roads (due to air pollution).
-  picture: newyeareve-tall.webp
-  stamp: newyeareve.webp
+    - title: All Souls' Day
+      picture: allsouls-tall.webp
+      stamp: allsouls.webp
 
-- title: Chinese New Year
-  text: "Red packet: a red envelope that contains money, intended as a gesture of blessing. Culturally, married couples are obliged to give them to individuals who are not married."
-  picture: newyear-tall.webp
-  stamp: newyear.webp
+- heading: American
+  cards:
+    - title: Thanksgiving
+      picture: thanksgiving-tall.webp
+      stamp: thanksgiving.webp
 
-- title: Chap Goh Meh
-  subtitle: 15th night of Chinese New Year
-  picture: chapgohmeh-tall.webp
-  stamp: chapgohmeh.webp
+    - title: Fourth of July
+      picture: july4-tall.webp
+      stamp: july4.webp
 
-- title: Hungry Ghost Festival
-  picture: ghost-tall.webp
-  stamp: ghost.webp
+- heading: Chinese
+  cards:
+    - title: Chinese New Year's Eve
+      text: Large family dinners, spectacular fireworks, and smoky roads (due to air pollution).
+      picture: newyeareve-tall.webp
+      stamp: newyeareve.webp
 
-- title: Hari Raya Aidilfitri
-  picture: raya-tall.webp
-  stamp: raya.webp
+    - title: Chinese New Year
+      text: "Red packet: a red envelope that contains money, intended as a gesture of blessing. Culturally, married couples are obliged to give them to individuals who are not married."
+      picture: newyear-tall.webp
+      stamp: newyear.webp
 
-- title: Hari Gawai
-  picture: gawai-tall.webp
-  stamp: gawai.webp
+    - title: Chap Goh Meh
+      subtitle: 15th night of Chinese New Year
+      picture: chapgohmeh-tall.webp
+      stamp: chapgohmeh.webp
 
-- title: Winter Solstice Festival
-  picture: solstice-tall.webp
-  stamp: solstice.webp
+    - title: Tomb-Sweeping Day
+      text: "Also known as the Pure Brightness Festival (清明节)."
+      picture: tombsweep-tall.webp
+      stamp: tombsweep.webp
 
-- title: Dragon Boat Festival
-  picture: dragonboat-tall.webp
-  stamp: dragonboat.webp
+    - title: Dragon Boat Festival
+      picture: dragonboat-tall.webp
+      stamp: dragonboat.webp
 
-- title: Mid-Autumn Festival
-  text: Also known as the Lantern Festival.
-  picture: midautumn-tall.webp
-  stamp: midautumn.webp
+    - title: Hungry Ghost Festival
+      picture: ghost-tall.webp
+      stamp: ghost.webp
 
-- title: Sarawak Day
-  date: 22 July
-  picture: sarawakday-tall.webp
-  stamp: sarawakday.webp
+    - title: Mid-Autumn Festival
+      text: Also known as the Lantern Festival.
+      picture: midautumn-tall.webp
+      stamp: midautumn.webp
 
-- title: Malaysia Independence Day
-  date: 31 August
-  picture: merdeka-tall.webp
-  stamp: merdeka.webp
+    - title: Winter Solstice Festival
+      picture: solstice-tall.webp
+      stamp: solstice.webp
 
-- title: Easter
-  picture: easter-tall.webp
-  stamp: easter.webp
+- heading: Sarawak and Malaysia
+  cards:
+    - title: Hari Raya Aidilfitri
+      picture: raya-tall.webp
+      stamp: raya.webp
 
-- title: Fourth of July
-  picture: july4-tall.webp
-  stamp: july4.webp
+    - title: Hari Gawai
+      picture: gawai-tall.webp
+      stamp: gawai.webp
+
+    - title: Sarawak Day
+      date: 22 July
+      picture: sarawakday-tall.webp
+      stamp: sarawakday.webp
+
+    - title: Kuching Festival
+      text: "Kuching's flagship annual celebration, best known for its massive night food fair. Organised by the Kuching South City Council (MBKS) to commemorate Kuching achieving city status on 1 August 1988."
+      picture: festival-tall.webp
+      stamp: festival.webp
+
+    - title: Malaysia Independence Day
+      date: 31 August
+      picture: merdeka-tall.webp
+      stamp: merdeka.webp
+
+    - title: National Children's Day
+      text: "儿童节, Hari Kanak-Kanak. Traditionally observed on the fourth Saturday of October (24 October in 2026). Many schools, organisations and UNICEF Malaysia also hold major celebrations for World Children's Day on 20 November."
+      picture: childrensday-tall.webp
+      stamp: childrensday.webp
