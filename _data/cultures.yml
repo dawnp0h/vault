@@ -2,7 +2,7 @@
 # picture: an original painting in assets/cultures, half as tall again as it is wide. stamp: a square one, on the written side.
 # subtitle: optional, smaller, under the title.
 # by: optional, who organised it. date: optional, short, such as 5 Dec 2026, inside the postmark.
-# text: optional, a few words about it, without a date.
+# text: optional, a few words about it, without a date. \n in it starts a new line.
 # notes: optional, a list of reflections, newest first, each with a date and text.
 # photos: optional, a list of pictures in assets/cultures, each with an image and alt, the words for people who cannot see it.
 - heading: Jewish and Christian
@@ -65,7 +65,7 @@
       stamp: ghost.webp
 
     - title: Mid-Autumn Festival
-      text: Also known as the Lantern Festival.
+      text: "Also known as the Lantern Festival.\nAlso known as Chuseok in South Korea."
       picture: midautumn-tall.webp
       stamp: midautumn.webp
 
