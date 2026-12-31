@@ -9,6 +9,14 @@
   picture: shabbat-tall.webp
   stamp: shabbat.webp
 
+- title: Christmas
+  picture: christmas-tall.webp
+  stamp: christmas.webp
+
+- title: Thanksgiving
+  picture: thanksgiving-tall.webp
+  stamp: thanksgiving.webp
+
 - title: Chinese New Year
   text: "Red packet: a red envelope that contains money, intended as a gesture of blessing. Culturally, married couples are obliged to give them to individuals who are not married."
   picture: newyear-tall.webp
@@ -22,13 +30,13 @@
   picture: gawai-tall.webp
   stamp: gawai.webp
 
-- title: Dragon Boat Festival
-  picture: dragonboat-tall.webp
-  stamp: dragonboat.webp
-
 - title: Winter Solstice Festival
   picture: solstice-tall.webp
   stamp: solstice.webp
+
+- title: Dragon Boat Festival
+  picture: dragonboat-tall.webp
+  stamp: dragonboat.webp
 
 - title: Sarawak Day
   date: 22 July
@@ -40,10 +48,10 @@
   picture: merdeka-tall.webp
   stamp: merdeka.webp
 
-- title: Christmas
-  picture: christmas-tall.webp
-  stamp: christmas.webp
-
 - title: Easter
   picture: easter-tall.webp
   stamp: easter.webp
+
+- title: Fourth of July
+  picture: july4-tall.webp
+  stamp: july4.webp
