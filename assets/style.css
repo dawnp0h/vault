@@ -291,6 +291,11 @@ section .wanted { position: relative; padding-bottom: 32px; }
 /* Cassettes: cases lie flat in stacks on a shelf, drawn at 25px per cm from a real case (10.9 x 7 cm), slimmer than its real 1.7 cm */
 .music { display: flex; flex-wrap: wrap; gap: 40px 24px; }
 .genre { flex: 1 0 292px; display: flex; flex-direction: column; justify-content: space-between; }
+/* the writing on the cassettes, as if by marker pen. The Chinese font holds only the characters used so far; see _data/music.yml */
+@font-face { font-family: "Marker"; src: url(fonts/permanent-marker.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Marker"; src: url(fonts/lxgw-marker-gothic.woff2) format("woff2"); font-display: swap; unicode-range: U+3000-9FFF, U+FF00-FFEF; }
+.tape { font-family: "Marker", sans-serif; }
+.tape :is(b, em) { font-weight: 400; font-style: normal; }
 .tapes { display: flex; flex-wrap: wrap; align-items: flex-end; row-gap: 40px; padding-top: 104px; }
 .stack { flex: 1 0 292px; padding: 0 0 0 12px; border-bottom: 3px solid var(--ink); }
 .stack li { position: relative; width: 272px; height: 32px; perspective: 1000px; cursor: grab; outline: none; }
@@ -306,12 +311,12 @@ section .wanted { position: relative; padding-bottom: 32px; }
 .edge .by { display: flex; justify-content: space-between; gap: 8px; letter-spacing: -.02em; }
 .by span:last-child { flex: none; }
 .face, .cover { box-shadow: 0 0 0 1px var(--bg); }
-.stack b { font-weight: 600; }
 .face { left: 0; bottom: 100%; width: 100%; height: 175px; padding: 14px 16px 30px; visibility: hidden; transform-origin: 50% 100%; transform: rotateX(90deg); transition: visibility 0s .45s; }
-.label { height: 100%; gap: 4px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 8px 6px; border: 1px solid currentColor; border-radius: 6px; font-size: 15px; line-height: 1.25; }
-.label b, .label span { max-width: 100%; text-align: center; }
-.label span { font-size: 11px; letter-spacing: -.01em; }
-.label .album { overflow: visible; font-size: 12px; white-space: normal; text-wrap: balance; }
+.label { height: 100%; gap: 4px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 8px 6px; border: 1px solid currentColor; border-radius: 6px; font-size: 14px; line-height: 1.2; }
+.label > :not(img) { flex: none; }
+.label b, .label span { max-width: 100%; text-align: center; text-wrap: balance; }
+.label span { font-size: 10px; letter-spacing: -.02em; white-space: normal; text-wrap: balance; }
+.label .album { overflow: visible; font-size: 11px; white-space: normal; text-wrap: balance; }
 .album:lang(zh) em { font-style: normal; }
 .window { display: flex; justify-content: space-between; width: 130px; padding: 5px 14px; border: 1px solid currentColor; border-radius: 20px; }
 .window i { width: 28px; height: 28px; border: 6px dashed currentColor; border-radius: 50%; }

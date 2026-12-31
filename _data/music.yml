@@ -3,6 +3,8 @@
 # "album" is the name shown on the front of the cassette on hover; leave it out if there is no single album.
 # To show the album cover on hover, put a square picture in assets/covers and add its name: "cover: una-mattina.jpg"
 # To paint the label on hover, put a wide picture in assets/tapes and add its name: "picture: all-too-well.webp"
+# The writing is in marker pen fonts. The Chinese one, assets/fonts/lxgw-marker-gothic.woff2, holds only the characters used below:
+# after adding a title, artist or album with new ones, make it again from LXGWMarkerGothic-Regular.ttf (Google Fonts) with pyftsubset.
 - heading: "Classical: Contemporary"
   tapes:
     - title: Nuvole bianche
