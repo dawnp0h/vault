@@ -218,6 +218,14 @@ section .wanted { position: relative; padding-bottom: 32px; }
 .shelf li:is(:hover, :focus) .book { transform: translate3d(0, -20px, 50px) rotateX(-7deg) rotateY(-42deg) rotateZ(-2deg); }
 /* a book at the right end moves left as it turns, so its cover stays on the page; --x, set by more.js, is how much room there is */
 .shelf li.want:is(:hover, :focus) .book { transform: translate3d(max(calc(var(--w) * -8.5px), calc(var(--x, 999) * -1px)), -20px, 50px) rotateX(-7deg) rotateY(-42deg) rotateZ(-2deg); }
+/* a row of its own for the books to read: they start at the left and open like the read ones */
+.shelf.below { margin-top: 12px; }
+.below .want:first-child { margin-left: 0; }
+.below::after { right: auto; left: 12px; }
+.shelf.below li.want:is(:hover, :focus) .book { transform: translate3d(0, -20px, 50px) rotateX(-7deg) rotateY(-42deg) rotateZ(-2deg); }
+.shelf.below li:is(:hover, :focus) ~ li.want .book { transform: translateX(calc(var(--cm) * 10.5)); }
+.shelf.below:hover li.want:focus:not(:hover) .book { transform: none; }
+.shelf.below li:hover ~ li.want:focus:not(:hover) .book { transform: translateX(calc(var(--cm) * 10.5)); }
 .shelf li:is(:hover, :focus) :is(.cover, .pages) { visibility: visible; transition-delay: 0s; }
 .shelf li:is(:hover, :focus) ~ li:not(.want) .book { transform: translateX(calc(var(--cm) * 10.5)); }
 .shelf:hover li:is(li, .want):focus:not(:hover) .book { transform: none; }

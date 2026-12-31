@@ -98,9 +98,11 @@ permalink: /personal/
 {% assign books = read | concat: want %}
 <div class="tier">
 <h4>{{ shelf.heading | escape }}</h4>
-<ul class="shelf{% if want.size > 0 %} wanted{% endif %}">
+<ul class="shelf{% if want.size > 0 and shelf.want_below != true %} wanted{% endif %}">
 {% for book in books %}
-<li tabindex="0"{% if book.want or book.notes %} class="{% if book.want %}want{% endif %}{% if book.want and book.notes %} {% endif %}{% if book.notes %}noted{% endif %}"{% endif %} style="--h:{{ book.height }};--w:{{ book.width }};--t:{{ book.thickness }}">
+{% if shelf.want_below and book.want and forloop.index0 == read.size and read.size > 0 %}</ul>
+<ul class="shelf wanted below">
+{% endif %}<li tabindex="0"{% if book.want or book.notes %} class="{% if book.want %}want{% endif %}{% if book.want and book.notes %} {% endif %}{% if book.notes %}noted{% endif %}"{% endif %} style="--h:{{ book.height }};--w:{{ book.width }};--t:{{ book.thickness }}">
 <div class="book{% if book.pale %} pale{% endif %}">
 <div class="spine" aria-hidden="true">{% if book.notes %}<i class="ribbon">{{ book.notes.size }}</i>{% endif %}<b>{{ book.title | escape }}</b><span>{{ book.short | default: book.author | escape }}</span>{% if book.year %}<span class="year">{{ book.year }}</span>{% endif %}</div>
 <div class="cover"><b>{{ book.title | escape }}{% if book.subtitle %}<small>{{ book.subtitle | escape }}</small>{% endif %}</b><span>{{ book.author | escape }}{% if book.year %}<br>{{ book.year }}{% endif %}</span></div>

@@ -1,5 +1,6 @@
 # Books under Reviews, one shelf per heading. Each shelf is sorted tallest first.
 # in_order: true on a shelf keeps the order written here instead.
+# want_below: true on a shelf puts its want to read books on a row of their own, under the read ones.
 # subtitle: optional, shown only on the cover.
 # short: optional, a shorter author line for the spine.
 # want: true marks a book you want to read. It moves to the right end of its shelf, in grey. Remove the line once read.
@@ -180,6 +181,7 @@
       want: true
 
 - heading: Christian Books
+  want_below: true
   books:
     - title: The Meaning of Marriage
       author: Timothy Keller
