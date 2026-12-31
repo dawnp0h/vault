@@ -5,6 +5,8 @@
       tools: PROSPERO (Systematic Reviews), Open Science Framework (Scoping Reviews)
     - label: Protocol submission
       tools: BMC Systematic Reviews, JBI Evidence Synthesis
+    - label: Search strategy amendments
+      tools: Constructing concept blocks, setting limits and running sensitivity checks in PubMed only (limited institutional access)
     - label: Selection phase platform
       tools: Covidence, Rayyan
 - title: Website Development
