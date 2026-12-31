@@ -429,6 +429,8 @@ section .papers li + li { margin-top: 36px; }
 #paper-list.folded li:nth-child(n+3) { display: none; }
 #awards .folded li:nth-child(3) { max-height: 76px; }
 #awards li + li { margin-top: 28px; }
+/* Presentations: the first of each group carries the group's name */
+section #talk-list li.first:not(:first-child) { margin-top: 56px; }
 .papers b { display: block; margin-bottom: 6px; font-weight: 600; line-height: 1.4; text-wrap: pretty; }
 .papers p { font-size: 15px; }
 .papers strong { font-weight: 600; color: var(--ink); }

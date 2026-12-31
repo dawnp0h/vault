@@ -47,6 +47,23 @@ permalink: /professional/
 </section>
 {% endif %}
 
+{% if site.data.presentations.size > 0 %}
+<section id="presentations">
+<h2>Presentations</h2>
+<div>
+{% assign n = 0 %}<ul class="papers folded" id="talk-list" data-shown="2">
+{% for group in site.data.presentations %}{% for talk in group.items %}{% assign n = n | plus: 1 %}
+<li{% if forloop.first %} class="first"{% endif %}{% if n > 2 %} inert{% endif %}>{% if forloop.first %}<h3>{{ group.group | escape }}</h3>{% endif %}<b>{{ talk.title | escape }}</b>
+<p>{{ talk.people | escape | replace: "Dawn Celine Siaw Chern Poh", "<strong>Dawn Celine Siaw Chern Poh</strong>" }}</p>
+<p>{{ talk.kind | escape }}. {% if talk.event %}<i>{{ talk.event | escape }}</i>, {% endif %}{{ talk.details | escape }}</p></li>
+{% endfor %}{% endfor %}
+</ul>
+<button class="more" type="button" aria-expanded="false" aria-controls="talk-list">See more</button>
+<noscript><style>#talk-list.folded li:nth-child(n) { display: block; max-height: none; opacity: 1; mask: none; } #presentations .more { display: none; }</style></noscript>
+</div>
+</section>
+{% endif %}
+
 {% if site.data.awards.size > 0 %}
 <section id="awards">
 <h2>Awards</h2>
