@@ -92,6 +92,15 @@
       width: 19
       thickness: 3.6
 
+    - title: My Story
+      subtitle: A Spiritual and Intellectual Autobiography
+      author: John C. Lennox
+      year: 2026
+      height: 24        # SPCK hardback, 2026
+      width: 16.5
+      thickness: 2.6
+      want: true
+
 - heading: Philosophy
   books:
     - title: Man's Search for Meaning
@@ -115,6 +124,15 @@
       width: 13.5
       thickness: 1.9
       pale: true
+
+    - title: Quotations from Chairman Mao Tse‑tung   # with a hyphen that does not break over two lines
+      author: Mao Tse‑tung
+      short: Mao
+      year: 1964        # first edition, in Chinese; in English in 1966
+      height: 13.8      # General Political Department of the PLA, Beijing, 1964
+      width: 10
+      thickness: 2.6    # wide enough for the title on three lines
+      want: true
 
 - heading: Self-Help
   books:
@@ -146,6 +164,32 @@
       height: 20        # Ediciones Urano, 2016
       width: 13.5
       thickness: 1.9
+      want: true
+
+    - title: The 7 Habits of Highly Effective People
+      subtitle: Restoring the Character Ethic
+      author: Stephen R. Covey
+      year: 1989
+      height: 24        # Simon and Schuster hardcover, 1989
+      width: 16.4
+      thickness: 2.6
+      want: true
+
+    - title: Atomic Habits
+      subtitle: An Easy & Proven Way to Build Good Habits & Break Bad Ones
+      author: James Clear
+      year: 2018
+      height: 22.9      # Avery hardcover, 2018
+      width: 15.2
+      thickness: 2.5
+      want: true
+
+    - title: I Want to Die but I Want to Eat Tteokbokki
+      author: Baek Sehee
+      year: 2018        # first published in Korean; in English in 2022
+      height: 18.8      # Heun, 2018
+      width: 13
+      thickness: 2.6    # wide enough for the title on three lines
       want: true
 
 - heading: Non-Fiction
@@ -191,4 +235,12 @@
       height: 22        # One World hardcover, 2020
       width: 14.5
       thickness: 2.5
+      want: true
+
+    - title: When Breath Becomes Air
+      author: Paul Kalanithi
+      year: 2016
+      height: 19        # Random House hardcover, 2016
+      width: 12.7
+      thickness: 2.2
       want: true

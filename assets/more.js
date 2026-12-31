@@ -52,3 +52,10 @@ document.querySelectorAll('[data-rows]').forEach(function (list) {
     lay();
   }).observe(list);
 });
+
+// A book to read moves left as it is picked up. On a phone it can stand at the left of the shelf, so it moves no further than it has room for
+document.querySelectorAll('.shelf .want').forEach(function (book) {
+  function room() { book.style.setProperty('--x', book.offsetLeft); }
+  book.addEventListener('pointerenter', room);
+  book.addEventListener('focus', room);
+});

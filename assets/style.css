@@ -194,22 +194,22 @@ ul + h3, .music + h3, .stream + h3 { margin-top: 56px; }
 .spine span { flex: none; font-size: 11px; }
 .spine .year { writing-mode: horizontal-tb; }
 .shelf b { font-weight: 600; }
-.cover { top: 0; left: 100%; width: calc(var(--w) * var(--cm)); height: 100%; padding: 24px 18px; display: flex; flex-direction: column; justify-content: space-between; font-size: min(24px, calc(var(--w) * 1.85px)); line-height: 1.15; transform-origin: 0 50%; transform: rotateY(90deg); }
+.cover { top: 0; left: 100%; width: calc(var(--w) * var(--cm)); height: 100%; padding: 24px min(18px, calc(var(--w) * 1.2px)); display: flex; flex-direction: column; justify-content: space-between; font-size: min(24px, calc(var(--w) * 1.75px)); line-height: 1.15; transform-origin: 0 50%; transform: rotateY(90deg); }
 .cover span { font-size: 15px; }
 .cover small { display: block; margin-top: 10px; font-size: 15px; font-weight: 400; }
 .pages { left: 0; bottom: 100%; width: 100%; height: calc(var(--w) * var(--cm)); background: repeating-linear-gradient(90deg, var(--bg) 0 2px, var(--line) 2px 3px); transform-origin: 50% 100%; transform: rotateX(90deg); }
 /* Books not read yet stand at the right end of their shelf, grey with a dotted outline */
 .want :is(.spine, .cover) { background: light-dark(#e3e5e9, #30343d); color: light-dark(#555a65, #b4b9c4); border: 2px dotted light-dark(#858a95, #7d8390); }
 li:not(.want) + .want, .want:first-child { margin-left: auto; }
-section .wanted { padding-bottom: 32px; }
-.wanted li:last-child::before { content: "Want to read"; position: absolute; top: calc(100% + 11px); right: 0; font-size: 13px; line-height: 1.4; white-space: nowrap; color: var(--quiet); }
+section .wanted { position: relative; padding-bottom: 32px; }
+.wanted::after { content: "Want to read"; position: absolute; bottom: 0; right: 12px; font-size: 13px; line-height: 1.4; white-space: nowrap; color: var(--quiet); }
 .cover, .pages { visibility: hidden; transition: visibility 0s .45s; }
 
 /* Picking a book up: it lifts, comes forward and turns to show its cover; the books after it make room */
 .shelf li:is(:hover, :focus) { z-index: 1; }
 .shelf li:is(:hover, :focus) .book { transform: translate3d(0, -20px, 50px) rotateX(-7deg) rotateY(-42deg) rotateZ(-2deg); }
-/* a book at the right end moves left as it turns, so its cover stays on the page */
-.shelf li.want:is(:hover, :focus) .book { transform: translate3d(calc(var(--w) * -10px), -20px, 50px) rotateX(-7deg) rotateY(-42deg) rotateZ(-2deg); }
+/* a book at the right end moves left as it turns, so its cover stays on the page; --x, set by more.js, is how much room there is */
+.shelf li.want:is(:hover, :focus) .book { transform: translate3d(max(calc(var(--w) * -10px), calc(var(--x, 999) * -1px)), -20px, 50px) rotateX(-7deg) rotateY(-42deg) rotateZ(-2deg); }
 .shelf li:is(:hover, :focus) :is(.cover, .pages) { visibility: visible; transition-delay: 0s; }
 .shelf li:is(:hover, :focus) ~ li:not(.want) .book { transform: translateX(calc(var(--cm) * 10.5)); }
 .shelf:hover li:is(li, .want):focus:not(:hover) .book { transform: none; }
