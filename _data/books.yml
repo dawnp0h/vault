@@ -72,7 +72,7 @@
       year: 2024
       height: 20.3      # Graceworks paperback, 2024
       width: 12.7
-      thickness: 1.9
+      thickness: 2.2
       pale: true
 
     - title: The Prodigal God
@@ -98,7 +98,7 @@
       thickness: 3.6
       note:
         date: "31 December 2026, 4:00 pm"
-        text: "A reflection on what it looks like to be a Christian in medicine. What great pleasure to know that my pastor (Ps MB) wrote this book!"
+        text: "A reflection on what it looks like to be a Christian in the different aspects of medicine. What great pleasure to know that my pastor (Ps MB) wrote this book!"
 
     - title: My Story
       subtitle: A Spiritual and Intellectual Autobiography
@@ -106,7 +106,50 @@
       year: 2026
       height: 24        # SPCK hardback, 2026
       width: 16.5
+      thickness: 2
+      want: true
+
+    - title: Walking with God through Pain and Suffering
+      author: Timothy Keller
+      year: 2013
+      height: 23.6      # Dutton hardcover, 2013
+      width: 16.2
       thickness: 2.6
+      want: true
+
+    - title: 40 Questions About Suffering and Evil
+      author: Greg Welty
+      year: 2024
+      height: 22.9      # Kregel Academic paperback, 2024
+      width: 15.2
+      thickness: 2.6
+      want: true
+
+    - title: Why Is There Evil in the World (And So Much of It)?
+      author: Greg Welty
+      year: 2018
+      height: 21.6      # Christian Focus paperback, 2018; size estimated
+      width: 14
+      thickness: 2.5
+      want: true
+
+    - title: Mirror to the Church
+      subtitle: Resurrecting Faith after Genocide in Rwanda
+      author: Emmanuel Katongole with Jonathan Wilson-Hartgrove
+      short: Emmanuel Katongole
+      year: 2009
+      height: 21.3      # Zondervan paperback, 2009
+      width: 13.8
+      thickness: 2
+      want: true
+
+    - title: A Grace Disguised
+      subtitle: How the Soul Grows Through Loss
+      author: Jerry Sittser
+      year: 1996
+      height: 18.4      # Zondervan hardcover, 1996
+      width: 13.3
+      thickness: 1.7
       want: true
 
 - heading: Philosophy
@@ -139,7 +182,7 @@
       year: 1964        # first edition, in Chinese; in English in 1966
       height: 13.8      # General Political Department of the PLA, Beijing, 1964
       width: 10
-      thickness: 2.6    # wide enough for the title on three lines
+      thickness: 3.1    # wide enough for the title on three lines
       want: true
 
 - heading: Self-Help
@@ -197,7 +240,7 @@
       year: 2018        # first published in Korean; in English in 2022
       height: 18.8      # Heun, 2018
       width: 13
-      thickness: 2.6    # wide enough for the title on three lines
+      thickness: 3.1    # wide enough for the title on three lines
       want: true
 
 - heading: Non-Fiction
