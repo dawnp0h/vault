@@ -1,34 +1,28 @@
-// A postcard opens when it is clicked: it comes up picture first, then turns over to the written side
+// A postcard opens when it is clicked: its picture, moving, on the left, and the written side beside it on the right
 (function () {
   var box = document.getElementById('mail');
   if (!box || !box.showModal) return;
-  var card = box.querySelector('.sheet');
-  var front = card.querySelector('.front');
-  var back = card.querySelector('.back');
-  var still = matchMedia('(prefers-reduced-motion: reduce)');
-  var timer;
-
-  function turn(written) {
-    clearTimeout(timer);
-    card.classList.toggle('turned', written);
-    front.inert = written;
-    back.inert = !written;
-  }
-  function over() { turn(!card.classList.contains('turned')); }
+  var front = box.querySelector('.front');
+  var back = box.querySelector('.back');
+  var moving = null;
 
   document.querySelectorAll('.post li').forEach(function (li) {
     var picture = li.querySelector('.postcard');
     li.setAttribute('role', 'button');
     li.setAttribute('aria-haspopup', 'dialog');
-    li.setAttribute('aria-label', picture.querySelector('b').textContent + '. Turn the postcard over');
+    li.setAttribute('aria-label', picture.querySelector('b').textContent + '. Open the postcard');
 
     function open() {
-      front.replaceChildren(picture.cloneNode(true));
-      front.querySelectorAll('canvas').forEach(function (c) { c.remove(); }); // the moving picture stays on the page
+      var card = picture.cloneNode(true);
+      card.querySelectorAll('canvas').forEach(function (c) { c.remove(); }); // that one belongs to the card on the page
+      front.replaceChildren(card);
       back.replaceChildren(li.querySelector('template').content.cloneNode(true));
-      turn(still.matches);
       box.showModal();
-      if (!still.matches) timer = setTimeout(turn, 700, true);
+      box.scrollTop = 0;
+      var img = card.querySelector('img');
+      img.loading = 'eager';
+      moving = window.movingPicture && window.movingPicture(img, 2);
+      if (moving) img.decode().then(moving.start, function () {});
     }
     li.addEventListener('click', open);
     li.addEventListener('keydown', function (e) {
@@ -38,10 +32,10 @@
     });
   });
 
-  // a click on the card, or on Turn over, shows its other side; the cross and anywhere outside the card close it
-  box.addEventListener('click', function (e) {
-    if (e.target.closest('.sheet, .over')) { if (getSelection().isCollapsed) over(); }
-    else box.close();
+  // closes from the cross, or from anywhere outside the two sides
+  box.addEventListener('click', function (e) { if (!e.target.closest('.front, .back')) box.close(); });
+  box.addEventListener('close', function () {
+    if (moving) moving.stop();
+    moving = null;
   });
-  box.addEventListener('close', function () { clearTimeout(timer); });
 })();

@@ -148,9 +148,9 @@ permalink: /personal/
 <div>
 <ul class="post" data-rows="3" data-least="9">
 {% for item in site.data.cultures %}
-<li tabindex="0"><div class="postcard"><i><img data-film="{{ item.picture | split: '.' | first }}" src="{{ '/assets/cultures/' | append: item.picture | relative_url }}?v={{ site.time | date: '%s' }}" alt="" width="1200" height="800" loading="lazy"></i><b>{{ item.title | escape }}</b></div>
+<li tabindex="0"><div class="postcard"><i><img data-film="{{ item.picture | split: '.' | first }}" src="{{ '/assets/cultures/' | append: item.picture | relative_url }}?v={{ site.time | date: '%s' }}" alt="" width="800" height="1200" loading="lazy"></i><b>{{ item.title | escape }}</b></div>
 <template><div class="message" tabindex="0"><b>{{ item.title | escape }}</b>{% if item.date %}<time>{{ item.date | escape }}</time>{% endif %}{% if item.by %}<p>{{ item.by | escape }}</p>{% endif %}{% if item.text %}<p>{{ item.text | escape }}</p>{% endif %}{% for note in item.notes %}<time>{{ note.date | escape }}</time><p>{{ note.text | escape }}</p>{% endfor %}{% for photo in item.photos %}<img src="{{ '/assets/cultures/' | append: photo.image | relative_url }}" alt="{{ photo.alt | escape }}">{% endfor %}</div>
-<div class="address" aria-hidden="true">{% if item.stamp %}<i class="postage"><img src="{{ '/assets/cultures/' | append: item.stamp | relative_url }}?v={{ site.time | date: '%s' }}" alt="" width="640" height="640"></i>{% endif %}<svg class="postmark" viewBox="0 0 170 80"><circle cx="40" cy="40" r="37"/><circle cx="40" cy="40" r="26"/><path d="M78 20q12-9 23 0t23 0 23 0 23 0M80 33q11-9 22 0t23 0 23 0 23 0M80 46q11-9 22 0t23 0 23 0 23 0M78 59q12-9 23 0t23 0 23 0 23 0"/><text x="40" y="{% if item.date %}39{% else %}44{% endif %}">{{ site.title | escape }}</text>{% if item.date %}<text class="day" x="40" y="50">{{ item.date | escape }}</text>{% endif %}</svg><i class="line"></i><i class="line"></i><i class="line"></i></div></template></li>
+<div class="address" aria-hidden="true">{% if item.stamp %}<i class="postage"><img src="{{ '/assets/cultures/' | append: item.stamp | relative_url }}?v={{ site.time | date: '%s' }}" alt="" width="480" height="480"></i>{% endif %}<svg class="postmark" viewBox="0 0 170 80"><circle cx="40" cy="40" r="37"/><circle cx="40" cy="40" r="26"/><path d="M78 20q12-9 23 0t23 0 23 0 23 0M80 33q11-9 22 0t23 0 23 0 23 0M80 46q11-9 22 0t23 0 23 0 23 0M78 59q12-9 23 0t23 0 23 0 23 0"/><text x="40" y="{% if item.date %}39{% else %}44{% endif %}">{{ site.title | escape }}</text>{% if item.date %}<text class="day" x="40" y="50">{{ item.date | escape }}</text>{% endif %}</svg></div></template></li>
 {% endfor %}
 </ul>
 </div>
@@ -182,7 +182,7 @@ permalink: /personal/
 
 <dialog id="mail" class="opener" aria-label="A postcard">
 <button class="shut" type="button" aria-label="Close">×</button>
-<div class="mail"><div class="sheet"><div class="front"></div><div class="back"></div></div><button class="over" type="button">Turn over</button></div>
+<div class="mail"><div class="front"></div><div class="back"></div></div>
 </dialog>
 
 <dialog id="polaroid" aria-label="Picture">

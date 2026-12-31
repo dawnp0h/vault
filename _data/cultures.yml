@@ -1,49 +1,49 @@
-# Cultures and Festivals, one postcard each. Click a postcard and it turns over to the written side.
-# picture: an original painting in assets/cultures, half as wide again as it is tall. stamp: a square one, on the written side.
+# Cultures and Festivals, one postcard each. Click a postcard and it opens: the moving picture on the left, the written side on the right.
+# picture: an original painting in assets/cultures, half as tall again as it is wide. stamp: a square one, on the written side.
 # by: optional, who organised it. date: optional, short, such as 5 Dec 2026, inside the postmark.
 # text: optional, a few words about it, without a date.
 # notes: optional, a list of reflections, newest first, each with a date and text.
 # photos: optional, a list of pictures in assets/cultures, each with an image and alt, the words for people who cannot see it.
 - title: Shabbat
   by: Organised by GYH
-  picture: shabbat-card.webp
+  picture: shabbat-tall.webp
   stamp: shabbat.webp
 
 - title: Chinese New Year
   text: "Red packet: a red envelope that contains money, intended as a gesture of blessing. Culturally, married couples are obliged to give them to individuals who are not married."
-  picture: newyear-card.webp
+  picture: newyear-tall.webp
   stamp: newyear.webp
 
 - title: Hari Raya Aidilfitri
-  picture: raya-card.webp
+  picture: raya-tall.webp
   stamp: raya.webp
 
 - title: Hari Gawai
-  picture: gawai-card.webp
+  picture: gawai-tall.webp
   stamp: gawai.webp
 
 - title: Dragon Boat Festival
-  picture: dragonboat-card.webp
+  picture: dragonboat-tall.webp
   stamp: dragonboat.webp
 
 - title: Winter Solstice Festival
-  picture: solstice-card.webp
+  picture: solstice-tall.webp
   stamp: solstice.webp
 
 - title: Sarawak Day
   date: 22 July
-  picture: sarawakday-card.webp
+  picture: sarawakday-tall.webp
   stamp: sarawakday.webp
 
 - title: Malaysia Independence Day
   date: 31 August
-  picture: merdeka-card.webp
+  picture: merdeka-tall.webp
   stamp: merdeka.webp
 
 - title: Christmas
-  picture: christmas-card.webp
+  picture: christmas-tall.webp
   stamp: christmas.webp
 
 - title: Easter
-  picture: easter-card.webp
+  picture: easter-tall.webp
   stamp: easter.webp

@@ -532,8 +532,8 @@ section .boxes li + li { margin-top: 0; }
 .post { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 22px; padding-top: 4px; }
 section .post li + li { margin-top: 0; }
 .post li { outline: none; cursor: pointer; }
-.postcard { display: flex; flex-direction: column; box-sizing: border-box; padding: 4% 4% 0; background: #fff; color: #15171c; box-shadow: 0 0 0 1px #c9ccd3, 0 6px 16px rgb(0 0 0 / .12); transition: transform .3s ease, box-shadow .3s ease; }
-.postcard i { position: relative; display: block; aspect-ratio: 3 / 2; overflow: hidden; }
+.postcard { display: flex; flex-direction: column; box-sizing: border-box; padding: 5% 5% 0; background: #fff; color: #15171c; box-shadow: 0 0 0 1px #c9ccd3, 0 6px 16px rgb(0 0 0 / .12); transition: transform .3s ease, box-shadow .3s ease; }
+.postcard i { position: relative; display: block; aspect-ratio: 2 / 3; overflow: hidden; }
 .postcard :is(img, canvas) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .postcard canvas { object-fit: fill; transition: opacity .25s ease; }
 .postcard .leaving { opacity: 0; }
@@ -541,44 +541,34 @@ section .post li + li { margin-top: 0; }
 .post li:is(:hover, :focus) .postcard { transform: translateY(-7px) rotate(-1.2deg); box-shadow: 0 0 0 1px #c9ccd3, 0 14px 28px rgb(0 0 0 / .22); }
 .post li:focus-visible .postcard { outline: 2px solid var(--link); outline-offset: 4px; }
 @media (max-width: 640px) { .post { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 14px; } }
-/* the open postcard: picture on the front; writing, stamp and postmark on the back */
-.mail { --wide: min(720px, 88vw, 112dvh); display: grid; justify-items: center; gap: 22px; color-scheme: light; perspective: 2200px; }
-.mail .sheet { position: relative; width: var(--wide); aspect-ratio: 3 / 2; color: #15171c; cursor: pointer; transform-style: preserve-3d; transition: transform .9s cubic-bezier(.4, 0, .2, 1); }
-.mail .sheet.turned { transform: rotateY(180deg); }
-.mail .front, .mail .back { position: absolute; inset: 0; backface-visibility: hidden; }
-.mail .sheet .postcard { height: 100%; box-shadow: none; }
-.mail .sheet .postcard i { flex: 1; aspect-ratio: auto; min-height: 0; }
-.mail .sheet .postcard b { padding: 12px 0 14px; font-size: 24px; }
-.mail .back { display: grid; grid-template-columns: 1.15fr 1fr; background: #fff; transform: rotateY(180deg); }
-.mail .message { box-sizing: border-box; min-height: 0; margin: 28px 0; padding: 0 24px 0 28px; overflow: auto; outline: none; }
+/* the open postcard: the moving picture on the left, and on the right the written side with its stamp and postmark, both one size */
+#mail { overflow: auto; }
+.mail { --wide: min(440px, 44vw, 60dvh); display: flex; gap: 20px; padding: 24px 0; color-scheme: light; perspective: 2200px; }
+.mail :is(.front, .back) { box-sizing: border-box; width: var(--wide); background: #fff; color: #15171c; }
+.mail .postcard { box-shadow: none; }
+.mail .postcard b { padding: 10px 0 12px; font-size: 20px; }
+.mail .back { display: flex; flex-direction: column; contain: size; transform-origin: 0 50%; animation: turn .7s .35s cubic-bezier(.2, .7, .3, 1) backwards; }
+@keyframes turn { from { transform: rotateY(-100deg); opacity: 0; } 25% { opacity: 1; } }
+.mail .address { order: -1; flex: none; position: relative; height: 116px; margin: 20px 20px 0; border-bottom: 1px solid #15171c; }
+.mail .message { flex: 1; box-sizing: border-box; min-height: 0; margin: 18px 0; padding: 0 20px; overflow: auto; outline: none; }
 .mail .message b { display: block; font-size: 22px; font-weight: 600; line-height: 1.2; }
 .mail .message p { margin: 6px 0 0; font: italic 600 22px/1.3 "Cormorant Garamond", serif; }
 .mail .message time { display: block; margin-top: 16px; font-size: 13px; color: #666b76; }
 .mail .message b + time { margin-top: 4px; }
 .mail .message img { display: block; width: 100%; height: auto; margin-top: 16px; }
-.mail .address { position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: 34px; margin: 28px 0; padding: 0 28px 14px 24px; border-left: 1px solid #15171c; }
-.mail .line { height: 1px; background: #a3a8b3; }
 /* the white edge of the stamp is cut in small teeth, with a thin line round them */
-.mail .postage { position: absolute; top: 0; right: 28px; width: 104px; filter: drop-shadow(0 0 .6px #15171c) drop-shadow(0 0 .6px #15171c); }
+.mail .postage { position: absolute; top: 0; right: 0; width: 100px; filter: drop-shadow(0 0 .6px #15171c) drop-shadow(0 0 .6px #15171c); }
 .mail .postage img { display: block; box-sizing: border-box; width: 100%; height: auto; padding: 6px; background: #fff; mask: conic-gradient(#000 0 0) 50% / calc(100% - 6px) calc(100% - 6px) no-repeat, radial-gradient(circle, #000 2.6px, transparent 3px) 0 0 / 7px 7px round; }
-.mail .postmark { position: absolute; top: 26px; right: 62px; width: 180px; transform: rotate(-8deg); fill: none; stroke: #15171c; stroke-width: 1.5; opacity: .8; }
+.mail .postmark { position: absolute; top: 14px; right: 36px; width: 180px; transform: rotate(-8deg); fill: none; stroke: #15171c; stroke-width: 1.5; opacity: .8; }
 .mail .postmark text { fill: #15171c; stroke: none; font-size: 12px; font-weight: 600; text-anchor: middle; }
 .mail .postmark .day { font-size: 7.5px; }
-.mail .over { padding: 8px 18px; border: 1px solid #6b7080; border-radius: 999px; background: none; color: #fff; font: inherit; font-size: 14px; font-weight: 500; line-height: 1.2; cursor: pointer; }
-.mail .over:hover { border-color: #fff; }
-.mail .over:focus-visible { outline: 2px solid #9db0ff; outline-offset: 3px; }
-/* on a phone the open postcard stands upright, with the stamp above the writing */
+/* on a phone the picture stands above the written side */
 @media (max-width: 640px) {
-  .mail { --wide: min(400px, 88vw, 56dvh); }
-  .mail .sheet { aspect-ratio: 3 / 4; }
-  .mail .back { grid-template: auto 1fr / 1fr; }
-  .mail .address { order: -1; height: 112px; margin: 20px 20px 0; padding: 0; border: 0; border-bottom: 1px solid #15171c; }
-  .mail .address .line { display: none; }
-  .mail .postage { right: 0; width: 96px; }
-  .mail .postmark { top: 14px; right: 34px; }
-  .mail .message { margin: 16px 0 18px; padding: 0 20px; }
+  .mail { --wide: min(420px, 78vw); flex-direction: column; padding: 60px 0 40px; }
+  .mail .back { contain: none; min-height: calc(var(--wide) * .9); transform-origin: 50% 0; animation-name: drop; }
+  @keyframes drop { from { transform: rotateX(80deg); opacity: 0; } 25% { opacity: 1; } }
 }
-@media (prefers-reduced-motion: reduce) { .postcard, .mail .sheet { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .postcard { transition: none; } .mail .back { animation: none; } }
 
 /* Pointing at one book, cassette, tile, game or box dims the others in its section */
 .spine, .edge, .apps li, .boxes li, .post li { transition: opacity .3s ease; }
