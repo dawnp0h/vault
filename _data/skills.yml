@@ -1,9 +1,9 @@
 # Skills on the Professional page, each with labelled groups. links: use instead of tools when the words should be links.
 - title: Systematic Review
   groups:
-    - label: Submission platform
+    - label: Protocol submission platform
       tools: PROSPERO (Systematic Reviews), Open Science Framework (Scoping Reviews)
-    - label: Protocol submission
+    - label: Protocol submission journals
       tools: BMC Systematic Reviews, JBI Evidence Synthesis
     - label: Search strategy amendments
       tools: Constructing concept blocks, setting limits and running sensitivity checks in PubMed only (limited institutional access)
