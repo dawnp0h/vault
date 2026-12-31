@@ -234,6 +234,10 @@ section .wanted { position: relative; padding-bottom: 32px; }
 /* One ribbon stands out of the top of the spine, with the number of reflections on it */
 .ribbon { position: absolute; bottom: 100%; left: 50%; box-sizing: border-box; min-width: 17px; height: 24px; padding: 7px 2px 0; writing-mode: horizontal-tb; background: var(--quiet); color: var(--bg); font-size: 11px; font-style: normal; font-weight: 600; line-height: 1.2; text-align: center; clip-path: polygon(0 0, 50% 6px, 100% 0, 100% 100%, 0 100%); transform: translateX(-50%); }
 
+/* books that move aside for the one picked up may pass behind others, so their ribbons go until they are back */
+.ribbon { transition: opacity .2s ease; }
+.shelf li:is(:hover, :focus) ~ li .ribbon { opacity: 0; }
+
 /* The open book. The first page lies still on the right; the cover and three blank leaves turn over to the left, on their left edge */
 .opener { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgb(0 0 0 / .96); overflow: hidden; }
 .opener::backdrop { background: none; }
@@ -433,7 +437,8 @@ section .apps li + li { margin-top: 0; }
 @media (prefers-reduced-motion: reduce) { .apps i { transition: none; } }
 
 /* Board games: square boxes, with their right and bottom sides showing */
-.boxes { display: flex; flex-wrap: wrap; gap: 32px 28px; }
+/* the space between rows leaves room for a card that peeks out of a box */
+.boxes { display: flex; flex-wrap: wrap; gap: 48px 28px; }
 section .boxes li + li { margin-top: 0; }
 .lid { position: relative; width: 150px; height: 150px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 18px 10px 14px; background: var(--ink); color: var(--bg); border: 1px solid var(--ink); transition: transform .25s ease; }
 .pale .lid { background: var(--bg); color: var(--ink); }
@@ -451,8 +456,8 @@ section .boxes li + li { margin-top: 0; }
 /* A game with reflections: the corner of a card peeks out of the top of the box with their number, and the open box shows them on that card */
 .boxes li { position: relative; }
 .boxes .noted { cursor: pointer; }
-.peep { position: absolute; top: -19px; right: 20px; box-sizing: border-box; width: 50px; height: 60px; padding: 5px 8px; border: 1px solid var(--ink); background: var(--bg); color: var(--ink); font-size: 12px; font-style: normal; font-weight: 600; line-height: 1.2; transform: rotate(9deg); transition: transform .3s cubic-bezier(.2, .9, .3, 1.4); }
-.boxes li:is(:hover, :focus) .peep { transform: translate(-3px, -14px) rotate(6deg); }
+.peep { position: absolute; top: -14px; right: 18px; box-sizing: border-box; width: 32px; height: 44px; padding: 2px 6px; border: 1px solid var(--ink); background: var(--bg); color: var(--ink); font-size: 11px; font-style: normal; font-weight: 600; line-height: 1.2; transform: rotate(7deg); transition: transform .3s cubic-bezier(.2, .9, .3, 1.4); }
+.boxes li:is(:hover, :focus) .peep { transform: translate(-3px, -10px) rotate(5deg); }
 .crate { --n: 2.2; position: relative; width: calc(150px * var(--n)); height: calc(150px * var(--n)); transform: translateX(38%); }
 .crate > * { position: absolute; }
 .tray { inset: 0; border: 12px solid var(--ink); outline: 1px solid #7d8390; background: light-dark(#c9ccd3, #2a2e37); box-shadow: inset 0 0 0 1px #7d8390, inset 0 18px 30px rgb(0 0 0 / .4); }
