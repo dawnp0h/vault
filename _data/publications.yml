@@ -1,5 +1,5 @@
 # Publications on the Professional page. The first one stays in view and the rest open with See more:
-# the Lancet Oncology and financing papers come first, then newest first. Dawn's name is shown in bold.
+# the Lancet Oncology and financing papers come first, then the two PROSPERO records, then newest first. Dawn's name is shown in bold.
 # tags: from the list in tags.yml, for what the article is mainly about. They show under each article and in Find by tag.
 # note: a line below "View full-text", ending in a linked title.
 # link is where "View full-text" goes. Names follow the published record.
@@ -24,6 +24,20 @@
     url: https://www.pgssc.org/financing-series
   link: https://doi.org/10.1136/bmjgh-2025-021114
   tags: [Peer-reviewed journal, Global surgery]
+
+- title: "Ethical, Social, Cultural, and Structural Factors Influencing the Cervical Cancer Screening-to-Treatment Pathway in Low- and Middle-Income Countries: A Systematic Review"
+  authors: "Dawn Celine Siaw Chern Poh (first author), Marcella Regina Cardoso, Ellen Robinson, Karen Canfell, Annekathryn Goodman"
+  journal: PROSPERO
+  details: "9 Dec 2026. CRD420261572613"
+  link: https://www.crd.york.ac.uk/PROSPERO/view/CRD420261572613
+  tags: [PROSPERO, Protocol, Public health, Cancer, OB/GYN]
+
+- title: "Equal Work, Unequal Recognition in Science: A Systematic Review and Meta-Analysis on Gender Disparities in Authorship and Other Scholarly Domains in Various Scientific Disciplines"
+  authors: "Marcella Regina Cardoso, Dawn Celine Siaw Chern Poh (co-author), Mahr Un Nisa, Rosana Evangelista, Annekathryn Goodman"
+  journal: PROSPERO
+  details: "22 Jun 2026. CRD420261411308"
+  link: https://www.crd.york.ac.uk/PROSPERO/view/CRD420261411308
+  tags: [PROSPERO, Protocol]
 
 - title: "Gender Disparities in Authorship and Scientific Recognition Across Disciplines: A Mixed-methods Systematic Review and Meta-analysis Protocol"
   authors: "Dawn Celine Siaw Chern Poh* (co-first author), Marcella R. Cardoso* (co-first author), Maria Beatriz Reis Dionísio, Mahr U. Nisa, Rosana Evangelista Poderoso, Ellen M. Robinson, Mary Greenwald, Annekathryn Goodman"
