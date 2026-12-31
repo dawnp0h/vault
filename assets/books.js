@@ -1,12 +1,13 @@
-// A book with reflections opens when it is clicked: the cover swings back, a few pages turn, and the newest one pops up on
-// the first page. With more than one, arrows (or the arrow keys) turn a page to the next
+// A book with reflections opens when it is clicked: the cover swings back and the newest one pops up on the very
+// first page. With more than one, arrows (or the arrow keys) turn a page to the next
 (function () {
   var box = document.getElementById('opened');
   if (!box || !box.showModal) return;
   var tome = box.querySelector('.tome');
   var note = box.querySelector('.note');
   var turn = box.querySelector('.turn');
-  var leaf = box.querySelector('.leaf');   // the last page to turn, on top of the others
+  var leaves = box.querySelectorAll('.leaf:not(.front)');   // the page that turns, then one already turned, lying under it
+  var leaf = leaves[0];
   var still = matchMedia('(prefers-reduced-motion: reduce)');
   var notes = [];
   var at = 0;
@@ -19,6 +20,7 @@
     turn.querySelector('span').textContent = (i + 1) + ' of ' + notes.length;
     turn.firstElementChild.disabled = i === 0;
     turn.lastElementChild.disabled = i === notes.length - 1;
+    leaves.forEach(function (l, n) { l.style.visibility = i > n ? 'visible' : 'hidden'; });   // the first page has none before it
     fit();
   }
 
