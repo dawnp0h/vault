@@ -35,6 +35,18 @@
       tools: Summer Cohort 2025, Center for Geographic Analysis, Harvard University
     - label: Location
       tools: CGIS Knafel Building, Cambridge, Massachusetts
+- title: Radiological Image Review
+  groups:
+    - label: Application
+      tools: CT-based assessment of sarcopaenia in patients attending the gynaecology rapid access clinic
+    - label: Method
+      tools: Identifying the L3 vertebral level and measuring the cross-sectional area of the abdominal muscles on CT scans
+    - label: Sarcopaenia threshold
+      tools: Skeletal muscle index <38.5 cm²/m²
+    - label: Platform
+      tools: Vue RIS/PACS
+    - label: Location
+      tools: Royal Victoria Infirmary, Newcastle upon Tyne
 - title: Grey Literature Writing
   groups:
     - label: Aim
