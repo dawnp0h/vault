@@ -544,6 +544,9 @@ section .boxes li + li { margin-top: 0; }
 
 /* Cultures and festivals: a postcard each, picture side up. On hover it lifts and its picture moves, drawn by films.js */
 /* each as wide as a board game box with its side, so the two sections line up */
+/* the section is black from one side of the window to the other; the shadow carries the colour past the column */
+#cultures-and-festivals { color-scheme: dark; --bg: #000; --line: #3a3d45; border-top-color: #000; background: #000; color: var(--ink); box-shadow: 0 0 0 100vmax #000; clip-path: inset(0 -100vmax); }
+main:has(> #cultures-and-festivals) + footer { border-top-color: transparent; }
 /* cards in a row are one height, though some titles take two lines */
 .post { padding-top: 14px; }
 .posts .tier + .tier { margin-top: 36px; }
