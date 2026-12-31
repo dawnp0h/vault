@@ -356,9 +356,41 @@
       width: 14
       thickness: 2.2
 
+    - title: Ruth
+      author: Old Testament
+      height: 21
+      width: 14
+      thickness: 2
+      pale: true
+
     - title: Psalms
       author: Old Testament
       height: 21
       width: 14
       thickness: 2.6
+
+    - title: Hosea
+      author: Old Testament
+      height: 21
+      width: 14
+      thickness: 2
       pale: true
+
+    - title: Micah
+      author: Old Testament
+      height: 21
+      width: 14
+      thickness: 2
+
+    - title: Mark
+      author: New Testament
+      height: 21
+      width: 14
+      thickness: 2.1
+      pale: true
+
+    - title: Philippians
+      author: New Testament
+      height: 21
+      width: 14
+      thickness: 2
