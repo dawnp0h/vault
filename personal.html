@@ -100,13 +100,14 @@ permalink: /personal/
 <h4>{{ shelf.heading | escape }}</h4>
 <ul class="shelf{% if want.size > 0 %} wanted{% endif %}">
 {% for book in books %}
-<li tabindex="0"{% if book.want %} class="want"{% endif %} style="--h:{{ book.height }};--w:{{ book.width }};--t:{{ book.thickness }}">
+<li tabindex="0"{% if book.want or book.note %} class="{% if book.want %}want{% endif %}{% if book.want and book.note %} {% endif %}{% if book.note %}noted{% endif %}"{% endif %} style="--h:{{ book.height }};--w:{{ book.width }};--t:{{ book.thickness }}">
 <div class="book{% if book.pale %} pale{% endif %}">
 <div class="spine" aria-hidden="true"><b>{{ book.title | escape }}</b><span>{{ book.short | default: book.author | escape }}</span>{% if book.year %}<span class="year">{{ book.year }}</span>{% endif %}</div>
 <div class="cover"><b>{{ book.title | escape }}{% if book.subtitle %}<small>{{ book.subtitle | escape }}</small>{% endif %}</b><span>{{ book.author | escape }}{% if book.year %}<br>{{ book.year }}{% endif %}</span></div>
 <div class="pages"></div>
 </div>
-</li>
+{% if book.note %}<template><time>{{ book.note.date | escape }}</time><p>{{ book.note.text | escape }}</p></template>
+{% endif %}</li>
 {% endfor %}
 </ul>
 </div>
@@ -142,10 +143,22 @@ permalink: /personal/
 </section>
 {% endif %}
 
+<dialog id="opened" aria-label="Note in a book">
+<button class="shut" type="button" aria-label="Close">×</button>
+<div class="tome">
+<div class="first"><b></b><div class="note"></div></div>
+<div class="leaf"><i></i><i></i></div>
+<div class="leaf"><i></i><i></i></div>
+<div class="leaf"><i></i><i></i></div>
+<div class="leaf front"><i></i><i></i></div>
+</div>
+</dialog>
+
 <dialog id="polaroid" aria-label="Picture">
 <button class="shut" type="button" aria-label="Close picture">&times;</button>
 <div></div>
 </dialog>
 <script src="{{ '/assets/more.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/books.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <script src="{{ '/assets/films.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <script src="{{ '/assets/snippets.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

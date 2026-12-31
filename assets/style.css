@@ -223,6 +223,54 @@ section .wanted { position: relative; padding-bottom: 32px; }
 .shelf li:focus-visible .spine { outline: 2px solid var(--link); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .book { transition: none; } }
 
+/* A book with a note: it can be clicked open, from its spine or its cover */
+.shelf .noted { cursor: pointer; }
+.shelf .noted:is(:hover, :focus) .book { pointer-events: auto; }
+.cover em { position: absolute; bottom: 24px; font-size: 12px; font-style: normal; text-decoration: underline; text-underline-offset: 3px; }
+.cover:has(em) span { margin-bottom: 26px; }
+
+/* The open book. The first page lies still on the right; the cover and three blank leaves turn over to the left, on their left edge */
+#opened { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgb(0 0 0 / .96); overflow: hidden; }
+#opened::backdrop { background: none; }
+#opened[open] { display: grid; place-items: center; perspective: 2200px; animation: fade .25s ease; }
+#opened .shut { position: fixed; z-index: 1; top: 12px; right: 16px; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: #fff; font-family: inherit; font-size: 36px; line-height: 1; cursor: pointer; }
+#opened .shut:focus-visible { outline: 2px solid #9db0ff; }
+.tome { --page: min(380px, 42vw, 78dvh * var(--w) / var(--h)); position: relative; width: var(--page); aspect-ratio: var(--w) / var(--h); color: #15171c; transform-style: preserve-3d; transform: translateX(50%); animation: tome 1s .2s cubic-bezier(.5, 0, .2, 1) backwards; }
+.tome :is(.first, .leaf, i) { position: absolute; inset: 0; }
+.tome .first { padding: 9% 9%; background: linear-gradient(90deg, #d9dbe0, #fff 9%); text-align: center; }
+.tome .first > b { font-size: 15px; font-weight: 600; line-height: 1.3; }
+.tome .leaf { transform-style: preserve-3d; transform-origin: 0 50%; transform: rotateY(-180deg); animation: leaf .8s cubic-bezier(.4, 0, .3, 1) backwards; }
+.tome .leaf:nth-child(2) { --z: 1px; animation-delay: 1.05s; }
+.tome .leaf:nth-child(3) { --z: 2px; animation-delay: .85s; }
+.tome .leaf:nth-child(4) { --z: 3px; animation-delay: .65s; }
+.tome .front { --z: 4px; animation-delay: .2s; animation-duration: 1s; }
+/* the cover is a little larger than the pages, so its edge shows round them */
+.tome::before { content: ""; position: absolute; inset: -6px -6px -6px 0; background: #15171c; border: 1px solid #5a5f6b; transform: translateZ(-6px); }
+.tome.pale::before { background: #fff; border-color: #858a95; }
+.tome .front i { inset: -6px -6px -6px 0; }
+.tome i { backface-visibility: hidden; background: linear-gradient(90deg, #d9dbe0, #fff 9%); font-style: normal; transform: translateZ(var(--z)); }
+.tome i + i { background: linear-gradient(270deg, #d9dbe0, #fff 9%); transform: translateZ(var(--z)) rotateY(180deg); }
+.tome .front i:first-child { display: flex; flex-direction: column; justify-content: space-between; padding: 9%; background: #15171c; color: #fff; border: 1px solid #5a5f6b; font-size: calc(var(--page) * .1); line-height: 1.15; }
+.tome.pale .front i:first-child { background: #fff; color: #15171c; }
+.tome .front i + i { background: #2a2e37; border: 1px solid #5a5f6b; }
+.tome.pale .front i + i { background: #eceef2; }
+.tome .front b { font-weight: 600; }
+.tome .front :is(span, small) { display: block; font-size: 16px; line-height: 1.35; }
+.tome .front small { margin-top: 10px; font-weight: 400; }
+.tome .note { position: absolute; left: 10%; right: 10%; top: 50%; padding: 26px 20px 22px; background: #fff; box-shadow: 0 0 0 1px #dfe1e6, 0 10px 24px rgb(0 0 0 / .22); text-align: left; transform: translateY(-50%) rotate(-2.5deg); animation: note .55s 1.5s cubic-bezier(.2, .9, .3, 1.4) backwards; }
+/* a strip of tape holds it to the page */
+.tome .note::before { content: ""; position: absolute; top: -11px; left: 50%; width: 76px; height: 22px; background: rgb(205 208 215 / .75); transform: translateX(-50%) rotate(1.5deg); }
+.tome .note time { font-size: 13px; color: #666b76; }
+.tome .note p { margin: 8px 0 0; font: italic 600 23px/1.3 "Cormorant Garamond", serif; }
+@keyframes tome { from { transform: none; } }
+@keyframes leaf { from { transform: none; } }
+@keyframes note { from { opacity: 0; transform: translateY(-40%) rotate(5deg) scale(.5); } }
+/* on a phone the page with the note takes the screen, and the left one runs off its edge */
+@media (max-width: 700px) {
+  .tome { --page: min(82vw, 78dvh * var(--w) / var(--h)); transform: translateX(4%); }
+}
+@media (prefers-reduced-motion: reduce) { #opened[open], .tome, .tome .leaf, .tome .note { animation: none; } }
+
 /* Cassettes: cases lie flat in stacks on a shelf, drawn at 25px per cm from a real case (10.9 x 7 cm), slimmer than its real 1.7 cm */
 .music { display: flex; flex-wrap: wrap; gap: 40px 24px; }
 .genre { flex: 1 0 292px; display: flex; flex-direction: column; justify-content: space-between; }

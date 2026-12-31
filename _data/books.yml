@@ -3,6 +3,7 @@
 # subtitle: optional, shown only on the cover.
 # short: optional, a shorter author line for the spine.
 # want: true marks a book you want to read. It moves to the right end of its shelf, in grey. Remove the line once read.
+# note: optional, with a date and text. The book opens when it is clicked, and the note is on its first page.
 # pale: true gives a white book instead of a black one.
 # year: when the first edition came out.
 # height and width: the first printed edition, in cm. thickness only sets how wide the spine looks.
@@ -22,6 +23,9 @@
       height: 21        # NavPress, 1994
       width: 14
       thickness: 1.7
+      note:
+        date: "31 December 2026, 3:58 pm"
+        text: "Ps BK lent me this book. It served as a great reminder to me, in learning to preach the gospel to myself every day."
 
     - title: The Screwtape Letters
       author: C. S. Lewis
