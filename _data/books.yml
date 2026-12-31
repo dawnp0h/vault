@@ -126,6 +126,15 @@
       thickness: 2.6
       want: true
 
+    - title: A Praying Life
+      subtitle: Connecting with God in a Distracting World
+      author: Paul E. Miller
+      year: 2009
+      height: 21        # NavPress paperback, 2009; width estimated
+      width: 14
+      thickness: 2
+      want: true
+
     - title: Why Is There Evil in the World (And So Much of It)?
       author: Greg Welty
       year: 2018
@@ -141,7 +150,7 @@
       year: 2009
       height: 21.3      # Zondervan paperback, 2009
       width: 13.8
-      thickness: 2
+      thickness: 2.4
       want: true
 
     - title: A Grace Disguised
@@ -160,7 +169,7 @@
       year: 1946        # first published in German, Vienna; first in English in 1959
       height: 21        # first English edition, Beacon Press, 1959 (8 in); no height found for the 1946 one
       width: 13.5
-      thickness: 1.7
+      thickness: 2.2
 
     - title: Escape from Freedom
       author: Erich Fromm
@@ -183,7 +192,7 @@
       year: 1964        # first edition, in Chinese; in English in 1966
       height: 13.8      # General Political Department of the PLA, Beijing, 1964
       width: 10
-      thickness: 3.1    # wide enough for the title on three lines
+      thickness: 3.3    # wide enough for the title on three lines
       want: true
 
 - heading: Self-Help
@@ -212,6 +221,7 @@
 
     - title: Ikigai
       author: Héctor García & Francesc Miralles
+      short: García & Miralles
       year: 2016        # first published in Spanish, Barcelona; in English in 2017
       height: 20        # Ediciones Urano, 2016
       width: 13.5
@@ -241,7 +251,7 @@
       year: 2018        # first published in Korean; in English in 2022
       height: 18.8      # Heun, 2018
       width: 13
-      thickness: 3.1    # wide enough for the title on three lines
+      thickness: 3.3    # wide enough for the title on three lines
       want: true
 
 - heading: Non-Fiction
