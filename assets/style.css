@@ -529,7 +529,8 @@ section .boxes li + li { margin-top: 0; }
 @media (prefers-reduced-motion: reduce) { .lid, .peep { transition: none; } }
 
 /* Cultures and festivals: a postcard each, picture side up. On hover it lifts and its picture moves, drawn by films.js */
-.post { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 22px; padding-top: 4px; }
+/* each as wide as a board game box with its side, so the two sections line up */
+.post { display: grid; grid-template-columns: repeat(auto-fill, 164px); gap: 22px 14px; padding-top: 4px; }
 section .post li + li { margin-top: 0; }
 .post li { outline: none; cursor: pointer; }
 .postcard { display: flex; flex-direction: column; box-sizing: border-box; padding: 5% 5% 0; background: #fff; color: #15171c; box-shadow: 0 0 0 1px #c9ccd3, 0 6px 16px rgb(0 0 0 / .12); transition: transform .3s ease, box-shadow .3s ease; }
@@ -537,10 +538,10 @@ section .post li + li { margin-top: 0; }
 .postcard :is(img, canvas) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .postcard canvas { object-fit: fill; transition: opacity .25s ease; }
 .postcard .leaving { opacity: 0; }
-.postcard b { padding: 7px 0 8px; font-size: 14px; font-weight: 600; line-height: 1.2; }
+.postcard b { padding: 6px 0 7px; font-size: 12.5px; font-weight: 600; line-height: 1.2; }
 .post li:is(:hover, :focus) .postcard { transform: translateY(-7px) rotate(-1.2deg); box-shadow: 0 0 0 1px #c9ccd3, 0 14px 28px rgb(0 0 0 / .22); }
 .post li:focus-visible .postcard { outline: 2px solid var(--link); outline-offset: 4px; }
-@media (max-width: 640px) { .post { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 14px; } }
+@media (max-width: 389px) { .post { grid-template-columns: repeat(2, minmax(0, 164px)); } .boxes { zoom: .91; } }
 /* the open postcard: the moving picture on the left, and on the right the written side with its stamp and postmark, both one size */
 #mail { overflow: auto; }
 .mail { --wide: min(440px, 44vw, 60dvh); display: flex; gap: 20px; padding: 24px 0; color-scheme: light; perspective: 2200px; }
