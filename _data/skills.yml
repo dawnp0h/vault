@@ -41,12 +41,8 @@
       tools: CT-based assessment of sarcopaenia in patients attending the gynaecology rapid access clinic
     - label: Method
       tools: Identifying the L3 vertebral level and measuring the cross-sectional area of the abdominal muscles on CT scans
-    - label: Sarcopaenia threshold
-      tools: Skeletal muscle index <38.5 cm²/m²
     - label: Platform
       tools: Vue RIS/PACS
-    - label: Location
-      tools: Royal Victoria Infirmary, Newcastle upon Tyne
 - title: Semi-Structured Interviewing
   groups:
     - label: Questionnaires
