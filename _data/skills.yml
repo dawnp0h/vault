@@ -25,8 +25,6 @@
       tools: Claude (Anthropic)
     - label: Applications
       tools: Website development, design iteration, image creation
-    - label: Practice
-      tools: Directing, reviewing and approving all AI-assisted work
 - title: Geospatial Analysis
   groups:
     - label: Software
