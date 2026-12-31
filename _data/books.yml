@@ -161,7 +161,9 @@
       height: 19.8      # The Good Book Company paperback, 2021
       width: 12.9
       thickness: 2.5
-      want: true
+      notes:
+        - date: "31 December 2026, 4:20 pm"
+          text: "Christ is born! There are so many details in this book that are missed amidst the choirs and carols, Christmas tree ornaments, ice skating rinks, Santa Clauses, and gift wrapping. It follows the book of Matthew in uncovering details on the birth of our Saviour."
 
     - title: A Grace Disguised
       subtitle: How the Soul Grows Through Loss
