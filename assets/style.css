@@ -547,7 +547,8 @@ section .boxes li + li { margin-top: 0; }
 /* cards in a row are one height, though some titles take two lines */
 .post { padding-top: 14px; }
 .posts .tier + .tier { margin-top: 36px; }
-.posts .peek { max-height: 220px; }
+.posts .peek { max-height: 200px; }
+.posts .faint h4 { opacity: .6; }
 .post .postcard { height: 100%; }
 :is(.postcard, .message) small { display: block; margin-top: 2px; font-size: .82em; font-weight: 400; }
 section .post li + li { margin-top: 0; }
