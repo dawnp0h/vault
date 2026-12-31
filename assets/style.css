@@ -257,7 +257,7 @@ section .wanted { position: relative; padding-bottom: 32px; }
 .tome .front b { font-weight: 600; }
 .tome .front :is(span, small) { display: block; font-size: 16px; line-height: 1.35; }
 .tome .front small { margin-top: 10px; font-weight: 400; }
-.tome .note { position: absolute; left: 10%; right: 10%; top: 50%; padding: 26px 20px 22px; background: #fff; box-shadow: 0 0 0 1px #dfe1e6, 0 10px 24px rgb(0 0 0 / .22); text-align: left; transform: translateY(-50%) rotate(-2.5deg); animation: note .55s 1.5s cubic-bezier(.2, .9, .3, 1.4) backwards; }
+.tome .note { position: absolute; left: 10%; right: 10%; top: 55%; padding: 26px 20px 22px; background: #fff; box-shadow: 0 0 0 1px #dfe1e6, 0 10px 24px rgb(0 0 0 / .22); text-align: left; transform: translateY(-50%) rotate(-2.5deg); animation: note .55s 1.5s cubic-bezier(.2, .9, .3, 1.4) backwards; }
 /* a strip of tape holds it to the page */
 .tome .note::before { content: ""; position: absolute; top: -11px; left: 50%; width: 76px; height: 22px; background: rgb(205 208 215 / .75); transform: translateX(-50%) rotate(1.5deg); }
 .tome .note time { font-size: 13px; color: #666b76; }

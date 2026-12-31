@@ -7,7 +7,7 @@
   document.querySelectorAll('.shelf .noted').forEach(function (li) {
     var book = li.querySelector('.book');
     var cover = li.querySelector('.cover');
-    var title = cover.querySelector('b').textContent;
+    var title = cover.querySelector('b').firstChild.textContent;   // without the subtitle
     var hint = document.createElement('em');
     hint.textContent = 'Open for a note';
     cover.append(hint);

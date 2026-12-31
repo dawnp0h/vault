@@ -25,7 +25,7 @@
       thickness: 1.7
       note:
         date: "31 December 2026, 3:58 pm"
-        text: "Ps BK lent me this book. It served as a great reminder to me, in learning to preach the gospel to myself every day."
+        text: "Ps BK lent me this book. It served as a great reminder to me, in learning to preach the gospel to myself every day."
 
     - title: The Screwtape Letters
       author: C. S. Lewis
@@ -96,6 +96,9 @@
       height: 27        # Oxford University Press hardcover, June 2017
       width: 19
       thickness: 3.6
+      note:
+        date: "31 December 2026, 4:00 pm"
+        text: "A reflection on what it looks like to be a Christian in medicine. What great pleasure to know that my pastor (Ps MB) wrote this book!"
 
     - title: My Story
       subtitle: A Spiritual and Intellectual Autobiography
