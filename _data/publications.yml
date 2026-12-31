@@ -1,7 +1,7 @@
 # Publications on the Professional page. The first one stays in view and the rest open with See more:
 # the Lancet Oncology and financing papers come first, then newest first. Dawn's name is shown in bold.
 # tags: from the list in tags.yml, for what the article is mainly about. They show under each article and in Find by tag.
-# note: a line above "View full-text", ending in a linked title.
+# note: a line below "View full-text", ending in a linked title.
 # link is where "View full-text" goes. Names follow the published record.
 - title: "Estimated Global Treatment Costs for 31 Cancer Types by Stage, Year, and Follow-up Period: Systematic Review and Modelling Study"
   authors: "Zachary J. Ward, John T. Figi, Che L. Reddy, Anne C. Bischops, Cecilia F. P. M. de Sousa, Brooke Forde, Ayla Gerk, Ryan Gidda, Suha Y. Hasan, Sophia Jesteen, Elizabeth Khvatova, Anika Kumar, Shreenik Kundu, Christopher Kwok, Trudie Marks, Dawn Celine Siaw Chern Poh (co-author), Zara Sheikh, Rifat Atun"

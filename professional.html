@@ -37,8 +37,8 @@ permalink: /professional/
 <li{% if forloop.index > 1 %} inert{% endif %}><b>{{ paper.title | escape }}</b>
 <p>{{ paper.authors | escape | replace: "Dawn Celine Siaw Chern Poh", "<strong>Dawn Celine Siaw Chern Poh</strong>" }}</p>
 <p><i>{{ paper.journal | escape }}</i>, {{ paper.details | escape }}</p>
-{% if paper.note %}<p class="note">Note: {{ paper.note.text | escape }} <a href="{{ paper.note.url | escape }}" target="_blank" rel="noopener">{{ paper.note.title | escape }}</a></p>
-{% endif %}<a href="{{ paper.link | escape }}" target="_blank" rel="noopener" aria-label="View full-text: {{ paper.title | escape }}">View full-text <span aria-hidden="true">→</span></a>
+<a href="{{ paper.link | escape }}" target="_blank" rel="noopener" aria-label="View full-text: {{ paper.title | escape }}">View full-text <span aria-hidden="true">→</span></a>
+{% if paper.note %}<p class="note">Note: {{ paper.note.text | escape }} <a href="{{ paper.note.url | escape }}" target="_blank" rel="noopener">{{ paper.note.title | escape }}</a></p>{% endif %}
 <div class="tags">{% for tag in paper.tags %}<button class="tag" type="button" aria-pressed="false">{{ tag | escape }}</button>{% endfor %}</div></li>
 {% endfor %}
 </ul>
