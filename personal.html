@@ -148,7 +148,7 @@ permalink: /personal/
 <section id="cultures-and-festivals">
 <h2>Cultures and Festivals</h2>
 <div>
-<ul class="post" data-rows="3" data-least="9">
+<ul class="post" data-rows="4">
 {% for item in site.data.cultures %}
 <li tabindex="0"><div class="postcard"><i><img data-film="{{ item.picture | split: '.' | first }}" src="{{ '/assets/cultures/' | append: item.picture | relative_url }}?v={{ site.time | date: '%s' }}" alt="" width="800" height="1200" loading="lazy"></i><b>{{ item.title | escape }}</b></div>
 <template><div class="message" tabindex="0"><b>{{ item.title | escape }}</b>{% if item.date %}<time>{{ item.date | escape }}</time>{% endif %}{% if item.by %}<p>{{ item.by | escape }}</p>{% endif %}{% if item.text %}<p>{{ item.text | escape }}</p>{% endif %}{% for note in item.notes %}<time>{{ note.date | escape }}</time><p>{{ note.text | escape }}</p>{% endfor %}{% for photo in item.photos %}<img src="{{ '/assets/cultures/' | append: photo.image | relative_url }}" alt="{{ photo.alt | escape }}">{% endfor %}</div>

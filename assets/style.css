@@ -451,19 +451,24 @@ section .apps li + li { margin-top: 0; }
 
 /* Board games: square boxes, with their right and bottom sides showing */
 /* the space between rows leaves room for a card that peeks out of a box */
-/* a column is a box with its side; the first and last columns stand at the ends of the book shelves */
-.boxes { display: grid; grid-template-columns: repeat(auto-fill, 164px); justify-content: space-between; gap: 48px 14px; }
+/* the postcards share these columns: four on a computer, two on a phone, from one end of the book shelves to the other */
+:is(.boxes, .post) { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(128px, 40%), 1fr)); gap: 16px; }
+.boxes { row-gap: 44px; }
 section .boxes li + li { margin-top: 0; }
 .lid { position: relative; width: 150px; height: 150px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 18px 10px 14px; background: var(--ink); color: var(--bg); border: 1px solid var(--ink); transition: transform .25s ease; }
+/* on the shelf a box and its side fill a column */
+.boxes .lid { width: calc(100% - 14px); height: auto; aspect-ratio: 1; padding: 11% 4% 8%; }
 .pale .lid { background: var(--bg); color: var(--ink); }
 .lid::before, .lid::after { content: ""; box-sizing: border-box; position: absolute; background: inherit; border: 1px solid var(--ink); outline: 1px solid var(--bg); outline-offset: -2px; }
 .pale .lid::before, .pale .lid::after { outline: 0; }
-.lid::before { top: -1px; left: 100%; width: 14px; height: 150px; transform: skewY(45deg); transform-origin: 0 0; }
-.lid::after { top: 100%; left: -1px; width: 150px; height: 14px; transform: skewX(45deg); transform-origin: 0 0; }
+.lid::before { top: -1px; left: 100%; width: 14px; height: calc(100% + 2px); transform: skewY(45deg); transform-origin: 0 0; }
+.lid::after { top: 100%; left: -1px; width: calc(100% + 2px); height: 14px; transform: skewX(45deg); transform-origin: 0 0; }
 .lid b { font-weight: 600; font-size: 17px; line-height: 1.2; text-align: center; }
 .lid small { display: block; margin-top: 3px; font-size: 12px; font-weight: 400; }
+.boxes .lid b { font-size: 15.5px; }
+.boxes .lid small { font-size: 11px; }
 .lid svg { flex: 0 1 auto; min-height: 0; }
-.lid svg { overflow: visible; width: 118px; height: auto; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.lid svg { overflow: visible; width: 118px; max-width: 86%; height: auto; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .lid .fill { fill: currentColor; }
 .boxes li:is(:hover, :focus) .lid { transform: translate(-3px, -6px); }
 .boxes li { outline: none; }
@@ -539,7 +544,9 @@ section .boxes li + li { margin-top: 0; }
 
 /* Cultures and festivals: a postcard each, picture side up. On hover it lifts and its picture moves, drawn by films.js */
 /* each as wide as a board game box with its side, so the two sections line up */
-.post { display: grid; grid-template-columns: repeat(auto-fill, 164px); justify-content: space-between; gap: 22px 14px; padding-top: 4px; }
+/* cards in a row are one height, though some titles take two lines */
+.post { padding-top: 4px; }
+.post .postcard { height: 100%; }
 section .post li + li { margin-top: 0; }
 .post li { outline: none; cursor: pointer; }
 .postcard { display: flex; flex-direction: column; box-sizing: border-box; padding: 5% 5% 0; background: #fff; color: #15171c; box-shadow: 0 0 0 1px #c9ccd3, 0 6px 16px rgb(0 0 0 / .12); transition: transform .3s ease, box-shadow .3s ease; }
@@ -547,10 +554,9 @@ section .post li + li { margin-top: 0; }
 .postcard :is(img, canvas) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .postcard canvas { object-fit: fill; transition: opacity .25s ease; }
 .postcard .leaving { opacity: 0; }
-.postcard b { padding: 6px 0 7px; font-size: 12.5px; font-weight: 600; line-height: 1.2; }
+.postcard b { padding: 6px 0 7px; font-size: 12px; font-weight: 600; line-height: 1.2; }
 .post li:is(:hover, :focus) .postcard { transform: translateY(-7px) rotate(-1.2deg); box-shadow: 0 0 0 1px #c9ccd3, 0 14px 28px rgb(0 0 0 / .22); }
 .post li:focus-visible .postcard { outline: 2px solid var(--link); outline-offset: 4px; }
-@media (max-width: 389px) { .post { grid-template-columns: repeat(2, minmax(0, 164px)); } .boxes { zoom: .91; } }
 /* the open postcard: the moving picture on the left, and on the right the written side with its stamp and postmark, both one size */
 #mail { overflow: auto; }
 .mail { --wide: min(440px, 44vw, 60dvh); display: flex; gap: 20px; padding: 24px 0; color-scheme: light; perspective: 2200px; }
