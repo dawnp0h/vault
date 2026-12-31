@@ -50,6 +50,7 @@
           url: https://doi.org/10.52648/JoGS.1253
         - text: "The Global OR – An Introduction to Global Surgery"
           url: https://nexbiohealth.org/the-global-or-an-introduction-to-global-surgery/
+        - text: "PGSSC Internal Bulletin, 2024/25"      # internal, so it has no link; add "url:" to give it one
 - title: Virtual Event Coordination
   groups:
     - label: Platform
