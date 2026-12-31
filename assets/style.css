@@ -459,6 +459,10 @@ section .boxes li + li { margin-top: 0; }
 .boxes .noted { cursor: pointer; }
 .peep { position: absolute; top: -14px; right: 18px; box-sizing: border-box; width: 32px; height: 44px; padding: 2px 6px; border: 1px solid var(--ink); background: var(--bg); color: var(--ink); font-size: 11px; font-style: normal; font-weight: 600; line-height: 1.2; transform: rotate(7deg); transition: transform .3s cubic-bezier(.2, .9, .3, 1.4); }
 .boxes li:is(:hover, :focus) .peep { transform: translate(-3px, -10px) rotate(5deg); }
+/* in the row that fades, only the box fades: the tag stays clear, cut where the box starts so it does not show through */
+.boxes .peek { overflow: visible; opacity: 1; mask: none; }
+.boxes .peek .lid { opacity: .6; mask: linear-gradient(#000 20%, transparent 130px); }
+.boxes .peek .peep { clip-path: polygon(0 0, 100% 0, 100% 12px, 0 16px); }
 .crate { --n: 2.2; position: relative; width: calc(150px * var(--n)); height: calc(150px * var(--n)); transform: translateX(38%); }
 .crate > * { position: absolute; }
 .tray { inset: 0; border: 12px solid var(--ink); outline: 1px solid #7d8390; background: light-dark(#c9ccd3, #2a2e37); box-shadow: inset 0 0 0 1px #7d8390, inset 0 18px 30px rgb(0 0 0 / .4); }
