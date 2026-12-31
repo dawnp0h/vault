@@ -1,11 +1,16 @@
 # Publications on the Professional page. The first one stays in view and the rest open with See more:
 # the Lancet Oncology and financing papers come first, then newest first. Dawn's name is shown in bold.
 # tags: from the list in tags.yml, for what the article is mainly about. They show under each article and in Find by tag.
+# note: a line above "View full-text", ending in a linked title.
 # link is where "View full-text" goes. Names follow the published record.
 - title: "Estimated Global Treatment Costs for 31 Cancer Types by Stage, Year, and Follow-up Period: Systematic Review and Modelling Study"
   authors: "Zachary J. Ward, John T. Figi, Che L. Reddy, Anne C. Bischops, Cecilia F. P. M. de Sousa, Brooke Forde, Ayla Gerk, Ryan Gidda, Suha Y. Hasan, Sophia Jesteen, Elizabeth Khvatova, Anika Kumar, Shreenik Kundu, Christopher Kwok, Trudie Marks, Dawn Celine Siaw Chern Poh (co-author), Zara Sheikh, Rifat Atun"
   journal: Lancet Oncology
   details: "2 Nov 2026"
+  note:
+    text: "Part of"
+    title: "Cancer in the Commonwealth: a Lancet Oncology Commission"
+    url: https://www.thelancet.com/journals/lanonc/article/PIIS1470-2045(26)00396-7/abstract
   link: https://doi.org/10.1016/S1470-2045(26)00388-8
   tags: [Peer-reviewed journal, Public health, Cancer]
 
@@ -13,6 +18,10 @@
   authors: "Dawn Celine Siaw Chern Poh (first author), Nardos Getachew Bulfeta, Ruben Ayala, David Barash, Simon Fabry, Gabriella Yael Hyman, Walter D. Johnson, Piper Tingleaf, Kee B. Park"
   journal: BMJ Global Health
   details: "2026;11(Suppl 2):e021114"
+  note:
+    text: "Part of the Program in Global Surgery and Social Change (PGSSC) financing series,"
+    title: "A Comprehensive Approach to Financing Global Surgical Care"
+    url: https://www.pgssc.org/financing-series
   link: https://doi.org/10.1136/bmjgh-2025-021114
   tags: [Peer-reviewed journal, Global surgery]
 

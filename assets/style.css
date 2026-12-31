@@ -445,6 +445,8 @@ section .skills li + li { margin-top: 0; }
 .papers.skills .stacked a + a, .papers.skills .stacked i { margin-top: 10px; }
 /* a piece with no link reads like the linked ones, without the underline */
 .papers.skills .stacked i { display: block; font-size: 15px; font-style: normal; line-height: 1.6; color: var(--quiet); }
+.papers .note { margin-top: 8px; }
+.papers .note a { display: inline; margin: 0; padding: 0; border: 0; line-height: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .papers a:hover { color: var(--link); }
 
 /* Tags: under each article, and all of them in Find by tag below the heading. One look for every tag; the chosen one gets a dark outline */
