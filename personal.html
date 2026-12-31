@@ -136,7 +136,7 @@ permalink: /personal/
 <div>
 <ul class="boxes" data-rows="1">
 {% for game in site.data.boardgames %}
-<li tabindex="0" class="{% if game.pale %}pale{% endif %}{% if game.notes %} noted{% endif %}">{% if game.notes %}<i class="peep" aria-hidden="true">{{ game.notes.size }}</i>{% endif %}<div class="lid">{% if game.drawing %}{% include boxes/{{ game.drawing }}.html %}{% endif %}<b>{{ game.title | escape }}</b></div>{% if game.notes %}<template>{% if game.kind %}<small>{{ game.kind | escape }}</small>{% endif %}{% for note in game.notes %}<div><time>{{ note.date | escape }}</time><p>{{ note.text | escape }}</p></div>{% endfor %}</template>{% endif %}</li>
+<li tabindex="0" class="{% if game.pale %}pale{% endif %}{% if game.notes %} noted{% endif %}">{% if game.notes %}<i class="peep" aria-hidden="true">{{ game.notes.size }}</i>{% endif %}<div class="lid">{% if game.drawing %}{% include boxes/{{ game.drawing }}.html %}{% endif %}<b>{{ game.title | escape }}{% if game.subtitle %} <small>{{ game.subtitle | escape }}</small>{% endif %}</b></div>{% if game.notes %}<template>{% if game.kind %}<small>{{ game.kind | escape }}</small>{% endif %}{% for note in game.notes %}<div><time>{{ note.date | escape }}</time><p>{{ note.text | escape }}</p></div>{% endfor %}</template>{% endif %}</li>
 {% endfor %}
 </ul>
 </div>

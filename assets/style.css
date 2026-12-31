@@ -447,6 +447,7 @@ section .boxes li + li { margin-top: 0; }
 .lid::before { top: -1px; left: 100%; width: 14px; height: 150px; transform: skewY(45deg); transform-origin: 0 0; }
 .lid::after { top: 100%; left: -1px; width: 150px; height: 14px; transform: skewX(45deg); transform-origin: 0 0; }
 .lid b { font-weight: 600; font-size: 17px; line-height: 1.2; text-align: center; }
+.lid small { display: block; margin-top: 3px; font-size: 12px; font-weight: 400; }
 .lid svg { flex: 0 1 auto; min-height: 0; }
 .lid svg { overflow: visible; width: 118px; height: auto; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .lid .fill { fill: currentColor; }

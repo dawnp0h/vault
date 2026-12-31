@@ -7,7 +7,8 @@
 
   document.querySelectorAll('.boxes .noted').forEach(function (li) {
     var lid = li.querySelector('.lid');
-    var title = lid.querySelector('b').textContent;
+    var name = lid.querySelector('b');
+    var title = name.firstChild.textContent.trim() + (name.children[0] ? ': ' + name.children[0].textContent : '');
     var notes = li.querySelector('template').content;
     var count = notes.querySelectorAll('div').length;
     li.setAttribute('role', 'button');
