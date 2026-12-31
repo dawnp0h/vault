@@ -451,7 +451,8 @@ section .apps li + li { margin-top: 0; }
 
 /* Board games: square boxes, with their right and bottom sides showing */
 /* the space between rows leaves room for a card that peeks out of a box */
-.boxes { display: flex; flex-wrap: wrap; gap: 48px 28px; }
+/* a column is a box with its side; the first and last columns stand at the ends of the book shelves */
+.boxes { display: grid; grid-template-columns: repeat(auto-fill, 164px); justify-content: space-between; gap: 48px 14px; }
 section .boxes li + li { margin-top: 0; }
 .lid { position: relative; width: 150px; height: 150px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 18px 10px 14px; background: var(--ink); color: var(--bg); border: 1px solid var(--ink); transition: transform .25s ease; }
 .pale .lid { background: var(--bg); color: var(--ink); }
@@ -538,7 +539,7 @@ section .boxes li + li { margin-top: 0; }
 
 /* Cultures and festivals: a postcard each, picture side up. On hover it lifts and its picture moves, drawn by films.js */
 /* each as wide as a board game box with its side, so the two sections line up */
-.post { display: grid; grid-template-columns: repeat(auto-fill, 164px); gap: 22px 14px; padding-top: 4px; }
+.post { display: grid; grid-template-columns: repeat(auto-fill, 164px); justify-content: space-between; gap: 22px 14px; padding-top: 4px; }
 section .post li + li { margin-top: 0; }
 .post li { outline: none; cursor: pointer; }
 .postcard { display: flex; flex-direction: column; box-sizing: border-box; padding: 5% 5% 0; background: #fff; color: #15171c; box-shadow: 0 0 0 1px #c9ccd3, 0 6px 16px rgb(0 0 0 / .12); transition: transform .3s ease, box-shadow .3s ease; }
