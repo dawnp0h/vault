@@ -8,6 +8,177 @@
 # pale: true gives a white book instead of a black one.
 # year: when the first edition came out.
 # height and width: the first printed edition, in cm. thickness only sets how wide the spine looks.
+- heading: Non-Fiction
+  books:
+    - title: Quotations from Chairman Mao Tse‑tung   # with a hyphen that does not break over two lines
+      author: Mao Tse‑tung
+      short: Mao
+      year: 1964        # first edition, in Chinese; in English in 1966
+      height: 13.8      # General Political Department of the PLA, Beijing, 1964
+      width: 10
+      thickness: 3.3    # wide enough for the title on three lines
+      want: true
+
+    - title: The Immortal Life of Henrietta Lacks
+      author: Rebecca Skloot
+      year: 2010
+      height: 25        # Crown hardcover, 2010
+      width: 16
+      thickness: 3
+
+    - title: Reimagining Global Health
+      subtitle: An Introduction
+      author: Paul Farmer, Jim Yong Kim, Arthur Kleinman & Matthew Basilico
+      short: Paul Farmer et al.
+      year: 2013
+      height: 24        # University of California Press, 2013
+      width: 15.2
+      thickness: 3.4
+      pale: true
+
+    - title: Crying in H Mart
+      subtitle: A Memoir
+      author: Michelle Zauner
+      year: 2021
+      height: 21.6      # Knopf hardcover, 2021
+      width: 14.5
+      thickness: 2.5
+
+    - title: Our Bodies, Ourselves
+      author: Boston Women's Health Book Collective
+      year: 1973        # first edition under this title in book form; began in 1970 as the booklet Women and Their Bodies
+      height: 28        # Simon and Schuster, 1973
+      width: 21.5
+      thickness: 2.2
+      want: true
+
+    - title: Minor Feelings
+      subtitle: An Asian American Reckoning
+      author: Cathy Park Hong
+      year: 2020
+      height: 22        # One World hardcover, 2020
+      width: 14.5
+      thickness: 2.5
+      want: true
+
+    - title: When Breath Becomes Air
+      author: Paul Kalanithi
+      year: 2016
+      height: 19        # Random House hardcover, 2016
+      width: 12.7
+      thickness: 2.2
+      pale: true
+
+    - title: One Man's View of the World
+      author: Lee Kuan Yew
+      year: 2013
+      height: 24        # Straits Times Press hardcover, 2013; width estimated
+      width: 16
+      thickness: 2.4
+      want: true
+
+    - title: From Third World to First
+      subtitle: "The Singapore Story: 1965-2000"
+      author: Lee Kuan Yew
+      year: 2000
+      height: 24        # 2000 hardcover; size estimated
+      width: 16
+      thickness: 2.6
+      want: true
+
+    - title: The Singapore Story
+      subtitle: Memoirs of Lee Kuan Yew
+      author: Lee Kuan Yew
+      year: 1998
+      height: 24        # Times Editions hardcover, 1998; width estimated
+      width: 16
+      thickness: 2.6
+      want: true
+
+- heading: Self-Help
+  books:
+    - title: Man's Search for Meaning
+      author: Viktor Frankl
+      year: 1946        # first published in German, Vienna; first in English in 1959
+      height: 21        # first English edition, Beacon Press, 1959 (8 in); no height found for the 1946 one
+      width: 13.5
+      thickness: 2.2
+
+    - title: Escape from Freedom
+      author: Erich Fromm
+      year: 1941
+      height: 21        # Farrar & Rinehart hardcover, 1941; size estimated
+      width: 14
+      thickness: 2.6
+
+    - title: The Art of Loving
+      author: Erich Fromm
+      year: 1956
+      height: 20        # Harper & Brothers hardcover, 1956
+      width: 13.5
+      thickness: 1.9
+      pale: true
+
+    - title: How to Know a Person
+      author: David Brooks
+      year: 2023
+      height: 25        # Random House hardcover, 2023
+      width: 16
+      thickness: 2.6
+      pale: true
+
+    - title: The Road Less Traveled
+      author: M. Scott Peck
+      year: 1978
+      height: 21        # Simon and Schuster, 1978
+      width: 14
+      thickness: 2.5
+
+    - title: Quiet
+      author: Susan Cain
+      year: 2012
+      height: 25        # Crown hardcover, 2012
+      width: 16
+      thickness: 2.6
+      notes:
+        - date: "31 December 2026, 5:00 pm"
+          text: "Book recommended by RR. Very relatable, and I have never felt so heard as a person who prefers observing to expressing my opinions aloud."
+
+    - title: Ikigai
+      author: Héctor García & Francesc Miralles
+      short: García & Miralles
+      year: 2016        # first published in Spanish, Barcelona; in English in 2017
+      height: 20        # Ediciones Urano, 2016
+      width: 13.5
+      thickness: 1.9
+      want: true
+
+    - title: The 7 Habits of Highly Effective People
+      subtitle: Restoring the Character Ethic
+      author: Stephen R. Covey
+      year: 1989
+      height: 24        # Simon and Schuster hardcover, 1989
+      width: 16.4
+      thickness: 2.6
+      want: true
+
+    - title: Atomic Habits
+      subtitle: An Easy & Proven Way to Build Good Habits & Break Bad Ones
+      author: James Clear
+      year: 2018
+      height: 22.9      # Avery hardcover, 2018
+      width: 15.2
+      thickness: 2.5
+      want: true
+
+    - title: I Want to Die but I Want to Eat Tteokbokki
+      author: Baek Sehee
+      year: 2018        # first published in Korean; in English in 2022
+      height: 18.8      # Heun, 2018
+      width: 13
+      thickness: 3.3    # wide enough for the title on three lines
+      want: true
+
 - heading: Christian Books
   books:
     - title: The Meaning of Marriage
@@ -175,174 +346,6 @@
       height: 18.4      # Zondervan hardcover, 1996
       width: 13.3
       thickness: 1.7
-      want: true
-
-- heading: Self-Help
-  books:
-    - title: Man's Search for Meaning
-      author: Viktor Frankl
-      year: 1946        # first published in German, Vienna; first in English in 1959
-      height: 21        # first English edition, Beacon Press, 1959 (8 in); no height found for the 1946 one
-      width: 13.5
-      thickness: 2.2
-
-    - title: Escape from Freedom
-      author: Erich Fromm
-      year: 1941
-      height: 21        # Farrar & Rinehart hardcover, 1941; size estimated
-      width: 14
-      thickness: 2.6
-
-    - title: The Art of Loving
-      author: Erich Fromm
-      year: 1956
-      height: 20        # Harper & Brothers hardcover, 1956
-      width: 13.5
-      thickness: 1.9
-      pale: true
-
-    - title: How to Know a Person
-      author: David Brooks
-      year: 2023
-      height: 25        # Random House hardcover, 2023
-      width: 16
-      thickness: 2.6
-      pale: true
-
-    - title: The Road Less Traveled
-      author: M. Scott Peck
-      year: 1978
-      height: 21        # Simon and Schuster, 1978
-      width: 14
-      thickness: 2.5
-
-    - title: Quiet
-      author: Susan Cain
-      year: 2012
-      height: 25        # Crown hardcover, 2012
-      width: 16
-      thickness: 2.6
-
-    - title: Ikigai
-      author: Héctor García & Francesc Miralles
-      short: García & Miralles
-      year: 2016        # first published in Spanish, Barcelona; in English in 2017
-      height: 20        # Ediciones Urano, 2016
-      width: 13.5
-      thickness: 1.9
-      want: true
-
-    - title: The 7 Habits of Highly Effective People
-      subtitle: Restoring the Character Ethic
-      author: Stephen R. Covey
-      year: 1989
-      height: 24        # Simon and Schuster hardcover, 1989
-      width: 16.4
-      thickness: 2.6
-      want: true
-
-    - title: Atomic Habits
-      subtitle: An Easy & Proven Way to Build Good Habits & Break Bad Ones
-      author: James Clear
-      year: 2018
-      height: 22.9      # Avery hardcover, 2018
-      width: 15.2
-      thickness: 2.5
-      want: true
-
-    - title: I Want to Die but I Want to Eat Tteokbokki
-      author: Baek Sehee
-      year: 2018        # first published in Korean; in English in 2022
-      height: 18.8      # Heun, 2018
-      width: 13
-      thickness: 3.3    # wide enough for the title on three lines
-      want: true
-
-- heading: Non-Fiction
-  books:
-    - title: Quotations from Chairman Mao Tse‑tung   # with a hyphen that does not break over two lines
-      author: Mao Tse‑tung
-      short: Mao
-      year: 1964        # first edition, in Chinese; in English in 1966
-      height: 13.8      # General Political Department of the PLA, Beijing, 1964
-      width: 10
-      thickness: 3.3    # wide enough for the title on three lines
-      want: true
-
-    - title: The Immortal Life of Henrietta Lacks
-      author: Rebecca Skloot
-      year: 2010
-      height: 25        # Crown hardcover, 2010
-      width: 16
-      thickness: 3
-
-    - title: Reimagining Global Health
-      subtitle: An Introduction
-      author: Paul Farmer, Jim Yong Kim, Arthur Kleinman & Matthew Basilico
-      short: Paul Farmer et al.
-      year: 2013
-      height: 24        # University of California Press, 2013
-      width: 15.2
-      thickness: 3.4
-      pale: true
-
-    - title: Crying in H Mart
-      subtitle: A Memoir
-      author: Michelle Zauner
-      year: 2021
-      height: 21.6      # Knopf hardcover, 2021
-      width: 14.5
-      thickness: 2.5
-
-    - title: Our Bodies, Ourselves
-      author: Boston Women's Health Book Collective
-      year: 1973        # first edition under this title in book form; began in 1970 as the booklet Women and Their Bodies
-      height: 28        # Simon and Schuster, 1973
-      width: 21.5
-      thickness: 2.2
-      want: true
-
-    - title: Minor Feelings
-      subtitle: An Asian American Reckoning
-      author: Cathy Park Hong
-      year: 2020
-      height: 22        # One World hardcover, 2020
-      width: 14.5
-      thickness: 2.5
-      want: true
-
-    - title: When Breath Becomes Air
-      author: Paul Kalanithi
-      year: 2016
-      height: 19        # Random House hardcover, 2016
-      width: 12.7
-      thickness: 2.2
-      pale: true
-
-    - title: One Man's View of the World
-      author: Lee Kuan Yew
-      year: 2013
-      height: 24        # Straits Times Press hardcover, 2013; width estimated
-      width: 16
-      thickness: 2.4
-      want: true
-
-    - title: From Third World to First
-      subtitle: "The Singapore Story: 1965-2000"
-      author: Lee Kuan Yew
-      year: 2000
-      height: 24        # 2000 hardcover; size estimated
-      width: 16
-      thickness: 2.6
-      want: true
-
-    - title: The Singapore Story
-      subtitle: Memoirs of Lee Kuan Yew
-      author: Lee Kuan Yew
-      year: 1998
-      height: 24        # Times Editions hardcover, 1998; width estimated
-      width: 16
-      thickness: 2.6
       want: true
 
 # Books of the Bible, in the order of the Protestant Bible: add each new one in its place.
