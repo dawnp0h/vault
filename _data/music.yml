@@ -30,6 +30,19 @@
       picture: sugar-plum.webp
       pale: true
 
+- heading: "Classical: Baroque"
+  tapes:
+    - title: Canon in D
+      artist: Johann Pachelbel
+      released: c. 1680–1706     # date not known; this is the range scholars suggest. First printed in 1919
+      picture: canon-in-d.webp
+
+    - title: The Four Seasons
+      artist: Antonio Vivaldi
+      released: 1725             # first published in Amsterdam, in Op. 8; month not found
+      picture: four-seasons.webp
+      pale: true
+
 - heading: Christian Music
   tapes:
     - title: The Lord Is My Shepherd (Psalm 23)
