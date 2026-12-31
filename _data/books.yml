@@ -44,7 +44,7 @@
       thickness: 1.5
       notes:
         - date: "31 December 2026, 4:12 pm"
-          text: "I was going through bereavement, as my uncle passed away suddenly from an unknown cause a month into my arrival in Boston. This book helped, strangely, like a companionship, to know my thoughts about God were valid, as I was contemplating the loud absence of the loss my family was going through back home."
+          text: "I was going through bereavement, as my uncle passed away suddenly from an unknown cause a month into my arrival in Boston (August 2024). This book helped, strangely, like companionship, to know my thoughts about God were valid, as I was contemplating the loud absence of the loss my family was going through back home."
 
     - title: The Cost of Discipleship
       author: Dietrich Bonhoeffer
@@ -177,7 +177,7 @@
       thickness: 1.7
       want: true
 
-- heading: Philosophy
+- heading: Self-Help
   books:
     - title: Man's Search for Meaning
       author: Viktor Frankl
@@ -201,17 +201,6 @@
       thickness: 1.9
       pale: true
 
-    - title: Quotations from Chairman Mao Tse‑tung   # with a hyphen that does not break over two lines
-      author: Mao Tse‑tung
-      short: Mao
-      year: 1964        # first edition, in Chinese; in English in 1966
-      height: 13.8      # General Political Department of the PLA, Beijing, 1964
-      width: 10
-      thickness: 3.3    # wide enough for the title on three lines
-      want: true
-
-- heading: Self-Help
-  books:
     - title: How to Know a Person
       author: David Brooks
       year: 2023
@@ -271,6 +260,15 @@
 
 - heading: Non-Fiction
   books:
+    - title: Quotations from Chairman Mao Tse‑tung   # with a hyphen that does not break over two lines
+      author: Mao Tse‑tung
+      short: Mao
+      year: 1964        # first edition, in Chinese; in English in 1966
+      height: 13.8      # General Political Department of the PLA, Beijing, 1964
+      width: 10
+      thickness: 3.3    # wide enough for the title on three lines
+      want: true
+
     - title: The Immortal Life of Henrietta Lacks
       author: Rebecca Skloot
       year: 2010
