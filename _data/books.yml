@@ -1,4 +1,5 @@
 # Books under Reviews, one shelf per heading. Each shelf is sorted tallest first.
+# in_order: true on a shelf keeps the order written here instead.
 # subtitle: optional, shown only on the cover.
 # short: optional, a shorter author line for the spine.
 # want: true marks a book you want to read. It moves to the right end of its shelf, in grey. Remove the line once read.
@@ -242,4 +243,22 @@
       height: 19        # Random House hardcover, 2016
       width: 12.7
       thickness: 2.2
+      pale: true
+
+# Books of the Bible, in the order of the Protestant Bible: add each new one in its place.
+# They have no single author or first edition, so the part of the Bible stands in for the author and the sizes only set how they look.
+- heading: Bible
+  in_order: true
+  books:
+    - title: Genesis
+      author: Old Testament
+      height: 21
+      width: 14
+      thickness: 2.2
+
+    - title: Psalms
+      author: Old Testament
+      height: 21
+      width: 14
+      thickness: 2.6
       pale: true

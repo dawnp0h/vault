@@ -92,7 +92,7 @@ permalink: /personal/
 <div>
 <div class="shelves" data-rows="1">
 {% for shelf in site.data.books %}
-{% assign sorted = shelf.books | sort: "height" | reverse %}
+{% if shelf.in_order %}{% assign sorted = shelf.books %}{% else %}{% assign sorted = shelf.books | sort: "height" | reverse %}{% endif %}
 {% assign want = sorted | where: "want", true %}
 {% assign read = sorted | where_exp: "b", "b.want != true" %}
 {% assign books = read | concat: want %}
@@ -102,8 +102,8 @@ permalink: /personal/
 {% for book in books %}
 <li tabindex="0"{% if book.want %} class="want"{% endif %} style="--h:{{ book.height }};--w:{{ book.width }};--t:{{ book.thickness }}">
 <div class="book{% if book.pale %} pale{% endif %}">
-<div class="spine" aria-hidden="true"><b>{{ book.title | escape }}</b><span>{{ book.short | default: book.author | escape }}</span><span class="year">{{ book.year }}</span></div>
-<div class="cover"><b>{{ book.title | escape }}{% if book.subtitle %}<small>{{ book.subtitle | escape }}</small>{% endif %}</b><span>{{ book.author | escape }}<br>{{ book.year }}</span></div>
+<div class="spine" aria-hidden="true"><b>{{ book.title | escape }}</b><span>{{ book.short | default: book.author | escape }}</span>{% if book.year %}<span class="year">{{ book.year }}</span>{% endif %}</div>
+<div class="cover"><b>{{ book.title | escape }}{% if book.subtitle %}<small>{{ book.subtitle | escape }}</small>{% endif %}</b><span>{{ book.author | escape }}{% if book.year %}<br>{{ book.year }}{% endif %}</span></div>
 <div class="pages"></div>
 </div>
 </li>
