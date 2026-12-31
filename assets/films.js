@@ -1,4 +1,4 @@
-// Filmography: while the cursor is on a painting, parts of it move. The painting itself is never changed.
+// Filmography, and Cultures and Festivals: while the cursor is on a painting, parts of it move. The painting itself is never changed.
 // Each scene lists what moves: [how, centre x, centre y, half width, half height, amount, extra, speed, start]
 // Places are fractions of the painting, from its top left corner. A picture with no scene here only shimmers a little.
 //   move: slides by (amount, extra)       sway: swings about the height given as extra     turn: rocks round its centre
@@ -10,6 +10,9 @@
 (function () {
   var snow = { n: 15, v: [.05, .16], size: .13, long: 1, a: '#ffffff', b: '#d5e2ff', den: .6 };
   var scenes = {
+    // postcards
+    'shabbat-card': { parts: [['leaf', .4, .275, .035, .09, .02, 12, 4], ['leaf', .583, .275, .035, .09, .02, 12, 4, 2], ['glow', .4, .28, .13, .2, .45, 1, 2.2], ['glow', .583, .28, .13, .2, .45, 1, 2.2, 2], ['twinkle', .5, .17, .45, .14, .8, 30, 2.6], ['glow', .49, .75, .24, .2, .16, 1, 1.6]] },
+    'newyear-card': { parts: [['burst', .117, .206, .1, .18, 0, 0, .32, 0], ['burst', .342, .119, .055, .112, 0, 0, .32, .4], ['burst', .704, .119, .06, .112, 0, 0, .32, .7], ['twinkle', .92, .22, .08, .2, .8, 24, 4], ['glow', .92, .22, .08, .2, .4, 0, 3], ['move', .483, .36, .19, .3, 0, .016, 3.4], ['sway', .483, .36, .19, .3, .06, .62, 1.7], ['wave', .67, .45, .1, .24, .007, 18, 3], ['sway', .254, .24, .055, .27, .05, 0, 2.2], ['sway', .817, .22, .055, .25, .05, 0, 2.2, 2], ['glow', .254, .456, .07, .1, .8, 1, 6], ['glow', .817, .419, .07, .1, .8, 1, 6, 3], ['sway', .5, .81, .09, .17, .03, .95, 2]], fall: { n: 13, v: [.02, .12], size: .09, long: 1.6, a: '#ffd257', b: '#ff5a4a', den: .35, spin: 2, box: [0, 0, 1, .68] } },
     'love-actually': { parts: [['grow', .55, .26, .13, .22, .13, 0, 3.4], ['twinkle', .165, .55, .1, .36, .6, 34, 3], ['glow', .165, .16, .06, .1, .4, 0, 2.4], ['move', .45, .5, .2, .1, .008, .004, 1], ['grow', .37, .69, .06, .1, .1, 0, 3.4, 1]] },
     'crazy-rich-asians': { parts: [['burst', .16, .13, .13, .21, 0, 0, .3, 0], ['burst', .5, .12, .1, .15, 0, 0, .3, .35], ['burst', .86, .13, .12, .2, 0, 0, .3, .68], ['twinkle', .5, .52, .5, .22, .5, 40, 3], ['glow', .5, .79, .07, .1, .4, 0, 2.6], ['glow', .82, .5, .09, .14, .35, 0, 2, 2]] },
     'notting-hill': { parts: [['leaf', .17, .07, .24, .17, .012, 9, 1.6], ['leaf', .37, .58, .07, .13, .008, 12, 1.8], ['leaf', .65, .58, .07, .13, .008, 12, 1.8, 2], ['leaf', .16, .49, .13, .07, .008, 12, 2], ['leaf', .84, .48, .13, .07, .008, 12, 2], ['wave', .11, .3, .05, .15, .008, 14, 1.6]], fall: { n: 9, v: [.05, .09], size: .15, long: 1.7, a: '#f7a8c8', b: '#ffe3ee', den: .38, spin: 1 } },
@@ -107,7 +110,7 @@
     '  gl_FragColor = vec4(c, 1.); }'
   ].join('\n');
 
-  var tiles = document.querySelectorAll('.painted');
+  var tiles = document.querySelectorAll('.painted, .post li');
   var still = matchMedia('(prefers-reduced-motion: reduce)');
   var touch = matchMedia('(hover: none)'); // on a phone a tap starts it, and a tap elsewhere stops it
   var spare = [];

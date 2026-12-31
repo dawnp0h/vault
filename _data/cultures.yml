@@ -1,7 +1,15 @@
-# Cultures and Festivals, one envelope each. Click an envelope and its letter slides out.
-# by: optional, who organised it. stamp: an original painting in assets/cultures, on the envelope as its stamp.
+# Cultures and Festivals, one postcard each. Click a postcard and it turns over to the written side.
+# picture: an original painting in assets/cultures, half as wide again as it is tall. stamp: a square one, on the written side.
+# by: optional, who organised it. date: optional, short, such as 5 Dec 2026, inside the postmark.
+# text: optional, a few words about it, without a date.
 # notes: optional, a list of reflections, newest first, each with a date and text.
 # photos: optional, a list of pictures in assets/cultures, each with an image and alt, the words for people who cannot see it.
 - title: Shabbat
   by: Organised by GYH
+  picture: shabbat-card.webp
   stamp: shabbat.webp
+
+- title: Chinese New Year
+  text: "Red packet: a red envelope that contains money, intended as a gesture of blessing. Culturally, married couples are obliged to give them to individuals who are not married."
+  picture: newyear-card.webp
+  stamp: newyear.webp

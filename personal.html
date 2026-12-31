@@ -148,8 +148,9 @@ permalink: /personal/
 <div>
 <ul class="post" data-rows="1">
 {% for item in site.data.cultures %}
-<li tabindex="0"><div class="envelope"><i class="inside"></i><i class="pocket"><svg viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0l150 86L300 0v200H0z"/><path class="seam" d="M0 200l118-132M300 200L182 68"/></svg></i><i class="flap"><svg viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h300L158 94q-8 5-16 0z"/></svg></i><b>{{ item.title | escape }}</b>{% if item.stamp %}<i class="postage"><img src="{{ '/assets/cultures/' | append: item.stamp | relative_url }}?v={{ site.time | date: '%s' }}" alt="" width="640" height="640" loading="lazy"></i>{% endif %}</div>
-<template><b>{{ item.title | escape }}{% if item.by %}<small>{{ item.by | escape }}</small>{% endif %}</b>{% for note in item.notes %}<div><time>{{ note.date | escape }}</time><p>{{ note.text | escape }}</p></div>{% endfor %}{% for photo in item.photos %}<img src="{{ '/assets/cultures/' | append: photo.image | relative_url }}" alt="{{ photo.alt | escape }}">{% endfor %}</template></li>
+<li tabindex="0"><div class="postcard"><i><img data-film="{{ item.picture | split: '.' | first }}" src="{{ '/assets/cultures/' | append: item.picture | relative_url }}?v={{ site.time | date: '%s' }}" alt="" width="1200" height="800" loading="lazy"></i><b>{{ item.title | escape }}</b></div>
+<template><div class="message" tabindex="0"><b>{{ item.title | escape }}</b>{% if item.by %}<p>{{ item.by | escape }}</p>{% endif %}{% if item.text %}<p>{{ item.text | escape }}</p>{% endif %}{% for note in item.notes %}<time>{{ note.date | escape }}</time><p>{{ note.text | escape }}</p>{% endfor %}{% for photo in item.photos %}<img src="{{ '/assets/cultures/' | append: photo.image | relative_url }}" alt="{{ photo.alt | escape }}">{% endfor %}</div>
+<div class="address" aria-hidden="true">{% if item.stamp %}<i class="postage"><img src="{{ '/assets/cultures/' | append: item.stamp | relative_url }}?v={{ site.time | date: '%s' }}" alt="" width="640" height="640"></i>{% endif %}<svg class="postmark" viewBox="0 0 170 80"><circle cx="40" cy="40" r="37"/><circle cx="40" cy="40" r="26"/><path d="M78 20q12-9 23 0t23 0 23 0 23 0M80 33q11-9 22 0t23 0 23 0 23 0M80 46q11-9 22 0t23 0 23 0 23 0M78 59q12-9 23 0t23 0 23 0 23 0"/><text x="40" y="{% if item.date %}39{% else %}44{% endif %}">{{ site.title | escape }}</text>{% if item.date %}<text class="day" x="40" y="50">{{ item.date | escape }}</text>{% endif %}</svg><i class="line"></i><i class="line"></i><i class="line"></i></div></template></li>
 {% endfor %}
 </ul>
 </div>
@@ -179,9 +180,9 @@ permalink: /personal/
 </div>
 </dialog>
 
-<dialog id="mail" class="opener" aria-label="A letter">
+<dialog id="mail" class="opener" aria-label="A postcard">
 <button class="shut" type="button" aria-label="Close">×</button>
-<div class="mail"><div class="letter" tabindex="-1"></div></div>
+<div class="mail"><div class="sheet"><div class="front"></div><div class="back"></div></div><button class="over" type="button">Turn over</button></div>
 </dialog>
 
 <dialog id="polaroid" aria-label="Picture">
@@ -192,6 +193,6 @@ permalink: /personal/
 <script src="{{ '/assets/books.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <script src="{{ '/assets/games.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <script src="{{ '/assets/tickets.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
-<script src="{{ '/assets/letters.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/postcards.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <script src="{{ '/assets/films.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <script src="{{ '/assets/snippets.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
