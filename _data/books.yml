@@ -42,6 +42,9 @@
       height: 20.5      # Faber and Faber, 1961
       width: 13.8
       thickness: 1.5
+      notes:
+        - date: "31 December 2026, 4:12 pm"
+          text: "I was going through bereavement, as my uncle passed away suddenly from an unknown cause a month into my arrival in Boston. This book helped, strangely, like a companionship, to know my thoughts about God were valid, as I was contemplating the loud absence of the loss my family was going through back home."
 
     - title: The Cost of Discipleship
       author: Dietrich Bonhoeffer

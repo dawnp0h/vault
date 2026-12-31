@@ -1,10 +1,17 @@
 # Board games under Reviews, shown as game boxes.
 # title: the name on the lid. drawing: optional, a file in _includes/boxes (without .html). pale: true makes a white box.
+# kind: optional, how the game is played, shown on the card under its name.
+# notes: optional, a list of reflections, newest first, each with a date and text. A card with their number peeks out of the box,
+# and its lid lifts off to show them on a card when it is clicked.
 - title: Cascadia
   drawing: cascadia
 - title: Hellapagos
   drawing: hellapagos
   pale: true
+  kind: Cooperative (Group vs. The Game)
+  notes:
+    - date: "31 December 2026, 4:29 pm"
+      text: "A team-based game, working together to build a raft in order to escape the island before a thunderstorm comes."
 - title: Codenames
   drawing: codenames
 - title: One Night Werewolf
@@ -15,3 +22,5 @@
 - title: Bananagrams
   drawing: bananagrams
   pale: true
+- title: Just One
+  drawing: just-one

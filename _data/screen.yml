@@ -1,5 +1,7 @@
 # Movies and shows under Reviews, one row of tiles per heading. Add an item under any heading, or a new heading.
 # picture: optional, an original painting in assets/films (never a still, a poster or the actors). The title and year show over it.
+# notes: optional, a list of reflections, newest first, each with a date and text. A cinema ticket with their number peeks out
+# of the painting, and slides out with them printed on it when it is clicked. The item needs a picture.
 - heading: "Movies: Courage and survival"
   items:
     - title: Lion
@@ -23,6 +25,9 @@
     - title: Love Actually
       year: 2003
       picture: love-actually.webp
+      notes:
+        - date: "31 December 2026, 4:36 pm"
+          text: "A Christmas classic, however, slightly R-rated, just to note that this one is less appropriate for families with young children to watch. It hints at a deeper feeling of Christmas, that joy is not universal in this festive season."
     - title: Crazy Rich Asians
       year: 2018
       picture: crazy-rich-asians.webp
