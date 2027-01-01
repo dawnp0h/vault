@@ -1,12 +1,12 @@
-// A cassette opens when it is clicked: the paper insert from its case unfolds. The painting on its front moves, which films.js does. Then come its
-// spine, Side A with the album, the date and a small YouTube logo that leads to the video, and Side B with the reflections
+// A cassette opens when it is clicked: the paper insert from its case unfolds. The painting on its front moves, which films.js does. Under it are
+// the title and artist, with the album, the date and a small YouTube logo on the right. Then come the spine and Side B with the reflections
 (function () {
   var box = document.getElementById('playing');
   if (!box || !box.showModal) return;
   var painting = box.querySelector('.painted');
   var img = painting.querySelector('img');
   var deck = box.querySelector('.deck');
-  var sideA = box.querySelector('.side-a ul');
+  var front = box.querySelector('.face p');
   var sideB = box.querySelector('.side-b');
 
   // The play button in the window plays the chorus in YouTube's player, which comes up in the corner and goes when the chorus ends
@@ -82,10 +82,11 @@
       deck.lang = li.querySelector('.tape').lang || 'en';
       deck.querySelectorAll('.face b, .rib b').forEach(function (e) { e.textContent = title; });
       deck.querySelectorAll('.face span, .rib span').forEach(function (e) { e.textContent = artist; });
-      sideA.replaceChildren(line('li', li.querySelector('.liner span').textContent));
-      if (album) sideA.prepend(line('li', album.textContent));
+      front.querySelector('em').textContent = album ? album.textContent : '';
+      front.querySelector('time').textContent = li.querySelector('.liner span').textContent;
       sideB.hidden = !notes;   // no Side B until there is something to say
       sideB.lastElementChild.replaceChildren(notes ? notes.content.cloneNode(true) : '');
+      if (front.querySelector('.watch')) front.querySelector('.watch').remove();
       if (go) {
         var watch = document.createElement('a');
         watch.className = 'watch';
@@ -94,9 +95,7 @@
         watch.rel = 'noopener';
         watch.setAttribute('aria-label', 'Watch on YouTube');
         watch.innerHTML = '<svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5.5"/><path d="M11 5.6v8.800l7.600-4.400z"/></svg>';
-        var last = document.createElement('li');
-        last.append(watch);
-        sideA.append(last);
+        front.append(watch);
       }
       stop();
       img.dataset.film = from.dataset.film;
