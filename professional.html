@@ -86,7 +86,7 @@ permalink: /professional/
 <h2>Skills</h2>
 {% if site.data.skills.size > 0 %}
 <div>
-<ul class="papers skills" data-rows="1" data-peek data-least="2">
+<ul class="papers skills" data-rows="1" data-least="2">
 {% for skill in site.data.skills %}
 <li><b>{{ skill.title | escape }}</b>
 {% for group in skill.groups %}<p{% if group.stacked %} class="stacked"{% endif %}><span>{{ group.label | escape }}</span> {{ group.tools | escape }}{% for link in group.links %}{% if link.url %}{% assign start = link.url | slice: 0 %}<a href="{% if start == '/' %}{{ link.url | relative_url }}{% else %}{{ link.url | escape }}{% endif %}">{{ link.text | escape }}</a>{% else %}<i>{{ link.text | escape }}</i>{% endif %}{% unless forloop.last or group.stacked %}, {% endunless %}{% endfor %}</p>
@@ -103,7 +103,7 @@ permalink: /professional/
 <section id="notable-figures">
 <h2>Notable Figures</h2>
 <div>
-<ul class="figures" data-rows="1" data-peek>
+<ul class="figures" data-rows="1">
 {% for person in site.data.figures %}
 <li tabindex="0">{% include figures/{{ person.drawing }}.html %}
 <div><b>{{ person.name | escape }}</b><span>{{ person.years | escape }}</span><span>{{ person.known | escape }}</span></div></li>

@@ -20,7 +20,7 @@ permalink: /personal/
 {% endfor %}
 </ul>
 {% if site.data.snippets.size > 3 %}<button class="more" type="button" aria-expanded="false" aria-controls="snippet-list">See more</button>
-<noscript><style>#snippets ul.folded li { display: block; } #snippets .more { display: none; }</style></noscript>
+<noscript><style>#snippets ul.folded li { display: block; opacity: 1; mask: none; } #snippets ul.folded figure { aspect-ratio: auto; } #snippets .more { display: none; }</style></noscript>
 {% endif %}</div>
 {% else %}
 <p class="empty">Nothing here yet.</p>
