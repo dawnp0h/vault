@@ -1,11 +1,13 @@
-// A cassette opens when it is clicked: its painting moves on the left, which films.js does, and the card from its case is on the
-// right, with the song, its reflections and a small YouTube logo that leads to the video
+// A cassette opens when it is clicked: the paper insert from its case unfolds. The painting on its front moves, which films.js does. Then come its
+// spine, Side A with the album, the date and a small YouTube logo that leads to the video, and Side B with the reflections
 (function () {
   var box = document.getElementById('playing');
   if (!box || !box.showModal) return;
   var painting = box.querySelector('.painted');
   var img = painting.querySelector('img');
-  var inlay = box.querySelector('.inlay');
+  var deck = box.querySelector('.deck');
+  var sideA = box.querySelector('.side-a ul');
+  var sideB = box.querySelector('.side-b');
 
   // The play button in the window plays the chorus in YouTube's player, which comes up in the corner and goes when the chorus ends
   var player = document.getElementById('player');
@@ -76,12 +78,14 @@
 
     button.addEventListener('click', function () {
       var album = li.querySelector('.liner em');
-      var about = line('small', li.querySelector('.liner span').textContent);
       var go = li.querySelector('.go');
-      if (album) about.prepend(album.textContent, document.createElement('br'));
-      inlay.lang = li.querySelector('.tape').lang || 'en';
-      inlay.replaceChildren(line('b', title), line('span', artist), about);
-      if (notes) inlay.append(notes.content.cloneNode(true));
+      deck.lang = li.querySelector('.tape').lang || 'en';
+      deck.querySelectorAll('.face b, .rib b').forEach(function (e) { e.textContent = title; });
+      deck.querySelectorAll('.face span, .rib span').forEach(function (e) { e.textContent = artist; });
+      sideA.replaceChildren(line('li', li.querySelector('.liner span').textContent));
+      if (album) sideA.prepend(line('li', album.textContent));
+      sideB.hidden = !notes;   // no Side B until there is something to say
+      sideB.lastElementChild.replaceChildren(notes ? notes.content.cloneNode(true) : '');
       if (go) {
         var watch = document.createElement('a');
         watch.className = 'watch';
@@ -90,14 +94,16 @@
         watch.rel = 'noopener';
         watch.setAttribute('aria-label', 'Watch on YouTube');
         watch.innerHTML = '<svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5.5"/><path d="M11 5.6v8.800l7.600-4.400z"/></svg>';
-        inlay.append(watch);
+        var last = document.createElement('li');
+        last.append(watch);
+        sideA.append(last);
       }
       stop();
       img.dataset.film = from.dataset.film;
       img.src = from.src;
       box.setAttribute('aria-label', title + ' by ' + artist);
       box.showModal();
-      inlay.scrollTop = 0;
+      sideB.scrollTop = 0;
       img.decode().then(function () { if (box.open) painting.dispatchEvent(new Event('mouseenter')); }, function () {});
     });
   });

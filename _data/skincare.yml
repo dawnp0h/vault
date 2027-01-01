@@ -1,0 +1,120 @@
+# Skincare on the Personal page, after the postcards: one group per heading, in the order written here.
+# title: the product. brand: who makes it, which is also its tag. detail: optional, its size or type.
+# notes: optional, a list of reflections, newest first, each with a date and text. A droplet shows their number, and they are
+# printed on the product's back label when it is clicked.
+# drawing: the line drawing, a file in _includes/skincare (without .html). When pointed at, it opens: droppers drip, pumps spray, tubes squeeze.
+- heading: Serums and Ampoules
+  products:
+    - title: "PDRN Pink Peptide Serum"
+      brand: medicube
+      detail: 30 ml
+      drawing: pink-serum
+    - title: "Triple Collagen Serum"
+      brand: medicube
+      detail: 55 ml
+      drawing: triple-collagen
+      notes:
+        - date: "1 January 2027, 5:39 pm"
+          text: "Value for its price and super effective. I would buy it repeatedly."
+    - title: "SEOUL 1988 Serum: Retinal Liposome 2% + Black Ginseng"
+      brand: KSECRET
+      detail: 30 ml
+      drawing: seoul-1988
+    - title: "The 6 Peptide Skin Booster Serum"
+      brand: COSRX
+      detail: 150 ml
+      drawing: six-peptide
+    - title: "Madagascar Centella Asiatica 100 Ampoule"
+      brand: SKIN1004
+      detail: 100 ml
+      drawing: centella
+    - title: "Madagascar Centella Probio-Cica Intensive Ampoule"
+      brand: SKIN1004
+      detail: 95 ml
+      drawing: probio-cica
+    - title: "Bright Complete Vitamin C Serum"
+      brand: Garnier
+      detail: 30 ml
+      drawing: vitamin-c-serum
+- heading: Sunscreen
+  products:
+    - title: "Relief Sun"
+      brand: Beauty of Joseon
+      drawing: relief-sun
+    - title: "UV Perfect Protect Milk Moisture SPF50+"
+      brand: Bioré
+      detail: 25 ml
+      drawing: biore-uv
+- heading: Cleanser and Mask
+  products:
+    - title: "Soon Jung pH 6.5 Whip Cleanser"
+      brand: ETUDE
+      detail: 150 ml
+      drawing: whip-cleanser
+    - title: "Collagen Night Wrapping Mask"
+      brand: medicube
+      detail: 75 ml
+      drawing: collagen-mask
+- heading: Moisturisers
+  products:
+    - title: "Water Bank Blue Hyaluronic Emulsion"
+      brand: LANEIGE
+      detail: Normal to Dry Skin
+      drawing: water-bank
+    - title: "Oil Free Ultra Moisturizing Lotion with Birch Sap"
+      brand: COSRX
+      detail: 100 ml
+      drawing: birch-lotion
+    - title: "Vitamin E + Ceramide 1000 I.U. Moisturising Cream"
+      brand: Cosmoderm
+      detail: 50 ml
+      drawing: vitamin-e-cream
+    - title: "Birch Juice Moisturizing Soothing Gel"
+      brand: ROUND LAB
+      detail: 150 ml
+      drawing: birch-gel
+    - title: "Aloe Vera Soothing Gel"
+      brand: Nature Republic
+      detail: 300 ml
+      drawing: aloe-gel
+    - title: "Original 100% Pure Repairing Jelly"
+      brand: Vaseline
+      drawing: petroleum-jelly
+- heading: Hands and Lips
+  products:
+    - title: "Birch Juice Hand Cream"
+      brand: ROUND LAB
+      drawing: birch-hand
+    - title: "Natural Hand Cream"
+      brand: Pretty skin
+      detail: Green Tea
+      drawing: green-tea-hand
+    - title: "Birch Juice Moisturizing Lip Balm Set"
+      brand: ROUND LAB
+      detail: 2 pcs
+      drawing: birch-lip
+    - title: "Lip Therapy Rosy Lips"
+      brand: Vaseline
+      detail: 7 g
+      drawing: rosy-lips
+    - title: "Tinted Lip Balm"
+      brand: Burt’s Bees
+      detail: Daisy
+      drawing: tinted-balm
+- heading: Body and Hair
+  products:
+    - title: "Niacinamide Body Lotion"
+      brand: Cokki
+      detail: Ylang Ylang Jasmine, 500 ml
+      drawing: body-lotion
+    - title: "Healthy Bright UV Extra Brightening"
+      brand: Vaseline
+      detail: 320 ml
+      drawing: uv-brightening
+    - title: "G&H Roll-On Antiperspirant"
+      brand: Amway
+      drawing: roll-on
+    - title: "Perfect Beauty Extra Moist & Shine Shampoo"
+      brand: MOIST DIANE
+      detail: 450 ml
+      drawing: moist-diane

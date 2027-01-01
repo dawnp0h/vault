@@ -1,11 +1,19 @@
 # Mobile games under Reviews, shown as tablets.
 # picture: the painting on the screen, a 4 by 3 picture in assets/games.
 # controls: the buttons over it, a file in _includes/controls: shooter or arena.
+# notes: optional, a list of reflections, newest first, each with a date and text. A speech bubble shows their number, and they
+# are chat messages, one for each sentence, on the tablet when it is clicked.
 # from: optional, a smaller line under the title, for a character and the game they are from.
 - title: PUBG Mobile
   picture: pubg.webp
   controls: shooter
+  notes:
+    - date: "1 January 2027, 5:36 pm"
+      text: "DCSWP and I used to play PUBG almost every single day after I came back from work, when I was in Bangor. We would have Messenger on one screen and PUBG on our iPads."
 
 - title: "Mobile Legends: Bang Bang"
   picture: mlbb.webp
   controls: arena
+  notes:
+    - date: "1 January 2027, 5:35 pm"
+      text: "JT and I used to play after clinical sessions."

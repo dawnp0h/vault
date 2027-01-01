@@ -1,9 +1,10 @@
-// A book with reflections opens when it is clicked: the cover swings back and the newest one pops up on the very
-// first page. With more than one, arrows (or the arrow keys) turn a page to the next
+// A book with reflections opens when it is clicked: the cover swings back and a library card slides up
+// from a pocket on the first page, with the newest one on it. With more than one, arrows (or the arrow keys) turn a page to the next card
 (function () {
   var box = document.getElementById('opened');
   if (!box || !box.showModal) return;
   var tome = box.querySelector('.tome');
+  var loan = box.querySelector('.loan');   // the library card
   var note = box.querySelector('.note');
   var turn = box.querySelector('.turn');
   var leaves = box.querySelectorAll('.leaf:not(.front)');   // the page that turns, then one already turned, lying under it
@@ -28,9 +29,9 @@
   function fit() {
     var text = note.querySelector('p');
     if (!text) return;
-    for (var size = 13; size >= 12; size--) {
+    for (var size = 13; size >= 12; size -= .5) {
       text.style.fontSize = size + 'px';
-      if (text.scrollHeight <= text.clientHeight) break;
+      if (note.scrollHeight <= note.clientHeight) break;
     }
   }
   addEventListener('resize', function () { if (box.open) fit(); });
@@ -43,7 +44,7 @@
     var lies = { transform: 'rotateY(-180deg)' };
     var covers = { transform: 'none' };
     function pop() {
-      note.animate([{ opacity: 0, transform: 'translateY(-40%) rotate(5deg) scale(.5)' }, {}], { duration: 450, easing: 'cubic-bezier(.2, .9, .3, 1.4)' });
+      loan.animate([{ transform: 'translateY(84%)' }, {}], { duration: 650, easing: 'cubic-bezier(.2, .8, .2, 1)' });
     }
     if (step > 0) show(i);   // the page turning over uncovers it
     leaf.animate(step > 0 ? [covers, lies] : [lies, covers], { duration: 600, easing: 'cubic-bezier(.4, 0, .3, 1)' }).onfinish = function () {
@@ -63,6 +64,7 @@
     var book = li.querySelector('.book');
     var cover = li.querySelector('.cover');
     var title = cover.querySelector('b').firstChild.textContent;   // without the subtitle
+    var author = cover.querySelector('span:not(.number)').firstChild.textContent.trim();
     var found = li.querySelector('template').content.children;
     var hint = document.createElement('em');
     hint.textContent = 'Read ' + found.length + (found.length === 1 ? ' reflection' : ' reflections');
@@ -84,7 +86,8 @@
       tome.classList.toggle('pale', book.classList.contains('pale'));
       tome.style.setProperty('--w', li.style.getPropertyValue('--w'));
       tome.style.setProperty('--h', li.style.getPropertyValue('--h'));
-      tome.querySelector('.first > b').textContent = title;
+      tome.querySelector('.head b').textContent = title;
+      tome.querySelector('.head span').textContent = author;
       notes = found;
       turning = false;
       box.showModal();
@@ -98,6 +101,6 @@
     });
   });
 
-  // closes from the cross, or from anywhere outside the note and its arrows
-  box.addEventListener('click', function (e) { if (!e.target.closest('.note, .turn')) box.close(); });
+  // closes from the cross, or from anywhere outside the card and its arrows
+  box.addEventListener('click', function (e) { if (!e.target.closest('.loan, .turn')) box.close(); });
 })();

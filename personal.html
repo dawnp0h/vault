@@ -37,7 +37,7 @@ permalink: /personal/
 <h3>{{ group.heading | escape }}</h3>
 <ul class="row">
 {% for item in group['items'] %}
-<li tabindex="0"{% if item.picture %} class="painted{% if item.notes %} noted{% endif %}"{% endif %}>{% if item.notes %}<i class="stub" aria-hidden="true">{{ item.notes.size }}</i>{% endif %}{% if item.picture %}<img src="{{ '/assets/films/' | append: item.picture | relative_url }}?v={{ site.time | date: '%s' }}" alt="" width="640" height="395" loading="lazy" data-film="{{ item.picture | remove: '.webp' }}">{% endif %}<b>{{ item.title | escape }}</b><time>{{ item.year }}</time>{% if item.notes %}<template>{% for note in item.notes %}<div><time>{{ note.date | escape }}</time><p>{{ note.text | escape }}</p></div>{% endfor %}</template>{% endif %}</li>
+<li tabindex="0"{% if item.picture %} class="painted{% if item.notes %} noted{% endif %}"{% endif %}>{% if item.notes %}<i class="stub" aria-hidden="true">{{ item.notes.size }}</i>{% endif %}{% if item.picture %}<img src="{{ '/assets/films/' | append: item.picture | relative_url }}?v={{ site.time | date: '%s' }}" alt="" width="640" height="395" loading="lazy" data-film="{{ item.picture | remove: '.webp' }}">{% endif %}<b>{{ item.title | escape }}{% if item.original %} <small lang="zh">{{ item.original | escape }}</small>{% endif %}</b><time>{{ item.year }}</time>{% if item.notes %}<template>{% for note in item.notes %}<div><time>{{ note.date | escape }}</time><p>{{ note.text | escape }}</p></div>{% endfor %}</template>{% endif %}</li>
 {% endfor %}
 </ul>
 </div>
@@ -138,7 +138,7 @@ permalink: /personal/
 <div>
 <ul class="tablets" data-rows="1" data-least="2">
 {% for game in site.data.games %}
-<li tabindex="0"><div class="tablet"><div class="screen"><img src="{{ '/assets/games/' | append: game.picture | relative_url }}?v={{ site.time | date: '%s' }}" alt="" width="960" height="720" loading="lazy">{% include controls/{{ game.controls }}.html %}</div></div><b>{{ game.title | escape }}{% if game.from %} <small>{{ game.from | escape }}</small>{% endif %}</b></li>
+<li tabindex="0"{% if game.notes %} class="noted"{% endif %}>{% if game.notes %}<i class="ping" aria-hidden="true">{{ game.notes.size }}</i>{% endif %}<div class="tablet"><div class="screen"><img src="{{ '/assets/games/' | append: game.picture | relative_url }}?v={{ site.time | date: '%s' }}" alt="" width="960" height="720" loading="lazy">{% include controls/{{ game.controls }}.html %}</div></div><b>{{ game.title | escape }}{% if game.from %} <small>{{ game.from | escape }}</small>{% endif %}</b>{% if game.notes %}<template>{% for note in game.notes %}<div><time>{{ note.date | escape }}</time><p>{{ note.text | escape }}</p></div>{% endfor %}</template>{% endif %}</li>
 {% endfor %}
 </ul>
 </div>
@@ -154,9 +154,34 @@ permalink: /personal/
 <h4>{{ group.heading | escape }}</h4>
 <ul class="post">
 {% for item in group.cards %}
-<li tabindex="0"><div class="postcard"><i><img data-film="{{ item.picture | split: '.' | first }}" src="{{ '/assets/cultures/' | append: item.picture | relative_url }}?v={{ site.time | date: '%s' }}" alt="" width="800" height="1200" loading="lazy"></i><b>{{ item.title | escape }}{% if item.subtitle %} <small>{{ item.subtitle | escape }}</small>{% endif %}</b></div>
-<template><div class="message" tabindex="0"><b>{{ item.title | escape }}{% if item.subtitle %} <small>{{ item.subtitle | escape }}</small>{% endif %}</b>{% if item.date %}<time>{{ item.date | escape }}</time>{% endif %}{% if item.by %}<p>{{ item.by | escape }}</p>{% endif %}{% if item.text %}<p>{{ item.text | escape | newline_to_br }}</p>{% endif %}{% for note in item.notes %}<time>{{ note.date | escape }}</time><p>{{ note.text | escape }}</p>{% endfor %}{% for photo in item.photos %}<img src="{{ '/assets/cultures/' | append: photo.image | relative_url }}" alt="{{ photo.alt | escape }}">{% endfor %}</div>
+<li tabindex="0"{% if item.notes %} class="noted"{% endif %}>{% if item.notes %}<i class="seal" aria-hidden="true"><b>{{ item.notes.size }}</b></i>{% endif %}<div class="postcard"><i><img data-film="{{ item.picture | split: '.' | first }}" src="{{ '/assets/cultures/' | append: item.picture | relative_url }}?v={{ site.time | date: '%s' }}" alt="" width="800" height="1200" loading="lazy"></i><b>{{ item.title | escape }}{% if item.subtitle %} <small>{{ item.subtitle | escape }}</small>{% endif %}</b></div>
+<template><div class="message" tabindex="0"><b>{{ item.title | escape }}{% if item.subtitle %} <small>{{ item.subtitle | escape }}</small>{% endif %}</b>{% if item.date %}<time>{{ item.date | escape }}</time>{% endif %}{% if item.by %}<p>{{ item.by | escape }}</p>{% endif %}{% if item.text %}<p>{{ item.text | escape | newline_to_br }}</p>{% endif %}{% for note in item.notes %}<div class="hand"><p>{{ note.text | escape }}</p><time>{{ note.date | escape }}</time></div>{% endfor %}{% for photo in item.photos %}<img src="{{ '/assets/cultures/' | append: photo.image | relative_url }}" alt="{{ photo.alt | escape }}">{% endfor %}</div>
 <div class="address" aria-hidden="true">{% if item.stamp %}<i class="postage"><img src="{{ '/assets/cultures/' | append: item.stamp | relative_url }}?v={{ site.time | date: '%s' }}" alt="" width="480" height="480"></i>{% endif %}<svg class="postmark" viewBox="0 0 170 80"><circle cx="40" cy="40" r="37"/><circle cx="40" cy="40" r="26"/><path d="M78 20q12-9 23 0t23 0 23 0 23 0M80 33q11-9 22 0t23 0 23 0 23 0M80 46q11-9 22 0t23 0 23 0 23 0M78 59q12-9 23 0t23 0 23 0 23 0"/><text x="40" y="{% if item.date %}39{% else %}44{% endif %}">{{ site.title | escape }}</text>{% if item.date %}<text class="day" x="40" y="50">{{ item.date | escape }}</text>{% endif %}</svg></div></template></li>
+{% endfor %}
+</ul>
+</div>
+{% endfor %}
+</div>
+</div>
+</section>
+
+<section id="skincare" class="review">
+<div>
+<h2>Reviews <small>Skincare</small></h2>
+<div class="find" hidden>
+<p id="care-find">Find by tag</p>
+<div class="tags" role="group" aria-labelledby="care-find">{% assign care_tags = site.data.skincare | map: "products" | flatten | map: "brand" | uniq | sort_natural %}{% for tag in care_tags %}<button class="tag" type="button" aria-pressed="false">{{ tag | escape }}</button>{% endfor %}</div>
+<p><span role="status"></span> <button class="all" type="button" hidden>Show all</button></p>
+</div>
+</div>
+<div>
+<div class="cares" data-rows="1" data-items=".care li">
+{% for group in site.data.skincare %}
+<div class="tier">
+<h4>{{ group.heading | escape }}</h4>
+<ul class="care">
+{% for item in group.products %}
+<li tabindex="0"{% if item.notes %} class="noted"{% endif %}>{% if item.notes %}<button class="drop" type="button" aria-haspopup="dialog" aria-label="Read {{ item.notes.size }} reflection{% if item.notes.size > 1 %}s{% endif %} on {{ item.title | escape }}"><svg viewBox="0 0 22 28" aria-hidden="true"><path d="M11 1C7 8 1 12 1 18a10 9.500 0 0 0 20 0C21 12 15 8 11 1Z"/></svg><b>{{ item.notes.size }}</b></button>{% endif %}{% include skincare/{{ item.drawing }}.html %}<b>{{ item.title | escape }}</b>{% if item.detail %}<small>{{ item.detail | escape }}</small>{% endif %}<div class="tags"><button class="tag" type="button" aria-pressed="false">{{ item.brand | escape }}</button></div>{% if item.notes %}<template>{% for note in item.notes %}<div><p>{{ note.text | escape }}</p><time>{{ note.date | escape }}</time></div>{% endfor %}</template>{% endif %}</li>
 {% endfor %}
 </ul>
 </div>
@@ -168,8 +193,9 @@ permalink: /personal/
 <dialog id="opened" class="opener" aria-label="Reflections in a book">
 <button class="shut" type="button" aria-label="Close">×</button>
 <div class="tome">
-<div class="first"><b></b><div class="note"></div>
-<div class="turn" hidden><button type="button" aria-label="Newer reflection"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><span role="status"></span><button type="button" aria-label="Older reflection"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div></div>
+<div class="first"><div class="slot"><div class="loan"><div class="head"><b></b><span></span></div><div class="note"></div></div>
+<div class="pocket"><em>{{ site.title | escape }}</em>
+<div class="turn" hidden><button type="button" aria-label="Newer reflection"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><span role="status"></span><button type="button" aria-label="Older reflection"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div></div></div></div>
 <div class="leaf"><i></i><i></i></div>
 <div class="leaf"><i></i><i></i></div>
 <div class="leaf front"><i></i><i></i></div>
@@ -192,9 +218,21 @@ permalink: /personal/
 <dialog id="playing" class="opener" aria-label="A song">
 <button class="shut" type="button" aria-label="Close">×</button>
 <div class="deck">
-<div class="painted"><img alt="" width="720" height="393"></div>
-<div class="inlay" tabindex="-1"></div>
+<div class="face"><div class="painted"><img alt="" width="720" height="393"></div><p><b></b><span></span></p></div>
+<div class="fold rib" aria-hidden="true"><b></b><span></span></div>
+<div class="fold side-a"><h5>Side A</h5><ul></ul></div>
+<div class="fold side-b" tabindex="-1"><h5>Side B</h5><div></div></div>
 </div>
+</dialog>
+
+<dialog id="chatting" class="opener" aria-label="Reflections in a mobile game">
+<button class="shut" type="button" aria-label="Close">×</button>
+<div class="tablet"><div class="screen"></div><div class="chat" tabindex="-1"></div></div>
+</dialog>
+
+<dialog id="labelled" class="opener" aria-label="Reflections on a product">
+<button class="shut" type="button" aria-label="Close">×</button>
+<div class="counter"><div class="bottle" aria-hidden="true"></div><div class="label-back" tabindex="-1"></div></div>
 </dialog>
 
 <aside id="player" aria-label="Now playing" hidden>
@@ -214,8 +252,10 @@ permalink: /personal/
 <script src="{{ '/assets/more.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <script src="{{ '/assets/books.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <script src="{{ '/assets/games.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/chat.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <script src="{{ '/assets/tickets.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <script src="{{ '/assets/postcards.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <script src="{{ '/assets/cassettes.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <script src="{{ '/assets/films.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/skincare.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <script src="{{ '/assets/snippets.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

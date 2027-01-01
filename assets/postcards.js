@@ -10,7 +10,7 @@
     var picture = li.querySelector('.postcard');
     li.setAttribute('role', 'button');
     li.setAttribute('aria-haspopup', 'dialog');
-    li.setAttribute('aria-label', picture.querySelector('b').textContent + '. Open the postcard');
+    li.setAttribute('aria-label', picture.querySelector('b').textContent + (li.matches('.noted') ? '. Open the postcard and its reflections' : '. Open the postcard'));
 
     function open() {
       var card = picture.cloneNode(true);

@@ -41,7 +41,7 @@ document.querySelectorAll('[data-rows]').forEach(function (list) {
       g.classList.toggle('gone', first.contains('gone'));
       g.classList.toggle('faint', first.contains('peek'));
     });
-    more.hidden = rows.length <= shown;
+    more.hidden = rows.length <= shown || list.classList.contains('found');
     more.textContent = folded ? 'See more' : 'See less';
     more.setAttribute('aria-expanded', String(!folded));
   }
@@ -51,6 +51,8 @@ document.querySelectorAll('[data-rows]').forEach(function (list) {
     lay();
     if (folded) more.scrollIntoView({ block: 'nearest' });
   });
+  // another script can fold or unfold the list, as Find by tag does
+  list.addEventListener('fold', function (e) { folded = e.detail; lay(); });
   lay();
   // again when the window changes width, which changes how many fit in a row
   new ResizeObserver(function () {

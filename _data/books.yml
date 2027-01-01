@@ -109,6 +109,25 @@
       thickness: 2.6
       want: true
 
+    - title: The Diving Bell and the Butterfly
+      drawing: the-diving-bell-and-the-butterfly
+      author: Jean-Dominique Bauby
+      year: 1997        # first published in French as Le Scaphandre et le Papillon
+      height: 20        # 1997 hardcover; size estimated
+      width: 13.5
+      thickness: 2.7
+      want: true
+
+    - title: The Other Wes Moore
+      drawing: the-other-wes-moore
+      subtitle: One Name, Two Fates
+      author: Wes Moore
+      year: 2010
+      height: 23.5      # Spiegel & Grau hardcover, 2010
+      width: 15.6
+      thickness: 2.5
+      want: true
+
 - heading: Fiction
   books:
     - title: The Kite Runner
@@ -227,6 +246,15 @@
 
 - heading: Christian Books
   books:
+    - title: The Lord of Psalm 23
+      drawing: the-lord-of-psalm-23
+      subtitle: Jesus Our Shepherd, Companion, and Host
+      author: David Gibson
+      year: 2023
+      height: 20.3      # Crossway hardcover, 2023
+      width: 13.3
+      thickness: 1.9
+
     - title: The Meaning of Marriage
       drawing: the-meaning-of-marriage
       author: Timothy Keller

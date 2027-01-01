@@ -1,5 +1,6 @@
 # Movies and shows under Reviews, one row of tiles per heading. Add an item under any heading, or a new heading.
 # picture: optional, an original painting in assets/films (never a still, a poster or the actors). The title and year show over it.
+# original: optional, its title in Chinese, shown smaller under the title.
 # notes: optional, a list of reflections, newest first, each with a date and text. A black dot shows their number,
 # and a cinema ticket slides out with them printed on it when the painting is clicked. The item needs a picture.
 - heading: "Movies: Courage and survival"
@@ -26,6 +27,8 @@
       year: 2003
       picture: love-actually.webp
       notes:
+        - date: "1 January 2027, 5:45 pm"
+          text: "I watched it with EK, CL and another friend last Christmas (2025), in the basement of House 13. It was slightly awkward with the friend watching with us, as we thought he might think differently and less of us, because he grew up in a conservative Christian family with strict rules."
         - date: "31 December 2026, 4:36 pm"
           text: "A Christmas classic, however, slightly R-rated (a couple films on the set of a rated movie, and there are bed scenes), just to note that this one is less appropriate for families with young children to watch. It hints at a deeper feeling of Christmas, that joy is not universal in this festive season."
     - title: Crazy Rich Asians
@@ -46,6 +49,21 @@
     - title: "Hachi: A Dog's Tale"
       year: 2009
       picture: hachi.webp
+
+- heading: "Movies: Chinese"
+  items:
+    - title: More Than Blue
+      original: 比悲伤更悲伤的故事
+      year: 2018
+      picture: more-than-blue.webp
+    - title: Our Times
+      original: 我的少女時代
+      year: 2015
+      picture: our-times.webp
+    - title: You Are the Apple of My Eye
+      original: 那些年，我们一起追的女孩
+      year: 2011
+      picture: apple-of-my-eye.webp
 
 - heading: "Movies: Crime and mystery"
   items:
