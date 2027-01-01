@@ -20,7 +20,7 @@ permalink: /personal/
 {% endfor %}
 </ul>
 {% if site.data.snippets.size > 3 %}<button class="more" type="button" aria-expanded="false" aria-controls="snippet-list">See more</button>
-<noscript><style>#snippets ul.folded li { display: block; opacity: 1; mask: none; } #snippets ul.folded figure { aspect-ratio: auto; } #snippets .more { display: none; }</style></noscript>
+<noscript><style>#snippets ul.folded li { display: block; } #snippets .more { display: none; }</style></noscript>
 {% endif %}</div>
 {% else %}
 <p class="empty">Nothing here yet.</p>
@@ -62,7 +62,7 @@ permalink: /personal/
 <section id="books" class="review">
 <h2>Reviews <small>Books</small></h2>
 <div>
-<div class="shelves">
+<div class="shelves" data-rows="1">
 {% for shelf in site.data.books %}
 {% if shelf.in_order %}{% assign sorted = shelf.books %}{% else %}{% assign sorted = shelf.books | sort: "height" | reverse %}{% endif %}
 {% assign want = sorted | where: "want", true %}
@@ -93,7 +93,7 @@ permalink: /personal/
 <section id="music" class="review">
 <h2>Reviews <small>Music</small></h2>
 <div>
-<div class="music">
+<div class="music" data-rows="1">
 {% for group in site.data.music %}
 <div class="genre{% if group.tapes.size < 3 %} short{% endif %}">
 <h4>{{ group.heading | escape }}</h4>
@@ -136,7 +136,7 @@ permalink: /personal/
 <section id="mobile-games" class="review">
 <h2>Reviews <small>Mobile Games</small></h2>
 <div>
-<ul class="tablets" data-rows="1" data-least="2">
+<ul class="tablets" data-rows="1">
 {% for game in site.data.games %}
 <li tabindex="0"{% if game.notes %} class="noted"{% endif %}>{% if game.notes %}<i class="ping" aria-hidden="true">{{ game.notes.size }}</i>{% endif %}<div class="tablet"><div class="screen"><img src="{{ '/assets/games/' | append: game.picture | relative_url }}?v={{ site.time | date: '%s' }}" alt="" width="960" height="720" loading="lazy">{% include controls/{{ game.controls }}.html %}</div></div><b>{{ game.title | escape }}{% if game.from %} <small>{{ game.from | escape }}</small>{% endif %}</b>{% if game.notes %}<template>{% for note in game.notes %}<div><time>{{ note.date | escape }}</time><p>{{ note.text | escape }}</p></div>{% endfor %}</template>{% endif %}</li>
 {% endfor %}

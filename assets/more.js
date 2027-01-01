@@ -10,11 +10,13 @@ document.querySelectorAll('.more').forEach(function (more) {
   });
 });
 
-// A list with data-rows folds by what fits on the screen: that many rows stay in view, the next one fades, the rest wait behind See more.
+// A list with data-rows folds by what fits on the screen: that many rows stay in view and the rest wait
+// behind See more. With data-peek, the next one fades into the page instead of hiding.
 // data-items names what the rows are made of when they stand in groups; a group's heading folds with its first row
 document.querySelectorAll('[data-rows]').forEach(function (list) {
   var items = [].slice.call(list.dataset.items ? list.querySelectorAll(list.dataset.items) : list.children);
   var groups = list.dataset.items ? [].slice.call(list.children) : [];
+  var peeks = 'peek' in list.dataset;
   var folded = true;
   var width = 0;
   var more = document.createElement('button');
@@ -24,7 +26,7 @@ document.querySelectorAll('[data-rows]').forEach(function (list) {
   list.after(more);
 
   function lay() {
-    items.concat(groups).forEach(function (e) { e.classList.remove('peek', 'gone', 'faint'); });
+    items.concat(groups).forEach(function (e) { e.classList.remove('peek', 'gone'); });
     var tops = items.map(function (e) { return e.offsetTop; });
     var rows = tops.filter(function (t, i) { return tops.indexOf(t) === i; });
     // data-least: never fewer items than this, for when only one fits in a row
@@ -33,13 +35,11 @@ document.querySelectorAll('[data-rows]').forEach(function (list) {
     items.forEach(function (e, i) {
       var row = rows.indexOf(tops[i]);
       e.inert = folded && row >= shown;
-      e.classList.toggle('peek', folded && row === shown);
-      e.classList.toggle('gone', folded && row > shown);
+      e.classList.toggle('peek', folded && peeks && row === shown);
+      e.classList.toggle('gone', folded && row >= shown + (peeks ? 1 : 0));
     });
     groups.forEach(function (g) {
-      var first = items.filter(function (e) { return g.contains(e); })[0].classList;
-      g.classList.toggle('gone', first.contains('gone'));
-      g.classList.toggle('faint', first.contains('peek'));
+      g.classList.toggle('gone', items.filter(function (e) { return g.contains(e); })[0].classList.contains('gone'));
     });
     more.hidden = rows.length <= shown || list.classList.contains('found');
     more.textContent = folded ? 'See more' : 'See less';
