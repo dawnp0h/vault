@@ -106,6 +106,20 @@
       video: wRf25AoMxvY
       picture: he-will-be.webp
 
+    - title: I Surrender All
+      artist: Van DeVenter & Weeden
+      released: 1896             # first printed in Gospel Songs of Grace and Glory; words by Judson W. Van DeVenter, music by Winfield S. Weeden
+      video: 3V-OMl-Nxeo         # sung by CeCe Winans
+      picture: i-surrender-all.webp
+      pale: true
+
+    - title: Jerusalem
+      artist: CityAlight
+      album: "Yours Alone"
+      released: April 2014
+      video: wX4ZCHRksBA
+      picture: jerusalem.webp
+
 - heading: Pop Music
   tapes:
     - title: All Too Well (10 Minute Version)

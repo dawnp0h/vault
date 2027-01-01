@@ -187,7 +187,6 @@
       height: 21.6      # Little, Brown hardcover, 2008; size estimated
       width: 14.5
       thickness: 2.5
-      want: true
 
 - heading: Christian Books
   want_below: true
@@ -367,6 +366,7 @@
       height: 21.6      # Crossway hardcover, 2016
       width: 14
       thickness: 2.2
+      want: true
 
     - title: Gentle and Lowly
       subtitle: The Heart of Christ for Sinners and Sufferers
@@ -375,6 +375,7 @@
       height: 20.3      # Crossway hardcover, 2020
       width: 13.3
       thickness: 2.2
+      want: true
 
     - title: The Pursuit of Holiness
       author: Jerry Bridges
@@ -382,7 +383,7 @@
       height: 18        # NavPress paperback, 1978; width estimated
       width: 11
       thickness: 2.3    # wide enough for the title on two lines
-      pale: true
+      want: true
 
 # Books of the Bible, in the order of the Protestant Bible: add each new one in its place.
 # They have no single author or first edition, so the part of the Bible stands in for the author and the sizes only set how they look.
