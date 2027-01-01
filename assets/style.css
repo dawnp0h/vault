@@ -64,6 +64,43 @@ section li + li { margin-top: 14px; }
 #reviews li { display: flex; justify-content: space-between; gap: 24px; }
 #reviews time { flex: none; }
 
+/* Contents, at the top of the Personal page: a row of drawings that lead to the sections, with an eye under each that hides it,
+   and one at the end for all. A name shows only while its drawing is pointed at */
+section[hidden] { display: none; }
+section:focus { outline: none; }
+#contents { padding-bottom: 52px; }
+#contents > div { display: flex; margin: -8px 0 0 -7px; }
+#contents ol { flex: 8; display: flex; list-style: none; margin: 0; padding: 0; }
+#contents li { position: relative; flex: 1; margin: 0; text-align: center; transition: opacity .25s ease; }
+#contents a { display: block; padding: 8px 0 6px; color: var(--ink); }
+#contents svg { display: block; margin: 0 auto; fill: none; stroke: currentColor; stroke-width: 1.45; stroke-linecap: round; stroke-linejoin: round; }
+#contents .pip { stroke-width: 2.7; }
+#contents a svg { width: min(36px, 84%); height: auto; }
+#contents b { position: absolute; z-index: 1; top: 100%; left: 50%; translate: -50% 0; font: italic 600 19px/1.2 "Cormorant Garamond", serif; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .2s ease; }
+#contents button { border: 0; background: none; color: var(--quiet); font: inherit; cursor: pointer; }
+#contents button:hover { color: var(--ink); }
+#contents li button { width: 100%; padding: 4px 0 8px; }
+#contents li button svg { width: 20px; height: 20px; stroke-width: 2; }
+#contents .every { position: relative; flex: 1; align-self: flex-start; padding: 8px 0 6px; border-left: 1px solid var(--line); }
+#contents .every svg { width: min(36px, 84%); height: auto; }
+#contents .every b { top: calc(100% + 32px); color: var(--ink); }
+#contents :is(a, button):focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
+#contents .off a { opacity: .3; }
+.shut-eye { stroke-dasharray: 28; stroke-dashoffset: 28; transition: stroke-dashoffset .25s ease; }
+.off .shut-eye { stroke-dashoffset: 0; }
+#contents [hidden] { display: none; }
+#contents :is(a, .every):focus-visible b { opacity: 1; }
+@media (min-width: 720px) { #contents > div { margin: -8px -18px 0 -22px; } }
+@media (hover: hover) {
+  #contents li button { opacity: 0; transition: opacity .2s ease; }
+  #contents :is(li:hover, li:focus-within, .off) > button { opacity: 1; }
+  #contents :is(li, .every):hover b { opacity: 1; }
+  #contents ol:has(li:hover) li:not(:hover) { opacity: .35; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #contents a:is(:hover, :focus-visible) path:not(.pip) { stroke-dasharray: 1 1.1; animation: pen .45s calc(var(--i) * .12s) ease-out backwards; }
+}
+
 /* The small map beside an opened snippet picture */
 .map { position: relative; }
 .map svg { display: block; width: 100%; height: auto; stroke-linejoin: round; }
