@@ -1,4 +1,4 @@
-# Cassettes under Reviews. Each heading has its own shelf; cassettes stack nine high in this order from the top.
+# Cassettes under Reviews. Each heading has its own shelf; cassettes stack ten high in this order from the top.
 # Add "pale: true" to a cassette for a white case instead of black.
 # "album" is the name shown on the front of the cassette on hover; leave it out if there is no single album.
 # To show the album cover on hover, put a square picture in assets/covers and add its name: "cover: una-mattina.jpg"
@@ -139,18 +139,25 @@
       released: November 2024    # single; on the album rosie (December 2024)
       picture: number-one-girl.webp
 
+    - title: I Love You, I'm Sorry
+      artist: Gracie Abrams
+      album: "The Secret of Us"
+      released: June 2024        # album The Secret of Us
+      picture: i-love-you-im-sorry.webp
+      pale: true
+
     - title: Golden
       artist: HUNTR/X
       album: "KPop Demon Hunters"
       released: June 2025        # from KPop Demon Hunters
       picture: golden.webp
-      pale: true
 
     - title: Free
       artist: Rumi & Jinu
       album: "KPop Demon Hunters"
       released: June 2025        # from KPop Demon Hunters
       picture: free.webp
+      pale: true
 
 - heading: Mandopop
   tapes:

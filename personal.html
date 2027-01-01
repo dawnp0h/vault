@@ -68,7 +68,7 @@ permalink: /personal/
 <h4>{{ group.heading | escape }}</h4>
 <div class="tapes">
 {% for tape in group.tapes %}
-{% assign place = forloop.index0 | modulo: 9 %}
+{% assign place = forloop.index0 | modulo: 10 %}
 {% if place == 0 %}<ul class="stack">{% endif %}
 <li tabindex="0">
 <div class="tape{% if tape.pale %} pale{% endif %}"{% if tape.lang %} lang="{{ tape.lang }}"{% endif %}>
@@ -76,7 +76,7 @@ permalink: /personal/
 <div class="face{% if tape.cover %} art{% endif %}" aria-hidden="true">{% if tape.cover %}<img src="{{ tape.cover | prepend: '/assets/covers/' | relative_url }}" alt="">{% endif %}<div class="label{% if tape.picture %} oil{% endif %}">{% if tape.picture %}<img src="{{ tape.picture | prepend: '/assets/tapes/' | relative_url }}" alt="">{% endif %}<b>{{ tape.title | escape }}</b><div class="window"><i></i><i></i></div>{% if tape.album %}<span class="album">Album: <em>{{ tape.album | escape }}</em></span>{% endif %}<span>{{ tape.artist | escape }}, {{ tape.released | escape }}</span></div></div>
 </div>
 </li>
-{% if place == 8 or forloop.last %}</ul>{% endif %}
+{% if place == 9 or forloop.last %}</ul>{% endif %}
 {% endfor %}
 </div>
 </div>
