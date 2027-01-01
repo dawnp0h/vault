@@ -1,4 +1,4 @@
-# Cassettes under Reviews. Each heading has its own shelf; cassettes stack six high in this order from the top.
+# Cassettes under Reviews. Each heading has its own shelf; cassettes stack nine high in this order from the top.
 # Add "pale: true" to a cassette for a white case instead of black.
 # "album" is the name shown on the front of the cassette on hover; leave it out if there is no single album.
 # To show the album cover on hover, put a square picture in assets/covers and add its name: "cover: una-mattina.jpg"
@@ -107,11 +107,24 @@
       picture: the-life-of-a-showgirl.webp
       pale: true
 
+    - title: "Wi$h Li$t"
+      artist: Taylor Swift
+      album: "The Life of a Showgirl"
+      released: October 2025
+      picture: wish-list.webp
+
     - title: Cruel Summer
       artist: Taylor Swift
       album: "Lover"
       released: August 2019      # on the album Lover
       picture: cruel-summer.webp
+      pale: true
+
+    - title: "Cleveland!"
+      artist: Taylor Swift
+      album: "The Life of a Showgirl: The Encore"
+      released: September 2026   # on the expanded album
+      picture: cleveland.webp
 
     - title: I Like Me Better
       artist: Lauv
@@ -120,18 +133,24 @@
       picture: i-like-me-better.webp
       pale: true
 
+    - title: number one girl
+      artist: Rosé
+      album: "rosie"
+      released: November 2024    # single; on the album rosie (December 2024)
+      picture: number-one-girl.webp
+
     - title: Golden
       artist: HUNTR/X
       album: "KPop Demon Hunters"
       released: June 2025        # from KPop Demon Hunters
       picture: golden.webp
+      pale: true
 
     - title: Free
       artist: Rumi & Jinu
       album: "KPop Demon Hunters"
       released: June 2025        # from KPop Demon Hunters
       picture: free.webp
-      pale: true
 
 - heading: Mandopop
   tapes:

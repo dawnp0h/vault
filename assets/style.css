@@ -362,6 +362,9 @@ section .wanted { position: relative; padding-bottom: 32px; }
 .stream h3 { margin: 0; padding: 0 24px; font-weight: 600; color: #fff; }
 .stream .tier + .tier { margin-top: 8px; }
 .row { display: flex; gap: 14px; padding: 16px 24px 24px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 24px; scrollbar-width: none; }
+/* the row reaches 24px past the column so that a growing tile is not cut off; until then it shows only as wide as the snippets */
+.row { clip-path: inset(0 24px); transition: clip-path .25s ease; }
+.row:has(li:is(:hover, :focus-visible)) { clip-path: inset(0); }
 .row li { flex: none; width: 264px; min-height: 163px; display: flex; flex-direction: column; justify-content: flex-end; padding: 16px; background: #2b2e36; border-radius: 4px; scroll-snap-align: start; font-size: 20px; cursor: pointer; transition: transform .25s ease, background-color .25s, color .25s; }
 .row li + li { margin-top: 0; }
 .row b { font-weight: 600; line-height: 1.25; }
@@ -443,7 +446,7 @@ section .figures li + li { margin-top: 0; }
 
 /* Mobile games: app icons, as on a phone's home screen */
 .apps { display: flex; flex-wrap: wrap; gap: 28px 20px; }
-.apps li { width: 92px; display: flex; flex-direction: column; align-items: center; text-align: center; font-size: 14px; line-height: 1.35; }
+.apps li { width: 92px; display: flex; flex-direction: column; align-items: flex-start; font-size: 14px; line-height: 1.35; }
 section .apps li + li { margin-top: 0; }
 .apps i { width: 76px; height: 76px; display: grid; place-items: center; margin-bottom: 10px; border-radius: 18px; background: var(--ink); color: var(--bg); font-style: normal; font-weight: 600; font-size: 19px; transition: transform .25s ease; }
 .apps li:hover i { transform: scale(1.08); }
@@ -607,7 +610,7 @@ section .post li + li { margin-top: 0; }
   :is(.boxes, .posts):has(li:hover) li:not(:hover) { opacity: .25; }
 }
 .posts:has(li:focus-visible) li:not(:focus-visible, :hover) { opacity: .25; }
-@media (prefers-reduced-motion: reduce) { .spine, .edge, .row li, .apps li, .boxes li, .post li { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .spine, .edge, .row, .row li, .apps li, .boxes li, .post li { transition: none; } }
 
 /* Projects with a preview picture */
 .projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 32px 24px; }
