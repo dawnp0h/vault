@@ -1,8 +1,9 @@
-# Cassettes under Reviews. Each heading has its own shelf; cassettes stack ten high in this order from the top.
+# Cassettes under Reviews. Each heading has its own shelf; cassettes stack twelve high in this order from the top.
 # Add "pale: true" to a cassette for a white case instead of black.
 # "album" is the name shown on the front of the cassette on hover; leave it out if there is no single album.
 # To show the album cover on hover, put a square picture in assets/covers and add its name: "cover: una-mattina.jpg"
 # To paint the label on hover, put a wide picture in assets/tapes and add its name: "picture: all-too-well.webp"
+# video: the letters after "watch?v=" in the address of its YouTube video, from the artist's own channel where there is one. Clicking the cassette opens it.
 # The writing is in marker pen fonts. The Chinese one, assets/fonts/lxgw-marker-gothic.woff2, holds only the characters used below:
 # after adding a title, artist or album with new ones, make it again from LXGWMarkerGothic-Regular.ttf (Google Fonts) with pyftsubset.
 - heading: "Classical: Contemporary"
@@ -11,12 +12,14 @@
       artist: Ludovico Einaudi
       album: "Una Mattina"
       released: September 2004   # album Una Mattina
+      video: sR2W2scFS4Y
       picture: nuvole-bianche.webp
 
     - title: Flower Dance
       artist: DJ Okawari
       album: "Kaleidoscope"
       released: June 2011        # album Kaleidoscope; one store lists the song on a 2010 collection too
+      video: XxBNUSNH16o
       picture: flower-dance.webp
       pale: true
 
@@ -24,12 +27,14 @@
       artist: Yiruma
       album: "First Love"
       released: November 2001    # album First Love; some sources say December
+      video: fiBvOKmuWKg
       picture: river-flows-in-you.webp
 
     - title: Beethoven Virus
       artist: Diana Boncheva feat. BanYa
       album: "Beethoven Virus"
       released: July 2006        # her electric violin version; BanYa's original is from the game Pump It Up, December 2000
+      video: kvzCjFC8nOU
       picture: beethoven-virus.webp
       pale: true
 
@@ -38,10 +43,12 @@
     - title: "Italian Symphony: Allegro vivace"
       artist: Felix Mendelssohn
       released: May 1833         # first performance of Symphony No. 4; the linked recording is March 2018
+      video: oUdINtPpiIw
       picture: italian-symphony.webp
     - title: Dance of the Sugar Plum Fairy
       artist: Pyotr Ilyich Tchaikovsky
       released: March 1892       # first performance, in the Nutcracker Suite; the ballet followed in December 1892
+      video: zV1qLYukTH8
       picture: sugar-plum.webp
       pale: true
 
@@ -50,11 +57,13 @@
     - title: Canon in D
       artist: Johann Pachelbel
       released: c. 1680–1706     # date not known; this is the range scholars suggest. First printed in 1919
+      video: JvNQLJ1_HQ0
       picture: canon-in-d.webp
 
     - title: The Four Seasons
       artist: Antonio Vivaldi
       released: 1725             # first published in Amsterdam, in Op. 8; month not found
+      video: aryDMAP6oug
       picture: four-seasons.webp
       pale: true
 
@@ -64,12 +73,14 @@
       artist: Keith & Kristyn Getty
       album: "The North Coast Sessions"
       released: September 2018   # The North Coast Sessions EP
+      video: H7pthHAkEIg
       picture: the-lord-is-my-shepherd.webp
 
     - title: Christus Victor (Amen)
       artist: Keith & Kristyn Getty
       album: "Sing! Songs of the Bible"
       released: October 2024     # live single
+      video: 4Zj4oo2w_lo
       picture: christus-victor.webp
       pale: true
 
@@ -77,12 +88,14 @@
       artist: Laura Story & Jordan Kauflin
       album: "Sing! Songs of the Bible"
       released: January 2025     # live, from Getty Music's Sing!
+      video: qLfnDrK4eJs
       picture: psalm-27.webp
 
     - title: O Come, All You Unfaithful
       artist: Sovereign Grace Music
       album: "Heaven Has Come"
       released: October 2020
+      video: C-QHbpYjuIg
       picture: o-come-all-you-unfaithful.webp
       pale: true
 
@@ -90,6 +103,7 @@
       artist: CityAlight
       album: "Hear the Hallelujahs Roar"
       released: February 2025    # live, on Hear the Hallelujahs Roar
+      video: wRf25AoMxvY
       picture: he-will-be.webp
 
 - heading: Pop Music
@@ -98,12 +112,14 @@
       artist: Taylor Swift
       album: "Red (Taylor's Version)"
       released: November 2021
+      video: BZ-rLBkUZf4
       picture: all-too-well.webp
 
     - title: The Life of a Showgirl
       artist: Taylor Swift
       album: "The Life of a Showgirl"
       released: October 2025
+      video: OU6362Nggg0
       picture: the-life-of-a-showgirl.webp
       pale: true
 
@@ -111,12 +127,14 @@
       artist: Taylor Swift
       album: "The Life of a Showgirl"
       released: October 2025
+      video: wqgUzLHgNMI
       picture: wish-list.webp
 
     - title: Cruel Summer
       artist: Taylor Swift
       album: "Lover"
       released: August 2019      # on the album Lover
+      video: ic8j13piAhQ
       picture: cruel-summer.webp
       pale: true
 
@@ -124,12 +142,29 @@
       artist: Taylor Swift
       album: "The Life of a Showgirl: The Encore"
       released: September 2026   # on the expanded album
+      video: jfVVXYTZykw
       picture: cleveland.webp
+
+    - title: Long Live
+      artist: Taylor Swift
+      album: "Speak Now (Taylor's Version)"
+      released: July 2023        # Taylor's Version; the first recording is October 2010, on Speak Now
+      video: F5TMU6916U8
+      picture: long-live.webp
+      pale: true
+
+    - title: Look What You Made Me Do
+      artist: Taylor Swift
+      album: "reputation"
+      released: August 2017      # single; on the album reputation (November 2017)
+      video: 3tmd-ClpJxA
+      picture: look-what-you-made-me-do.webp
 
     - title: I Like Me Better
       artist: Lauv
       album: "I met you when I was 18. (the playlist)"
       released: May 2017
+      video: BcqxLCWn-CE
       picture: i-like-me-better.webp
       pale: true
 
@@ -137,12 +172,14 @@
       artist: Rosé
       album: "rosie"
       released: November 2024    # single; on the album rosie (December 2024)
+      video: pZ1NdE69VTs
       picture: number-one-girl.webp
 
     - title: I Love You, I'm Sorry
       artist: Gracie Abrams
       album: "The Secret of Us"
       released: June 2024        # album The Secret of Us
+      video: uxjhN_Donfw
       picture: i-love-you-im-sorry.webp
       pale: true
 
@@ -150,12 +187,14 @@
       artist: HUNTR/X
       album: "KPop Demon Hunters"
       released: June 2025        # from KPop Demon Hunters
+      video: yebNIHKAC4A
       picture: golden.webp
 
     - title: Free
       artist: Rumi & Jinu
       album: "KPop Demon Hunters"
       released: June 2025        # from KPop Demon Hunters
+      video: fjOeJssZX_Q
       picture: free.webp
       pale: true
 
@@ -165,6 +204,7 @@
       artist: Eric 周興哲
       album: "愛，教會我們的事"
       released: May 2016          # single; on the album 愛，教會我們的事 (August 2016)
+      video: wSBXfzgqHtE
       picture: ni-hao-bu-hao.webp
       lang: zh-Hant
 
@@ -172,6 +212,7 @@
       artist: Mayday 五月天
       album: "知足 Just My Pride"
       released: August 2005       # album 知足 Just My Pride 最真傑作選
+      video: _o0oeyCtoFA
       picture: zhi-zu.webp
       lang: zh-Hant
       pale: true
@@ -180,6 +221,7 @@
       artist: Jay Chou 周杰倫
       album: "魔杰座"
       released: September 2008    # single; on the album 魔杰座 (October 2008)
+      video: sHD_z90ZKV0
       picture: dao-xiang.webp
       lang: zh-Hant
 
@@ -187,7 +229,15 @@
       artist: Jay Chou 周杰倫
       album: "周杰倫的床邊故事"
       released: June 2016         # album 周杰倫的床邊故事
+      video: bu7nU9Mhpyo
       picture: gao-bai-qi-qiu.webp
+
+    - title: 有一个地方
+      artist: Kris Wu 吴亦凡
+      released: November 2014     # theme of the film 有一个地方只有我们知道 (February 2015)
+      video: 6Ba8G_z3eTM         # from the film's distributor; no channel of the singer's own found
+      picture: there-is-a-place.webp
+      lang: zh-Hans
       lang: zh-Hant
       pale: true
 
@@ -197,21 +247,25 @@
       artist: Original London Cast
       album: "Les Misérables (Original London Cast Recording)"
       released: 1985             # recorded Oct 28 to Nov 12, 1985, so out in Nov or Dec; exact month not found
+      video: V2NsOOkwWow   # "Do You Hear The People Sing?" from this recording
       picture: les-miserables.webp
     - title: Hamilton
       artist: Original Broadway Cast
       album: "Hamilton (Original Broadway Cast Recording)"
       released: September 2015
+      video: cuyMAneJqms   # "Alexander Hamilton", the opening number
       picture: hamilton.webp
       pale: true
     - title: Hadestown
       artist: Original Broadway Cast
       album: "Hadestown (Original Broadway Cast Recording)"
       released: July 2019
+      video: ZgsfT2w7FfM   # "Road to Hell", the opening number, from this recording
       picture: hadestown.webp
     - title: The Lion King
       artist: Original Broadway Cast
       album: "The Lion King (Original Broadway Cast Recording)"
       released: 1997             # month not found; stores list July 8, which is the day the show first opened in Minneapolis
+      video: wgSLxl1oAwA   # "Circle of Life", sung by the Australian cast, from Disney on Broadway
       picture: the-lion-king.webp
       pale: true

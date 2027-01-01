@@ -344,13 +344,20 @@ section .wanted { position: relative; padding-bottom: 32px; }
 .art .window i { width: 20px; height: 20px; border-width: 4px; }
 
 /* Picking a cassette up: it slides out and tips to show its face, and the reels turn */
-.stack li:is(:hover, :focus) { z-index: 1; }
-.stack:hover li:focus:not(:hover) { z-index: 0; }
-.stack li:is(:hover, :focus) .tape { transform: translate3d(0, 44px, 70px) rotateX(-62deg) rotateZ(-2deg); }
-.stack:hover li:focus:not(:hover) .tape { transform: none; }
-.stack li:is(:hover, :focus) .face { visibility: visible; transition-delay: 0s; }
-.stack li:is(:hover, :focus) .window i { animation: reel 3s linear infinite; }
-.stack li:focus-visible .edge { outline: 2px solid var(--link); outline-offset: 2px; }
+.stack li:is(:hover, .held, :focus, :has(:focus-visible)) { z-index: 1; }
+.stack:hover li:is(.held, :focus, :has(:focus-visible)):not(:hover) { z-index: 0; }
+.stack li:is(:hover, .held, :focus, :has(:focus-visible)) .tape { transform: translate3d(0, 44px, 70px) rotateX(-62deg) rotateZ(-2deg); }
+.stack:hover li:is(.held, :focus, :has(:focus-visible)):not(:hover) .tape { transform: none; }
+.stack li:is(:hover, .held, :focus, :has(:focus-visible)) .face { visibility: visible; transition-delay: 0s; }
+.stack li:is(:hover, .held, :focus, :has(:focus-visible)) .window i { animation: reel 3s linear infinite; }
+.stack li:is(:focus-visible, :has(:focus-visible)) .edge { outline: 2px solid var(--link); outline-offset: 2px; }
+/* A paperclip marks a cassette with a video; the link lies over the whole case. On a touch screen the first tap picks it up, and the next, on the case or its face, opens the video */
+.clip { position: absolute; z-index: 2; width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.edge .clip { top: 3px; right: 10px; }
+.edge .clip + b { padding-right: 20px; }
+.window .clip { position: static; align-self: center; width: 15px; height: 15px; }
+.play { position: absolute; inset: 0; outline: none; cursor: pointer; }
+.held .play { inset: -105px 0 -38px; }
 @keyframes reel { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .tape { transition: none; } .stack .window i { animation: none !important; } }
 

@@ -180,6 +180,15 @@
       thickness: 3.3    # wide enough for the title on three lines
       want: true
 
+    - title: Outliers
+      subtitle: The Story of Success
+      author: Malcolm Gladwell
+      year: 2008
+      height: 21.6      # Little, Brown hardcover, 2008; size estimated
+      width: 14.5
+      thickness: 2.5
+      want: true
+
 - heading: Christian Books
   want_below: true
   books:
@@ -349,6 +358,31 @@
       width: 13.3
       thickness: 1.7
       want: true
+
+    - title: The Whole Christ
+      subtitle: Legalism, Antinomianism, and Gospel Assurance
+      author: Sinclair B. Ferguson
+      short: S. B. Ferguson
+      year: 2016
+      height: 21.6      # Crossway hardcover, 2016
+      width: 14
+      thickness: 2.2
+
+    - title: Gentle and Lowly
+      subtitle: The Heart of Christ for Sinners and Sufferers
+      author: Dane Ortlund
+      year: 2020
+      height: 20.3      # Crossway hardcover, 2020
+      width: 13.3
+      thickness: 2.2
+
+    - title: The Pursuit of Holiness
+      author: Jerry Bridges
+      year: 1978
+      height: 18        # NavPress paperback, 1978; width estimated
+      width: 11
+      thickness: 2.3    # wide enough for the title on two lines
+      pale: true
 
 # Books of the Bible, in the order of the Protestant Bible: add each new one in its place.
 # They have no single author or first edition, so the part of the Bible stands in for the author and the sizes only set how they look.
