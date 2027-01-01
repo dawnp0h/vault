@@ -1,5 +1,5 @@
 // A cassette opens when it is clicked: the paper insert from its case unfolds. The painting on its front moves, which films.js does. Under it are
-// the title and artist, with the album, the date and a small YouTube logo on the right. Then come the spine and Side B with the reflections
+// the title, the artist and who sang it first, with the album, the date and a small YouTube logo on the right. Then come the spine and Side B with the reflections
 (function () {
   var box = document.getElementById('playing');
   if (!box || !box.showModal) return;
@@ -84,6 +84,7 @@
       deck.querySelectorAll('.face span, .rib span').forEach(function (e) { e.textContent = artist; });
       front.querySelector('em').textContent = album ? album.textContent : '';
       front.querySelector('time').textContent = li.querySelector('.liner span').textContent;
+      front.querySelector('small').textContent = button.dataset.singer || '';   // who sang it first
       sideB.hidden = !notes;   // no Side B until there is something to say
       sideB.lastElementChild.replaceChildren(notes ? notes.content.cloneNode(true) : '');
       if (front.querySelector('.watch')) front.querySelector('.watch').remove();

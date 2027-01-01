@@ -119,7 +119,7 @@ permalink: /personal/
 </div>
 <div class="foot" aria-hidden="true"></div>
 </div>
-<button class="play" type="button" aria-haspopup="dialog" aria-label="{{ tape.title | escape }} by {{ tape.artist | escape }}: open{% if tape.notes %}, {{ tape.notes.size }} reflection{% if tape.notes.size > 1 %}s{% endif %}{% endif %}"></button>
+<button class="play" type="button"{% if tape.singer %} data-singer="{% if tape.song %}“{{ tape.song | escape }}” o{% else %}O{% endif %}riginally sung by {{ tape.singer | escape }}"{% endif %} aria-haspopup="dialog" aria-label="{{ tape.title | escape }} by {{ tape.artist | escape }}: open{% if tape.notes %}, {{ tape.notes.size }} reflection{% if tape.notes.size > 1 %}s{% endif %}{% endif %}"></button>
 {% if tape.notes %}<template>{% for note in tape.notes %}<div><time>{% if forloop.length > 1 %}{{ forloop.index }}/{{ forloop.length }}<br>{% endif %}{{ note.date | escape }}</time><p>{{ note.text | escape }}</p></div>{% endfor %}</template>{% endif %}
 </li>
 {% endfor %}
@@ -228,7 +228,7 @@ permalink: /personal/
 <dialog id="playing" class="opener" aria-label="A song">
 <button class="shut" type="button" aria-label="Close">×</button>
 <div class="deck">
-<div class="face"><div class="painted"><img alt="" width="720" height="393"></div><p><b></b><span></span><em></em><time></time></p></div>
+<div class="face"><div class="painted"><img alt="" width="720" height="393"></div><p><b></b><span></span><small></small><em></em><time></time></p></div>
 <div class="fold rib" aria-hidden="true"><b></b><span></span></div>
 <div class="fold side-b" tabindex="-1"><h5>Side B</h5><div></div></div>
 </div>

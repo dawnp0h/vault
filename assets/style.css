@@ -473,6 +473,8 @@ section .rack li + li { margin-top: 0; }
 .face .watch { grid-area: 1 / 2; align-self: center; }
 .face b { grid-area: 1 / 1 / 2 / 3; padding-right: 48px; font-weight: 400; font-size: 25px; line-height: 1.15; text-wrap: balance; }
 .face span { grid-row: 2; font-size: 16px; line-height: 1.3; }
+.face small { grid-area: 3 / 1; font-size: 13px; line-height: 1.35; word-break: keep-all; text-wrap: balance; }
+.face small:empty { display: none; }
 .fold { box-sizing: border-box; background: #fff; transform-origin: 0 50%; animation: fold .5s cubic-bezier(.3, .7, .3, 1) backwards; }
 .rib { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 18px 0; background: #15171c; color: #fff; writing-mode: vertical-rl; font-size: 13px; white-space: nowrap; overflow: hidden; animation-delay: .35s; }
 .rib b { font-weight: 400; font-size: 15px; overflow: hidden; text-overflow: ellipsis; }

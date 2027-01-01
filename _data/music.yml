@@ -83,6 +83,7 @@
   tapes:
     - title: The Lord Is My Shepherd (Psalm 23)
       artist: Keith & Kristyn Getty
+      singer: "Keith & Kristyn Getty, with Dana Masters"
       album: "The North Coast Sessions"
       released: September 2018   # The North Coast Sessions EP
       video: H7pthHAkEIg
@@ -91,6 +92,7 @@
 
     - title: Christus Victor (Amen)
       artist: Keith & Kristyn Getty
+      singer: "Keith & Kristyn Getty"
       album: "Sing! Songs of the Bible"
       released: October 2024     # live single
       video: 4Zj4oo2w_lo
@@ -100,6 +102,7 @@
 
     - title: Psalm 27 (The Lord Is My Light)
       artist: Laura Story & Jordan Kauflin
+      singer: "Laura Story & Jordan Kauflin"
       album: "Sing! Songs of the Bible"
       released: January 2025     # live, from Getty Music's Sing!
       video: qLfnDrK4eJs
@@ -108,6 +111,7 @@
 
     - title: O Come, All You Unfaithful
       artist: Sovereign Grace Music
+      singer: "Lisa Clow"
       album: "Heaven Has Come"
       released: October 2020
       video: C-QHbpYjuIg
@@ -117,6 +121,7 @@
 
     - title: He Will Be
       artist: CityAlight
+      singer: "CityAlight"
       album: "Hear the Hallelujahs Roar"
       released: February 2025    # live, on Hear the Hallelujahs Roar
       video: wRf25AoMxvY
@@ -133,16 +138,26 @@
 
     - title: Jerusalem
       artist: CityAlight
+      singer: "CityAlight"
       album: "Yours Alone"
       released: April 2014
       video: wX4ZCHRksBA
       chorus: 212-246
       picture: jerusalem.webp
+    - title: To God Be the Glory
+      artist: Lou Fellingham
+      album: "Ultimate Collection"
+      released: September 2018   # album Ultimate Collection; words by Fanny Crosby and music by W. H. Doane, first printed in 1875. No first singer is known
+      video: -sKfhHsc7k4   # on Integrity Worship, her label
+      chorus: 50-88
+      picture: to-god-be-the-glory.webp
+      pale: true
 
 - heading: Pop Music
   tapes:
     - title: All Too Well (10 Minute Version)
       artist: Taylor Swift
+      singer: "Taylor Swift"
       album: "Red (Taylor's Version)"
       released: November 2021
       video: BZ-rLBkUZf4
@@ -151,6 +166,7 @@
 
     - title: The Life of a Showgirl
       artist: Taylor Swift
+      singer: "Taylor Swift and Sabrina Carpenter"
       album: "The Life of a Showgirl"
       released: October 2025
       video: OU6362Nggg0
@@ -160,6 +176,7 @@
 
     - title: "Wi$h Li$t"
       artist: Taylor Swift
+      singer: "Taylor Swift"
       album: "The Life of a Showgirl"
       released: October 2025
       video: wqgUzLHgNMI
@@ -168,6 +185,7 @@
 
     - title: Cruel Summer
       artist: Taylor Swift
+      singer: "Taylor Swift"
       album: "Lover"
       released: August 2019      # on the album Lover
       video: ic8j13piAhQ
@@ -177,6 +195,7 @@
 
     - title: "Cleveland!"
       artist: Taylor Swift
+      singer: "Taylor Swift"
       album: "The Life of a Showgirl: The Encore"
       released: September 2026   # on the expanded album
       video: jfVVXYTZykw
@@ -185,6 +204,7 @@
 
     - title: Long Live
       artist: Taylor Swift
+      singer: "Taylor Swift"
       album: "Speak Now (Taylor's Version)"
       released: July 2023        # Taylor's Version; the first recording is October 2010, on Speak Now
       video: F5TMU6916U8
@@ -194,6 +214,7 @@
 
     - title: Look What You Made Me Do
       artist: Taylor Swift
+      singer: "Taylor Swift"
       album: "reputation"
       released: August 2017      # single; on the album reputation (November 2017)
       video: 3tmd-ClpJxA
@@ -202,6 +223,7 @@
 
     - title: I Like Me Better
       artist: Lauv
+      singer: "Lauv"
       album: "I met you when I was 18. (the playlist)"
       released: May 2017
       video: BcqxLCWn-CE
@@ -211,6 +233,7 @@
 
     - title: number one girl
       artist: Rosé
+      singer: "Rosé"
       album: "rosie"
       released: November 2024    # single; on the album rosie (December 2024)
       video: pZ1NdE69VTs
@@ -219,6 +242,7 @@
 
     - title: I Love You, I'm Sorry
       artist: Gracie Abrams
+      singer: "Gracie Abrams"
       album: "The Secret of Us"
       released: June 2024        # album The Secret of Us
       video: uxjhN_Donfw
@@ -228,6 +252,7 @@
 
     - title: Golden
       artist: HUNTR/X
+      singer: "EJAE, Audrey Nuna and Rei Ami"
       album: "KPop Demon Hunters"
       released: June 2025        # from KPop Demon Hunters
       video: yebNIHKAC4A
@@ -236,6 +261,7 @@
 
     - title: Free
       artist: Rumi & Jinu
+      singer: "EJAE and Andrew Choi"
       album: "KPop Demon Hunters"
       released: June 2025        # from KPop Demon Hunters
       video: fjOeJssZX_Q
@@ -245,6 +271,7 @@
 
     - title: Perfect
       artist: Ed Sheeran
+      singer: "Ed Sheeran"
       album: "÷"
       released: March 2017       # on the album ÷; the single is September 2017
       video: 2Vv-BfVoq4g
@@ -255,6 +282,7 @@
   tapes:
     - title: 你，好不好？
       artist: Eric 周興哲
+      singer: "Eric 周興哲"
       album: "愛，教會我們的事"
       released: May 2016          # single; on the album 愛，教會我們的事 (August 2016)
       video: wSBXfzgqHtE
@@ -264,6 +292,7 @@
 
     - title: 知足
       artist: Mayday 五月天
+      singer: "Mayday 五月天"
       album: "知足 Just My Pride"
       released: August 2005       # album 知足 Just My Pride 最真傑作選
       video: _o0oeyCtoFA
@@ -274,6 +303,7 @@
 
     - title: 稻香
       artist: Jay Chou 周杰倫
+      singer: "Jay Chou 周杰倫"
       album: "魔杰座"
       released: September 2008    # single; on the album 魔杰座 (October 2008)
       video: sHD_z90ZKV0
@@ -283,6 +313,7 @@
 
     - title: 告白氣球
       artist: Jay Chou 周杰倫
+      singer: "Jay Chou 周杰倫"
       album: "周杰倫的床邊故事"
       released: June 2016         # album 周杰倫的床邊故事
       video: bu7nU9Mhpyo
@@ -293,6 +324,7 @@
 
     - title: 有一个地方
       artist: Kris Wu 吴亦凡
+      singer: "Kris Wu 吴亦凡"
       released: November 2014     # theme of the film 有一个地方只有我们知道 (February 2015)
       video: 6Ba8G_z3eTM         # from the film's distributor; no channel of the singer's own found
       chorus: 102-135
@@ -301,6 +333,7 @@
 
     - title: 小幸運
       artist: Hebe Tien 田馥甄
+      singer: "Hebe Tien 田馥甄"
       album: "我的少女時代 電影原聲帶"
       released: July 2015         # theme of the film 我的少女時代 (Our Times)
       video: YD9r_tTtlaA
@@ -311,6 +344,7 @@
 
     - title: 那些年
       artist: Hu Xia 胡夏
+      singer: "Hu Xia 胡夏"
       album: "那些年，我們一起追的女孩 電影原聲帶"
       released: July 2011         # theme of the film 那些年，我們一起追的女孩 (You Are the Apple of My Eye, August 2011)
       video: KqjgLbKZ1h0
@@ -320,6 +354,7 @@
 
     - title: 酒矸倘賣無
       artist: Su Rui 蘇芮
+      singer: "Su Rui 蘇芮"
       album: "蘇芮"
       released: June 1983         # her first album; the song is from the film 搭錯車 (Papa, Can You Hear Me Sing), and is not on the first Taiwan pressing
       video: 2oZIEr1ghbE
@@ -330,6 +365,7 @@
 
     - title: 海闊天空
       artist: Beyond
+      singer: "Beyond"
       album: "樂與怒"
       released: May 1993          # sung in Cantonese
       video: qu_FSptjRic          # from Rock Records
@@ -341,6 +377,8 @@
   tapes:
     - title: Les Misérables
       artist: Original London Cast
+      singer: "Michel Sardou, in French (1980)"
+      song: "Do You Hear the People Sing?"
       album: "Les Misérables (Original London Cast Recording)"
       released: 1985             # recorded Oct 28 to Nov 12, 1985, so out in Nov or Dec; exact month not found
       video: V2NsOOkwWow   # "Do You Hear The People Sing?" from this recording
@@ -348,6 +386,8 @@
       picture: les-miserables.webp
     - title: Hamilton
       artist: Original Broadway Cast
+      singer: "Lin-Manuel Miranda (2009)"
+      song: "Alexander Hamilton"
       album: "Hamilton (Original Broadway Cast Recording)"
       released: September 2015
       video: cuyMAneJqms   # "Alexander Hamilton", the opening number
@@ -356,6 +396,8 @@
       pale: true
     - title: Hadestown
       artist: Original Broadway Cast
+      singer: "Chris Sullivan (2016)"
+      song: "Road to Hell"
       album: "Hadestown (Original Broadway Cast Recording)"
       released: July 2019
       video: ZgsfT2w7FfM   # "Road to Hell", the opening number, from this recording
@@ -363,6 +405,8 @@
       picture: hadestown.webp
     - title: The Lion King
       artist: Original Broadway Cast
+      singer: "Carmen Twillie and Lebo M (1994)"
+      song: "Circle of Life"
       album: "The Lion King (Original Broadway Cast Recording)"
       released: 1997             # month not found; stores list July 8, which is the day the show first opened in Minneapolis
       video: wgSLxl1oAwA   # "Circle of Life", sung by the Australian cast, from Disney on Broadway
