@@ -106,10 +106,12 @@ section:focus { outline: none; }
 .map svg { display: block; width: 100%; height: auto; stroke-linejoin: round; }
 .map .land { fill: var(--land); stroke: var(--bg); stroke-width: 1.5; }
 .map .own { fill: var(--ink); }
-/* the names, each at the end of a curved line that draws itself */
-.note path { fill: none; stroke: #6d727d; stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 1 1.1; animation: pen .7s .5s ease-out backwards; }
-.note circle { fill: #6d727d; stroke: #fff; stroke-width: 2; }
-.note text { font-size: 23px; font-weight: 500; fill: #4b505b; }
+/* the names: a line draws itself out of each dot, and the name appears once the line has reached it */
+.note { --at: calc(.35s + var(--i) * .3s); }
+.note path { fill: none; stroke: #6d727d; stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 1 1.1; animation: pen .6s calc(var(--at) + .2s) ease-out backwards; }
+.note circle { fill: #6d727d; stroke: #fff; stroke-width: 3; transform-box: fill-box; transform-origin: 50% 50%; animation: node .25s var(--at) ease-out backwards; }
+.note text { font-size: 23px; font-weight: 500; fill: #4b505b; animation: fade .35s calc(var(--at) + .8s) ease-out backwards; }
+@keyframes node { from { transform: scale(0); } }
 .note:is(.own, .pin) path { stroke: #15171c; }
 .note.own circle { fill: #15171c; }
 .note:is(.own, .pin) text { font-weight: 700; fill: #15171c; }
@@ -117,7 +119,7 @@ section:focus { outline: none; }
 /* only the red blinks: the white under it stays solid, so the map never shows through */
 .dot::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #e3222d; animation: blink 1.2s ease-in-out infinite; }
 @keyframes blink { 50% { opacity: .1; } }
-@media (prefers-reduced-motion: reduce) { .dot::before, .note path { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .dot::before, .note :is(path, circle, text) { animation: none; } }
 
 #snippets li { max-width: 34em; }
 #snippets li p { font-size: 15px; }
