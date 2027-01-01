@@ -1,5 +1,6 @@
-# Notable figures, each drawn with one unbroken line. The words show when the cursor is on a drawing.
-# drawing: a file in _includes/figures (without .html), holding a single path.
+# Notable figures, each sketched in one unbroken line, gone over three times. The words show when the cursor is on a drawing.
+# drawing: a file in _includes/figures (without .html), holding the three passes.
+# data-eyes and data-mouth in that file say where the face blinks and smiles: x, y, half the width and half the height of each.
 - name: Taylor Swift
   years: 1989–present
   known: Writing songs that tell stories, and the record-breaking Eras Tour

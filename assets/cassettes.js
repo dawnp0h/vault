@@ -2,7 +2,7 @@
 (function () {
   var touch = false;
   function drop(except) {
-    document.querySelectorAll('.stack .held').forEach(function (li) { if (li !== except) li.classList.remove('held'); });
+    document.querySelectorAll('.rack .held').forEach(function (li) { if (li !== except) li.classList.remove('held'); });
   }
   document.addEventListener('pointerdown', function (e) { touch = e.pointerType === 'touch'; }, true);
   document.addEventListener('click', function (e) {

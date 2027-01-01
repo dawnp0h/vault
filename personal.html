@@ -58,35 +58,6 @@ permalink: /personal/
 </ul>
 </section>
 {% endif %}
-{% if site.data.music.size > 0 %}
-<section id="music" class="review">
-<h2>Reviews <small>Music</small></h2>
-<div>
-<div class="music" data-rows="1">
-{% for group in site.data.music %}
-<div class="genre">
-<h4>{{ group.heading | escape }}</h4>
-<div class="tapes">
-{% for tape in group.tapes %}
-{% assign place = forloop.index0 | modulo: 12 %}
-{% if place == 0 %}<ul class="stack">{% endif %}
-<li{% unless tape.video %} tabindex="0"{% endunless %}>
-<div class="tape{% if tape.pale %} pale{% endif %}"{% if tape.lang %} lang="{{ tape.lang }}"{% endif %}>
-<div class="edge">{% if tape.video %}<svg class="clip" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 11.1l-9.2 9.200a6 6 0 0 1-8.500-8.500l9.200-9.200a4 4 0 0 1 5.700 5.700l-9.200 9.200a2 2 0 0 1-2.800-2.800l8.500-8.500"/></svg>{% endif %}<b>{{ tape.title | escape }}</b><span class="by"><span>{{ tape.artist | escape }}</span><span>{{ tape.released | escape }}</span></span></div>
-<div class="face{% if tape.cover %} art{% endif %}" aria-hidden="true">{% if tape.cover %}<img src="{{ tape.cover | prepend: '/assets/covers/' | relative_url }}" alt="">{% endif %}<div class="label{% if tape.picture %} oil{% endif %}">{% if tape.picture %}<img src="{{ tape.picture | prepend: '/assets/tapes/' | relative_url }}" alt="">{% endif %}<b>{{ tape.title | escape }}</b><div class="window"><i></i>{% if tape.video %}<svg class="clip" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 11.1l-9.2 9.200a6 6 0 0 1-8.500-8.500l9.200-9.200a4 4 0 0 1 5.700 5.700l-9.200 9.200a2 2 0 0 1-2.800-2.800l8.500-8.500"/></svg>{% endif %}<i></i></div>{% if tape.album %}<span class="album">Album: <em>{{ tape.album | escape }}</em></span>{% endif %}<span>{{ tape.artist | escape }}, {{ tape.released | escape }}</span></div></div>
-</div>
-{% if tape.video %}<a class="play" href="https://www.youtube.com/watch?v={{ tape.video }}" target="_blank" rel="noopener" aria-label="{{ tape.title | escape }} by {{ tape.artist | escape }}: watch on YouTube"></a>{% endif %}
-</li>
-{% if place == 11 or forloop.last %}</ul>{% endif %}
-{% endfor %}
-</div>
-</div>
-{% endfor %}
-</div>
-</div>
-</section>
-{% endif %}
-
 {% if site.data.books.size > 0 %}
 <section id="books" class="review">
 <h2>Reviews <small>Books</small></h2>
@@ -104,9 +75,9 @@ permalink: /personal/
 {% if shelf.want_below and book.want and forloop.index0 == read.size and read.size > 0 %}</ul>
 <ul class="shelf wanted below">
 {% endif %}<li tabindex="0"{% if book.want or book.notes %} class="{% if book.want %}want{% endif %}{% if book.want and book.notes %} {% endif %}{% if book.notes %}noted{% endif %}"{% endif %} style="--h:{{ book.height }};--w:{{ book.width }};--t:{{ book.thickness }}">
-<div class="book{% if book.pale %} pale{% endif %}">
+<div class="book{% if book.pale %} pale{% endif %}{% if book.height < 15 %} pocket{% endif %}">
 <div class="spine" aria-hidden="true">{% if book.notes %}<i class="ribbon">{{ book.notes.size }}</i>{% endif %}<b>{{ book.title | escape }}</b><span>{{ book.short | default: book.author | escape }}</span>{% if book.year %}<span class="year">{{ book.year }}</span>{% endif %}</div>
-<div class="cover"><b>{{ book.title | escape }}{% if book.subtitle %}<small>{{ book.subtitle | escape }}</small>{% endif %}</b><span>{{ book.author | escape }}{% if book.year %}<br>{{ book.year }}{% endif %}</span></div>
+<div class="cover"><b>{{ book.title | escape }}{% if book.subtitle %}<small>{{ book.subtitle | escape }}</small>{% endif %}</b>{% if book.drawing %}{% include books/{{ book.drawing }}.html %}{% endif %}<span>{{ book.author | escape }}{% if book.year %}<br>{{ book.year }}{% endif %}</span></div>
 <div class="pages"></div>
 </div>
 {% if book.notes %}<template>{% for note in book.notes %}<div><time>{{ note.date | escape }}</time><p>{{ note.text | escape }}</p></div>{% endfor %}</template>
@@ -120,15 +91,28 @@ permalink: /personal/
 </section>
 {% endif %}
 
-{% if site.data.games.size > 0 %}
-<section id="mobile-games" class="review">
-<h2>Reviews <small>Mobile Games</small></h2>
+{% if site.data.music.size > 0 %}
+<section id="music" class="review">
+<h2>Reviews <small>Music</small></h2>
 <div>
-<ul class="apps" data-rows="1">
-{% for game in site.data.games %}
-<li><i aria-hidden="true">{{ game.icon | escape }}</i><b>{{ game.title | escape }}</b></li>
+<div class="music">
+{% for group in site.data.music %}
+<div class="genre{% if group.tapes.size < 3 %} short{% endif %}">
+<h4>{{ group.heading | escape }}</h4>
+<ul class="rack">
+{% for tape in group.tapes %}
+<li{% unless tape.video %} tabindex="0"{% endunless %}>
+<div class="tape{% if tape.pale %} pale{% endif %}"{% if tape.lang %} lang="{{ tape.lang }}"{% endif %}>
+<div class="label">{% if tape.picture %}<img src="{{ tape.picture | prepend: '/assets/tapes/' | relative_url }}" alt="" width="720" height="393" loading="lazy">{% endif %}<div class="window" aria-hidden="true"><i></i>{% if tape.video %}<svg class="clip" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 11.1l-9.2 9.200a6 6 0 0 1-8.500-8.500l9.200-9.200a4 4 0 0 1 5.700 5.700l-9.200 9.200a2 2 0 0 1-2.800-2.800l8.500-8.500"/></svg>{% endif %}<i></i></div><div class="liner">{% if tape.album %}<em>{{ tape.album | escape }}</em>{% endif %}<span>{{ tape.released | escape }}</span></div></div>
+<div class="edge"><b>{{ tape.title | escape }}</b><span>{{ tape.artist | escape }}</span></div>
+</div>
+{% if tape.video %}<a class="play" href="https://www.youtube.com/watch?v={{ tape.video }}" target="_blank" rel="noopener" aria-label="{{ tape.title | escape }} by {{ tape.artist | escape }}: watch on YouTube"></a>{% endif %}
+</li>
 {% endfor %}
 </ul>
+</div>
+{% endfor %}
+</div>
 </div>
 </section>
 {% endif %}
@@ -140,6 +124,19 @@ permalink: /personal/
 <ul class="boxes" data-rows="1">
 {% for game in site.data.boardgames %}
 <li tabindex="0" class="{% if game.pale %}pale{% endif %}{% if game.notes %} noted{% endif %}">{% if game.notes %}<i class="peep" aria-hidden="true">{{ game.notes.size }}</i>{% endif %}<div class="lid">{% if game.drawing %}{% include boxes/{{ game.drawing }}.html %}{% endif %}<b>{{ game.title | escape }}{% if game.subtitle %} <small>{{ game.subtitle | escape }}</small>{% endif %}</b></div>{% if game.notes %}<template>{% if game.kind %}<small>{{ game.kind | escape }}</small>{% endif %}{% for note in game.notes %}<div><time>{{ note.date | escape }}</time><p>{{ note.text | escape }}</p></div>{% endfor %}</template>{% endif %}</li>
+{% endfor %}
+</ul>
+</div>
+</section>
+{% endif %}
+
+{% if site.data.games.size > 0 %}
+<section id="mobile-games" class="review">
+<h2>Reviews <small>Mobile Games</small></h2>
+<div>
+<ul class="tablets" data-rows="1" data-least="2">
+{% for game in site.data.games %}
+<li tabindex="0"><div class="tablet"><div class="screen"><img src="{{ '/assets/games/' | append: game.picture | relative_url }}?v={{ site.time | date: '%s' }}" alt="" width="960" height="720" loading="lazy">{% include controls/{{ game.controls }}.html %}</div></div><b>{{ game.title | escape }}{% if game.from %} <small>{{ game.from | escape }}</small>{% endif %}</b></li>
 {% endfor %}
 </ul>
 </div>

@@ -4,6 +4,7 @@
 # subtitle: optional, shown only on the cover.
 # short: optional, a shorter author line for the spine.
 # want: true marks a book you want to read. It moves to the right end of its shelf, in grey. Remove the line once read.
+# drawing: the one-line drawing on the cover, a file in _includes/books. It draws itself when the book is picked up.
 # notes: optional, a list of reflections, newest first, each with a date and text. The book gets a ribbon with their number,
 # and opens to them when it is clicked.
 # pale: true gives a white book instead of a black one.
@@ -12,6 +13,7 @@
 - heading: Non-Fiction
   books:
     - title: Quotations from Chairman Mao Tse‑tung   # with a hyphen that does not break over two lines
+      drawing: quotations-from-chairman-mao-tse-tung
       author: Mao Tse‑tung
       short: Mao
       year: 1964        # first edition, in Chinese; in English in 1966
@@ -21,6 +23,7 @@
       want: true
 
     - title: The Immortal Life of Henrietta Lacks
+      drawing: the-immortal-life-of-henrietta-lacks
       author: Rebecca Skloot
       year: 2010
       height: 25        # Crown hardcover, 2010
@@ -28,6 +31,7 @@
       thickness: 3
 
     - title: Reimagining Global Health
+      drawing: reimagining-global-health
       subtitle: An Introduction
       author: Paul Farmer, Jim Yong Kim, Arthur Kleinman & Matthew Basilico
       short: Paul Farmer et al.
@@ -38,6 +42,7 @@
       pale: true
 
     - title: Crying in H Mart
+      drawing: crying-in-h-mart
       subtitle: A Memoir
       author: Michelle Zauner
       year: 2021
@@ -46,6 +51,7 @@
       thickness: 2.5
 
     - title: Our Bodies, Ourselves
+      drawing: our-bodies-ourselves
       author: Boston Women's Health Book Collective
       year: 1973        # first edition under this title in book form; began in 1970 as the booklet Women and Their Bodies
       height: 28        # Simon and Schuster, 1973
@@ -54,6 +60,7 @@
       want: true
 
     - title: Minor Feelings
+      drawing: minor-feelings
       subtitle: An Asian American Reckoning
       author: Cathy Park Hong
       year: 2020
@@ -63,6 +70,7 @@
       want: true
 
     - title: When Breath Becomes Air
+      drawing: when-breath-becomes-air
       author: Paul Kalanithi
       year: 2016
       height: 19        # Random House hardcover, 2016
@@ -71,6 +79,7 @@
       pale: true
 
     - title: One Man's View of the World
+      drawing: one-mans-view-of-the-world
       author: Lee Kuan Yew
       year: 2013
       height: 24        # Straits Times Press hardcover, 2013; width estimated
@@ -79,6 +88,7 @@
       want: true
 
     - title: From Third World to First
+      drawing: from-third-world-to-first
       subtitle: "The Singapore Story: 1965-2000"
       author: Lee Kuan Yew
       year: 2000
@@ -88,6 +98,7 @@
       want: true
 
     - title: The Singapore Story
+      drawing: the-singapore-story
       subtitle: Memoirs of Lee Kuan Yew
       author: Lee Kuan Yew
       year: 1998
@@ -99,6 +110,7 @@
 - heading: Self-Help
   books:
     - title: Man's Search for Meaning
+      drawing: mans-search-for-meaning
       author: Viktor Frankl
       year: 1946        # first published in German, Vienna; first in English in 1959
       height: 21        # first English edition, Beacon Press, 1959 (8 in); no height found for the 1946 one
@@ -106,6 +118,7 @@
       thickness: 2.2
 
     - title: Escape from Freedom
+      drawing: escape-from-freedom
       author: Erich Fromm
       year: 1941
       height: 21        # Farrar & Rinehart hardcover, 1941; size estimated
@@ -113,6 +126,7 @@
       thickness: 2.6
 
     - title: The Art of Loving
+      drawing: the-art-of-loving
       author: Erich Fromm
       year: 1956
       height: 20        # Harper & Brothers hardcover, 1956
@@ -121,6 +135,7 @@
       pale: true
 
     - title: How to Know a Person
+      drawing: how-to-know-a-person
       author: David Brooks
       year: 2023
       height: 25        # Random House hardcover, 2023
@@ -129,6 +144,7 @@
       pale: true
 
     - title: The Road Less Traveled
+      drawing: the-road-less-traveled
       author: M. Scott Peck
       year: 1978
       height: 21        # Simon and Schuster, 1978
@@ -136,6 +152,7 @@
       thickness: 2.5
 
     - title: Quiet
+      drawing: quiet
       author: Susan Cain
       year: 2012
       height: 25        # Crown hardcover, 2012
@@ -146,6 +163,7 @@
           text: "Book recommended by RR. Very relatable, and I have never felt so heard as a person who prefers observing to expressing my opinions aloud."
 
     - title: Ikigai
+      drawing: ikigai
       author: Héctor García & Francesc Miralles
       short: García & Miralles
       year: 2016        # first published in Spanish, Barcelona; in English in 2017
@@ -155,6 +173,7 @@
       want: true
 
     - title: The 7 Habits of Highly Effective People
+      drawing: the-7-habits-of-highly-effective-people
       subtitle: Restoring the Character Ethic
       author: Stephen R. Covey
       year: 1989
@@ -164,6 +183,7 @@
       want: true
 
     - title: Atomic Habits
+      drawing: atomic-habits
       subtitle: An Easy & Proven Way to Build Good Habits & Break Bad Ones
       author: James Clear
       year: 2018
@@ -173,6 +193,7 @@
       want: true
 
     - title: I Want to Die but I Want to Eat Tteokbokki
+      drawing: i-want-to-die-but-i-want-to-eat-tteokbokki
       author: Baek Sehee
       year: 2018        # first published in Korean; in English in 2022
       height: 18.8      # Heun, 2018
@@ -181,6 +202,7 @@
       want: true
 
     - title: Outliers
+      drawing: outliers
       subtitle: The Story of Success
       author: Malcolm Gladwell
       year: 2008
@@ -192,6 +214,7 @@
   want_below: true
   books:
     - title: The Meaning of Marriage
+      drawing: the-meaning-of-marriage
       author: Timothy Keller
       year: 2011
       height: 24        # Dutton hardcover, 2011
@@ -200,6 +223,7 @@
       pale: true
 
     - title: The Discipline of Grace
+      drawing: the-discipline-of-grace
       author: Jerry Bridges
       year: 1994
       height: 21        # NavPress, 1994
@@ -210,6 +234,7 @@
           text: "Ps BK lent me this book. It served as a great reminder to me, in learning to preach the gospel to myself every day."
 
     - title: The Screwtape Letters
+      drawing: the-screwtape-letters
       author: C. S. Lewis
       year: 1942
       height: 20        # from the 160-page 1945 Saunders printing; 1942 Geoffrey Bles height not found
@@ -218,6 +243,7 @@
       pale: true
 
     - title: A Grief Observed
+      drawing: a-grief-observed
       author: C. S. Lewis
       year: 1961        # first published under the pen name N. W. Clerk
       height: 20.5      # Faber and Faber, 1961
@@ -228,6 +254,7 @@
           text: "I was going through bereavement, as my uncle passed away suddenly from an unknown cause a month into my arrival in Boston (August 2024). This book helped, strangely, like companionship, to know my thoughts about God were valid, as I was contemplating the loud absence of the loss my family was going through back home."
 
     - title: The Cost of Discipleship
+      drawing: the-cost-of-discipleship
       author: Dietrich Bonhoeffer
       year: 1937        # first published in German as Nachfolge
       height: 21.5      # estimated
@@ -235,6 +262,7 @@
       thickness: 2.4
 
     - title: Life Together
+      drawing: life-together
       author: Dietrich Bonhoeffer
       year: 1939        # first published in German as Gemeinsames Leben
       height: 20.2      # estimated
@@ -243,6 +271,7 @@
       pale: true
 
     - title: Hit Hard
+      drawing: hit-hard
       author: Pat & Tammy McLeod
       year: 2019
       height: 20.9      # Tyndale paperback, 2019
@@ -251,6 +280,7 @@
       pale: true
 
     - title: Pressed but Not Crushed
+      drawing: pressed-but-not-crushed
       subtitle: Encouragement for Christian Junior Doctors
       author: Hao Yi Tan, Nigel Fong & Soo-Inn Tan
       short: Tan, Fong & Tan
@@ -261,6 +291,7 @@
       pale: true
 
     - title: The Prodigal God
+      drawing: the-prodigal-god
       author: Timothy Keller
       year: 2008
       height: 20        # Dutton hardcover, 2008
@@ -268,6 +299,7 @@
       thickness: 1.9
 
     - title: The Pilgrim's Progress
+      drawing: the-pilgrims-progress
       author: John Bunyan
       year: 1678
       height: 16        # from the 1878 facsimile of the first edition
@@ -275,6 +307,7 @@
       thickness: 2.2
 
     - title: Spirituality and Religion Within the Culture of Medicine
+      drawing: spirituality-and-religion-within-the-culture-of-medicine
       subtitle: From Evidence to Practice
       author: Michael Balboni & John Peteet
       year: 2017
@@ -286,6 +319,7 @@
           text: "A reflection on what it looks like to be a Christian in the different aspects of medicine. What great pleasure to know that my pastor (Ps MB) wrote this book!"
 
     - title: My Story
+      drawing: my-story
       subtitle: A Spiritual and Intellectual Autobiography
       author: John C. Lennox
       year: 2026
@@ -295,6 +329,7 @@
       want: true
 
     - title: Walking with God through Pain and Suffering
+      drawing: walking-with-god-through-pain-and-suffering
       author: Timothy Keller
       year: 2013
       height: 23.6      # Dutton hardcover, 2013
@@ -303,6 +338,7 @@
       want: true
 
     - title: 40 Questions About Suffering and Evil
+      drawing: 40-questions-about-suffering-and-evil
       author: Greg Welty
       year: 2024
       height: 22.9      # Kregel Academic paperback, 2024
@@ -311,6 +347,7 @@
       want: true
 
     - title: A Praying Life
+      drawing: a-praying-life
       subtitle: Connecting with God in a Distracting World
       author: Paul E. Miller
       year: 2009
@@ -320,6 +357,7 @@
       want: true
 
     - title: Why Is There Evil in the World (And So Much of It)?
+      drawing: why-is-there-evil-in-the-world-and-so-much-of-it
       author: Greg Welty
       year: 2018
       height: 21.6      # Christian Focus paperback, 2018; size estimated
@@ -328,6 +366,7 @@
       want: true
 
     - title: Mirror to the Church
+      drawing: mirror-to-the-church
       subtitle: Resurrecting Faith after Genocide in Rwanda
       author: Emmanuel Katongole with Jonathan Wilson-Hartgrove
       short: Emmanuel Katongole
@@ -338,6 +377,7 @@
       want: true
 
     - title: The Dawn of Redeeming Grace
+      drawing: the-dawn-of-redeeming-grace
       subtitle: Daily Devotions for Advent
       author: Sinclair B. Ferguson
       short: S. B. Ferguson
@@ -350,6 +390,7 @@
           text: "Christ is born! There are so many details in this book that are missed amidst the choirs and carols, Christmas tree ornaments, ice skating rinks, Santa Clauses, and gift wrapping. It follows the book of Matthew in uncovering details on the birth of our Saviour."
 
     - title: A Grace Disguised
+      drawing: a-grace-disguised
       subtitle: How the Soul Grows Through Loss
       author: Jerry Sittser
       year: 1996
@@ -359,6 +400,7 @@
       want: true
 
     - title: The Whole Christ
+      drawing: the-whole-christ
       subtitle: Legalism, Antinomianism, and Gospel Assurance
       author: Sinclair B. Ferguson
       short: S. B. Ferguson
@@ -369,6 +411,7 @@
       want: true
 
     - title: Gentle and Lowly
+      drawing: gentle-and-lowly
       subtitle: The Heart of Christ for Sinners and Sufferers
       author: Dane Ortlund
       year: 2020
@@ -378,6 +421,7 @@
       want: true
 
     - title: The Pursuit of Holiness
+      drawing: the-pursuit-of-holiness
       author: Jerry Bridges
       year: 1978
       height: 18        # NavPress paperback, 1978; width estimated
@@ -391,46 +435,61 @@
   in_order: true
   books:
     - title: Genesis
+      drawing: genesis
       author: Old Testament
       height: 21
       width: 14
       thickness: 2.2
 
     - title: Ruth
+      drawing: ruth
       author: Old Testament
       height: 21
       width: 14
       thickness: 2
       pale: true
 
+    - title: Esther
+      drawing: esther
+      author: Old Testament
+      height: 21
+      width: 14
+      thickness: 2
+
     - title: Psalms
+      drawing: psalms
       author: Old Testament
       height: 21
       width: 14
       thickness: 2.6
+      pale: true
 
     - title: Hosea
+      drawing: hosea
+      author: Old Testament
+      height: 21
+      width: 14
+      thickness: 2
+
+    - title: Micah
+      drawing: micah
       author: Old Testament
       height: 21
       width: 14
       thickness: 2
       pale: true
 
-    - title: Micah
-      author: Old Testament
-      height: 21
-      width: 14
-      thickness: 2
-
     - title: Mark
+      drawing: mark
       author: New Testament
       height: 21
       width: 14
       thickness: 2.1
-      pale: true
 
     - title: Philippians
+      drawing: philippians
       author: New Testament
       height: 21
       width: 14
       thickness: 2
+      pale: true

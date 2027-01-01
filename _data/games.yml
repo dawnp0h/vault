@@ -1,5 +1,26 @@
-# Mobile games under Reviews, shown as app icons. icon: the short text on the icon, up to about 5 letters.
+# Mobile games under Reviews, shown as tablets.
+# picture: the painting on the screen, a 4 by 3 picture in assets/games.
+# controls: the buttons over it, a file in _includes/controls: shooter or arena.
+# from: optional, a smaller line under the title, for a character and the game they are from.
 - title: PUBG Mobile
-  icon: PUBG
+  picture: pubg.webp
+  controls: shooter
+
 - title: "Mobile Legends: Bang Bang"
-  icon: MLBB
+  picture: mlbb.webp
+  controls: arena
+
+- title: Lunox
+  from: "Mobile Legends: Bang Bang"
+  picture: lunox.webp
+  controls: arena
+
+- title: Irithel, Nightarrow
+  from: "Mobile Legends: Bang Bang"
+  picture: irithel.webp
+  controls: arena
+
+- title: Nana
+  from: "Mobile Legends: Bang Bang"
+  picture: nana.webp
+  controls: arena

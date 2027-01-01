@@ -1,8 +1,7 @@
-# Cassettes under Reviews. Each heading has its own shelf; cassettes stack twelve high in this order from the top.
+# Cassettes under Reviews. Each heading is one row that scrolls sideways, in this order.
 # Add "pale: true" to a cassette for a white case instead of black.
-# "album" is the name shown on the front of the cassette on hover; leave it out if there is no single album.
-# To show the album cover on hover, put a square picture in assets/covers and add its name: "cover: una-mattina.jpg"
-# To paint the label on hover, put a wide picture in assets/tapes and add its name: "picture: all-too-well.webp"
+# "album" is the name shown on the label on hover; leave it out if there is no single album.
+# To paint the label, put a wide picture in assets/tapes and add its name: "picture: all-too-well.webp"
 # video: the letters after "watch?v=" in the address of its YouTube video, from the artist's own channel where there is one. Clicking the cassette opens it.
 # The writing is in marker pen fonts. The Chinese one, assets/fonts/lxgw-marker-gothic.woff2, holds only the characters used below:
 # after adding a title, artist or album with new ones, make it again from LXGWMarkerGothic-Regular.ttf (Google Fonts) with pyftsubset.
@@ -212,6 +211,13 @@
       picture: free.webp
       pale: true
 
+    - title: Perfect
+      artist: Ed Sheeran
+      album: "÷"
+      released: March 2017       # on the album ÷; the single is September 2017
+      video: 2Vv-BfVoq4g
+      picture: perfect.webp
+
 - heading: Mandopop
   tapes:
     - title: 你，好不好？
@@ -245,6 +251,8 @@
       released: June 2016         # album 周杰倫的床邊故事
       video: bu7nU9Mhpyo
       picture: gao-bai-qi-qiu.webp
+      lang: zh-Hant
+      pale: true
 
     - title: 有一个地方
       artist: Kris Wu 吴亦凡
@@ -252,8 +260,6 @@
       video: 6Ba8G_z3eTM         # from the film's distributor; no channel of the singer's own found
       picture: there-is-a-place.webp
       lang: zh-Hans
-      lang: zh-Hant
-      pale: true
 
 - heading: Theatre
   tapes:
