@@ -27,6 +27,17 @@
       tools: Claude (Anthropic)
     - label: Applications
       tools: Website development, design iteration, image creation
+- title: Creative Thinking
+  groups:
+    - label: Selected work
+      stacked: true
+      links:
+        - text: This website
+          url: /
+        - text: "PGSSC Internal Bulletin, 2024/25"
+        - text: Screen to Treat website
+          url: https://dawnp0h.github.io/screen2treat/
+        - text: App, using Canva      # its name and a link can go here
 - title: Geospatial Analysis
   groups:
     - label: Software

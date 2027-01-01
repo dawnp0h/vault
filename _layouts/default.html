@@ -12,10 +12,11 @@
 <body>
 <header>
 <a class="name" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
-{% unless page.landing %}<nav>
-<a href="{{ '/professional/' | relative_url }}"{% if page.url == '/professional/' %} aria-current="page"{% endif %}>Professional</a>
-<a href="{{ '/personal/' | relative_url }}"{% if page.url == '/personal/' %} aria-current="page"{% endif %}>Personal</a>
-</nav>{% endunless %}
+<nav>
+<button class="note-link" type="button" aria-haspopup="dialog">Note</button>
+{% unless page.landing %}<a href="{{ '/professional/' | relative_url }}"{% if page.url == '/professional/' %} aria-current="page"{% endif %}>Professional</a>
+<a href="{{ '/personal/' | relative_url }}"{% if page.url == '/personal/' %} aria-current="page"{% endif %}>Personal</a>{% endunless %}
+</nav>
 </header>
 <main>
 {{ content }}
@@ -26,5 +27,5 @@
 {% for contact in site.data.contact %}<a href="{{ contact.link | escape }}"{% unless contact.link contains 'mailto:' %} target="_blank" rel="noopener me"{% endunless %}>{{ contact.name | escape }}</a>
 {% endfor %}</div>
 </footer>{% endif %}
-</body>
+{% include note.html %}</body>
 </html>
