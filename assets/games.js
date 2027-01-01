@@ -22,7 +22,7 @@
       box.querySelector('.top').replaceChildren(lid.cloneNode(true));
       card.replaceChildren(name, notes.cloneNode(true));
       if (count > 1) card.querySelectorAll('time').forEach(function (time, i) {   // more than one share the card, numbered
-        time.prepend((i + 1) + ' of ' + count + ' · ');
+        time.prepend((i + 1) + ' of ' + count, document.createElement('br'));
       });
       name.append(card.querySelector('small') || '');   // how it is played, under the name
       box.showModal();

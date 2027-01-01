@@ -61,3 +61,6 @@
 - title: Betrayal
   subtitle: at House on the Hill
   drawing: betrayal
+- title: Love Letter
+  drawing: love-letter
+  pale: true

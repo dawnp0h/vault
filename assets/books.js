@@ -28,7 +28,7 @@
   function fit() {
     var text = note.querySelector('p');
     if (!text) return;
-    for (var size = 23; size >= 17; size--) {
+    for (var size = 17; size >= 13; size--) {
       text.style.fontSize = size + 'px';
       if (text.scrollHeight <= text.clientHeight) break;
     }
