@@ -2,7 +2,7 @@
 # title: the product. brand: who makes it, which is also its tag. detail: optional, its size or type.
 # notes: optional, a list of reflections, newest first, each with a date and text. A droplet shows their number, and they are
 # printed on the product's back label when it is clicked.
-# drawing: the line drawing, a file in _includes/skincare (without .html). When pointed at, it opens: droppers drip, pumps spray, tubes squeeze.
+# drawing: the line drawing, a file in _includes/skincare (without .html). When pointed at, it opens: droppers drip, pumps and tubes give a thick ribbon, cleanser and shampoo foam.
 - heading: Serums and Ampoules
   products:
     - title: "PDRN Pink Peptide Serum"
@@ -55,6 +55,18 @@
       brand: medicube
       detail: 75 ml
       drawing: collagen-mask
+    - title: "Cica Sleeping Mask"
+      brand: LANEIGE
+      detail: 60 ml
+      drawing: cica-mask
+    - title: "Bouncy & Firm Sleeping Mask"
+      brand: LANEIGE
+      detail: 60 ml
+      drawing: bouncy-mask
+    - title: "Water Sleeping Mask"
+      brand: LANEIGE
+      detail: 70 ml
+      drawing: water-mask
 - heading: Moisturisers
   products:
     - title: "Water Bank Blue Hyaluronic Emulsion"

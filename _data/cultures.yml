@@ -4,7 +4,7 @@
 # by: optional, who organised it. date: optional, short, such as 5 Dec 2026, inside the postmark.
 # text: optional, a few words about it, without a date. \n in it starts a new line.
 # notes: optional, a list of reflections, newest first, each with a date and text. A small black stamp shows their number, and they
-# are typed on ruled lines on the back.
+# are typed on dotted paper on the back.
 # photos: optional, a list of pictures in assets/cultures, each with an image and alt, the words for people who cannot see it.
 - heading: Jewish and Christian
   cards:
