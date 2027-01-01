@@ -1,7 +1,7 @@
 # Movies and shows under Reviews, one row of tiles per heading. Add an item under any heading, or a new heading.
 # picture: optional, an original painting in assets/films (never a still, a poster or the actors). The title and year show over it.
-# notes: optional, a list of reflections, newest first, each with a date and text. A cinema ticket with their number peeks out
-# of the painting, and slides out with them printed on it when it is clicked. The item needs a picture.
+# notes: optional, a list of reflections, newest first, each with a date and text. A black dot shows their number,
+# and a cinema ticket slides out with them printed on it when the painting is clicked. The item needs a picture.
 - heading: "Movies: Courage and survival"
   items:
     - title: Lion
@@ -106,6 +106,9 @@
 
 - heading: US dramas
   items:
+    - title: Adolescence
+      year: 2025
+      picture: adolescence.webp
     - title: "Monsters: The Lyle and Erik Menendez Story"
       year: 2024
       picture: menendez.webp
@@ -136,6 +139,9 @@
     - title: 100 Days of Deception
       year: 2026
       picture: 100-days-of-deception.webp
+      notes:
+        - date: "1 January 2027, 4:25 pm"
+          text: "Daehan dongnip manse! I admire the patriotism instilled among the Korean rebels during the Japanese occupation of Joseon.\n\nThe true story: Philip Yoo is modelled on Albert Wilder Taylor, an American reporting from Seoul for the Associated Press. On the eve of 1 March 1919, the Korean Declaration of Independence was hidden in the hospital bed where his wife had just given birth. His brother William smuggled the news to Tokyo in the heel of his shoe. Taylor also reported the Jeam-ri massacre of 15 April 1919 (Gyeam-ri in the show), when Japanese soldiers shot villagers in a church and burned it, killing about 29. Japan expelled him in 1942. His ashes are buried in Seoul, and his house, Dilkusha, is now a museum."
     - title: Squid Game, season 1
       year: 2021
       picture: squid-game-1.webp

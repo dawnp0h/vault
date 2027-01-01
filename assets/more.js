@@ -60,9 +60,67 @@ document.querySelectorAll('[data-rows]').forEach(function (list) {
   }).observe(list);
 });
 
-// A book to read moves left as it is picked up. On a phone it can stand at the left of the shelf, so it moves no further than it has room for
-document.querySelectorAll('.shelf .want').forEach(function (book) {
-  function room() { book.style.setProperty('--x', book.offsetLeft); }
+// A book near the right end of its shelf moves left as it is picked up, just far enough for its cover to stay in view
+document.querySelectorAll('.shelf li').forEach(function (book) {
+  var shelf = book.parentNode;
+  function room() {
+    var cover = book.querySelector('.cover').offsetWidth;
+    var right = book.getBoundingClientRect().left + book.offsetWidth * .75 + cover * .8 + 8;
+    shelf.style.setProperty('--s', Math.max(0, Math.round(right - shelf.getBoundingClientRect().right + 24)));
+  }
   book.addEventListener('pointerenter', room);
   book.addEventListener('focus', room);
+});
+
+// Under a row too long for the page, something shows how far along it you are. Under books it is a slim ruler: the line there
+// stands tall, and the ones beside it rise a little. Under cassettes it is a plain slim bar. Both can be dragged or clicked
+document.querySelectorAll('.shelf, .rack').forEach(function (shelf) {
+  var ruler = document.createElement('div');
+  var plain = shelf.matches('.rack');
+  ruler.className = plain ? 'bar' : 'ruler';
+  if (plain) ruler.append(document.createElement('i'));
+  ruler.setAttribute('aria-hidden', 'true');
+  shelf.after(ruler);
+
+  // how far it scrolls, measured to the last item where it stands, as books that move aside make the shelf seem longer
+  function most() {
+    var last = shelf.lastElementChild;
+    return last.offsetLeft + last.offsetWidth - shelf.offsetLeft + parseFloat(getComputedStyle(shelf).paddingRight) - shelf.clientWidth;
+  }
+  function lay() {
+    var far = most();
+    ruler.hidden = far <= 1;
+    if (ruler.hidden) return;
+    var at = Math.min(1, Math.max(0, shelf.scrollLeft / far));
+    if (plain) {
+      var part = shelf.clientWidth / (shelf.clientWidth + far);
+      ruler.firstChild.style.width = part * 100 + '%';
+      ruler.firstChild.style.left = at * (1 - part) * 100 + '%';
+      return;
+    }
+    var lines = Math.round(ruler.clientWidth / 9) + 1;
+    while (ruler.children.length > lines) ruler.lastChild.remove();
+    while (ruler.children.length < lines) ruler.append(document.createElement('i'));
+    var here = Math.round(at * (lines - 1));
+    [].forEach.call(ruler.children, function (line, n) {
+      var off = Math.abs(n - here);
+      line.className = off ? off < 4 ? 'by' + off : '' : 'here';
+    });
+  }
+  function move(e) {
+    var track = ruler.getBoundingClientRect();
+    var held = plain ? ruler.firstChild.offsetWidth : 0;   // the dark part is held by its middle
+    shelf.scrollLeft = (e.clientX - track.left - held / 2) / (track.width - held) * most();
+  }
+  ruler.addEventListener('pointerdown', function (e) {
+    ruler.setPointerCapture(e.pointerId);
+    e.preventDefault();
+    shelf.style.scrollSnapType = 'none';
+    move(e);
+  });
+  ruler.addEventListener('pointermove', function (e) { if (ruler.hasPointerCapture(e.pointerId)) move(e); });
+  ruler.addEventListener('lostpointercapture', function () { shelf.style.scrollSnapType = ''; });
+  shelf.addEventListener('scroll', lay, { passive: true });
+  new ResizeObserver(lay).observe(shelf);
+  lay();
 });

@@ -2,7 +2,9 @@
 # Add "pale: true" to a cassette for a white case instead of black.
 # "album" is the name shown on the label on hover; leave it out if there is no single album.
 # To paint the label, put a wide picture in assets/tapes and add its name: "picture: all-too-well.webp"
-# video: the letters after "watch?v=" in the address of its YouTube video, from the artist's own channel where there is one. Clicking the cassette opens it.
+# video: the letters after "watch?v=" in the address of its YouTube video, from the artist's own channel where there is one. The opened cassette links to it.
+# chorus: the seconds in that video where its chorus (or best known tune) starts and stops, which the play button plays.
+# notes: optional, a list of reflections, newest first, each with a date and text, shown beside the moving painting when the cassette is opened.
 # The writing is in marker pen fonts. The Chinese one, assets/fonts/lxgw-marker-gothic.woff2, holds only the characters used below:
 # after adding a title, artist or album with new ones, make it again from LXGWMarkerGothic-Regular.ttf (Google Fonts) with pyftsubset.
 - heading: "Classical: Contemporary"
@@ -12,13 +14,18 @@
       album: "Una Mattina"
       released: September 2004   # album Una Mattina
       video: sR2W2scFS4Y
+      chorus: 130-165
       picture: nuvole-bianche.webp
+      notes:
+        - date: "1 January 2027, 4:48 pm"
+          text: "This piece is so plain, and that is what I love about it. It is like a whiteboard for my mind to write its thoughts on."
 
     - title: Flower Dance
       artist: DJ Okawari
       album: "Kaleidoscope"
       released: June 2011        # album Kaleidoscope; one store lists the song on a 2010 collection too
       video: XxBNUSNH16o
+      chorus: 43-75
       picture: flower-dance.webp
       pale: true
 
@@ -27,6 +34,7 @@
       album: "First Love"
       released: November 2001    # album First Love; some sources say December
       video: fiBvOKmuWKg
+      chorus: 45-75
       picture: river-flows-in-you.webp
 
     - title: Beethoven Virus
@@ -34,6 +42,7 @@
       album: "Beethoven Virus"
       released: July 2006        # her electric violin version; BanYa's original is from the game Pump It Up, December 2000
       video: kvzCjFC8nOU
+      chorus: 0-30
       picture: beethoven-virus.webp
       pale: true
 
@@ -43,11 +52,13 @@
       artist: Felix Mendelssohn
       released: May 1833         # first performance of Symphony No. 4; the linked recording is March 2018
       video: oUdINtPpiIw
+      chorus: 4-35
       picture: italian-symphony.webp
     - title: Dance of the Sugar Plum Fairy
       artist: Pyotr Ilyich Tchaikovsky
       released: March 1892       # first performance, in the Nutcracker Suite; the ballet followed in December 1892
       video: zV1qLYukTH8
+      chorus: 4-35
       picture: sugar-plum.webp
       pale: true
 
@@ -57,12 +68,14 @@
       artist: Johann Pachelbel
       released: c. 1680–1706     # date not known; this is the range scholars suggest. First printed in 1919
       video: JvNQLJ1_HQ0
+      chorus: 95-125
       picture: canon-in-d.webp
 
     - title: The Four Seasons
       artist: Antonio Vivaldi
       released: 1725             # first published in Amsterdam, in Op. 8; month not found
       video: aryDMAP6oug
+      chorus: 0-32
       picture: four-seasons.webp
       pale: true
 
@@ -73,6 +86,7 @@
       album: "The North Coast Sessions"
       released: September 2018   # The North Coast Sessions EP
       video: H7pthHAkEIg
+      chorus: 90-120
       picture: the-lord-is-my-shepherd.webp
 
     - title: Christus Victor (Amen)
@@ -80,6 +94,7 @@
       album: "Sing! Songs of the Bible"
       released: October 2024     # live single
       video: 4Zj4oo2w_lo
+      chorus: 39-68
       picture: christus-victor.webp
       pale: true
 
@@ -88,6 +103,7 @@
       album: "Sing! Songs of the Bible"
       released: January 2025     # live, from Getty Music's Sing!
       video: qLfnDrK4eJs
+      chorus: 38-65
       picture: psalm-27.webp
 
     - title: O Come, All You Unfaithful
@@ -95,6 +111,7 @@
       album: "Heaven Has Come"
       released: October 2020
       video: C-QHbpYjuIg
+      chorus: 43-67
       picture: o-come-all-you-unfaithful.webp
       pale: true
 
@@ -103,12 +120,14 @@
       album: "Hear the Hallelujahs Roar"
       released: February 2025    # live, on Hear the Hallelujahs Roar
       video: wRf25AoMxvY
+      chorus: 53-80
       picture: he-will-be.webp
 
     - title: I Surrender All
       artist: Van DeVenter & Weeden
       released: 1896             # first printed in Gospel Songs of Grace and Glory; words by Judson W. Van DeVenter, music by Winfield S. Weeden
       video: 3V-OMl-Nxeo         # sung by CeCe Winans
+      chorus: 33-61
       picture: i-surrender-all.webp
       pale: true
 
@@ -117,6 +136,7 @@
       album: "Yours Alone"
       released: April 2014
       video: wX4ZCHRksBA
+      chorus: 212-246
       picture: jerusalem.webp
 
 - heading: Pop Music
@@ -126,6 +146,7 @@
       album: "Red (Taylor's Version)"
       released: November 2021
       video: BZ-rLBkUZf4
+      chorus: 85-115
       picture: all-too-well.webp
 
     - title: The Life of a Showgirl
@@ -133,6 +154,7 @@
       album: "The Life of a Showgirl"
       released: October 2025
       video: OU6362Nggg0
+      chorus: 51-79
       picture: the-life-of-a-showgirl.webp
       pale: true
 
@@ -141,6 +163,7 @@
       album: "The Life of a Showgirl"
       released: October 2025
       video: wqgUzLHgNMI
+      chorus: 37-66
       picture: wish-list.webp
 
     - title: Cruel Summer
@@ -148,6 +171,7 @@
       album: "Lover"
       released: August 2019      # on the album Lover
       video: ic8j13piAhQ
+      chorus: 31-58
       picture: cruel-summer.webp
       pale: true
 
@@ -156,6 +180,7 @@
       album: "The Life of a Showgirl: The Encore"
       released: September 2026   # on the expanded album
       video: jfVVXYTZykw
+      chorus: 53-82
       picture: cleveland.webp
 
     - title: Long Live
@@ -163,6 +188,7 @@
       album: "Speak Now (Taylor's Version)"
       released: July 2023        # Taylor's Version; the first recording is October 2010, on Speak Now
       video: F5TMU6916U8
+      chorus: 73-102
       picture: long-live.webp
       pale: true
 
@@ -171,6 +197,7 @@
       album: "reputation"
       released: August 2017      # single; on the album reputation (November 2017)
       video: 3tmd-ClpJxA
+      chorus: 64-80
       picture: look-what-you-made-me-do.webp
 
     - title: I Like Me Better
@@ -178,6 +205,7 @@
       album: "I met you when I was 18. (the playlist)"
       released: May 2017
       video: BcqxLCWn-CE
+      chorus: 28-55
       picture: i-like-me-better.webp
       pale: true
 
@@ -186,6 +214,7 @@
       album: "rosie"
       released: November 2024    # single; on the album rosie (December 2024)
       video: pZ1NdE69VTs
+      chorus: 42-71
       picture: number-one-girl.webp
 
     - title: I Love You, I'm Sorry
@@ -193,6 +222,7 @@
       album: "The Secret of Us"
       released: June 2024        # album The Secret of Us
       video: uxjhN_Donfw
+      chorus: 47-75
       picture: i-love-you-im-sorry.webp
       pale: true
 
@@ -201,6 +231,7 @@
       album: "KPop Demon Hunters"
       released: June 2025        # from KPop Demon Hunters
       video: yebNIHKAC4A
+      chorus: 61-89
       picture: golden.webp
 
     - title: Free
@@ -208,6 +239,7 @@
       album: "KPop Demon Hunters"
       released: June 2025        # from KPop Demon Hunters
       video: fjOeJssZX_Q
+      chorus: 63-92
       picture: free.webp
       pale: true
 
@@ -216,6 +248,7 @@
       album: "÷"
       released: March 2017       # on the album ÷; the single is September 2017
       video: 2Vv-BfVoq4g
+      chorus: 80-112
       picture: perfect.webp
 
 - heading: Mandopop
@@ -225,6 +258,7 @@
       album: "愛，教會我們的事"
       released: May 2016          # single; on the album 愛，教會我們的事 (August 2016)
       video: wSBXfzgqHtE
+      chorus: 71-100
       picture: ni-hao-bu-hao.webp
       lang: zh-Hant
 
@@ -233,6 +267,7 @@
       album: "知足 Just My Pride"
       released: August 2005       # album 知足 Just My Pride 最真傑作選
       video: _o0oeyCtoFA
+      chorus: 89-118
       picture: zhi-zu.webp
       lang: zh-Hant
       pale: true
@@ -242,6 +277,7 @@
       album: "魔杰座"
       released: September 2008    # single; on the album 魔杰座 (October 2008)
       video: sHD_z90ZKV0
+      chorus: 53-80
       picture: dao-xiang.webp
       lang: zh-Hant
 
@@ -250,6 +286,7 @@
       album: "周杰倫的床邊故事"
       released: June 2016         # album 周杰倫的床邊故事
       video: bu7nU9Mhpyo
+      chorus: 64-92
       picture: gao-bai-qi-qiu.webp
       lang: zh-Hant
       pale: true
@@ -258,6 +295,7 @@
       artist: Kris Wu 吴亦凡
       released: November 2014     # theme of the film 有一个地方只有我们知道 (February 2015)
       video: 6Ba8G_z3eTM         # from the film's distributor; no channel of the singer's own found
+      chorus: 102-135
       picture: there-is-a-place.webp
       lang: zh-Hans
 
@@ -268,12 +306,14 @@
       album: "Les Misérables (Original London Cast Recording)"
       released: 1985             # recorded Oct 28 to Nov 12, 1985, so out in Nov or Dec; exact month not found
       video: V2NsOOkwWow   # "Do You Hear The People Sing?" from this recording
+      chorus: 1-29
       picture: les-miserables.webp
     - title: Hamilton
       artist: Original Broadway Cast
       album: "Hamilton (Original Broadway Cast Recording)"
       released: September 2015
       video: cuyMAneJqms   # "Alexander Hamilton", the opening number
+      chorus: 148-178
       picture: hamilton.webp
       pale: true
     - title: Hadestown
@@ -281,11 +321,13 @@
       album: "Hadestown (Original Broadway Cast Recording)"
       released: July 2019
       video: ZgsfT2w7FfM   # "Road to Hell", the opening number, from this recording
+      chorus: 155-185
       picture: hadestown.webp
     - title: The Lion King
       artist: Original Broadway Cast
       album: "The Lion King (Original Broadway Cast Recording)"
       released: 1997             # month not found; stores list July 8, which is the day the show first opened in Minneapolis
       video: wgSLxl1oAwA   # "Circle of Life", sung by the Australian cast, from Disney on Broadway
+      chorus: 69-100
       picture: the-lion-king.webp
       pale: true

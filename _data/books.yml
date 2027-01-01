@@ -1,6 +1,5 @@
 # Books under Reviews, one shelf per heading. Each shelf is sorted tallest first.
 # in_order: true on a shelf keeps the order written here instead.
-# want_below: true on a shelf puts its want to read books on a row of their own, under the read ones.
 # subtitle: optional, shown only on the cover.
 # short: optional, a shorter author line for the spine.
 # want: true marks a book you want to read. It moves to the right end of its shelf, in grey. Remove the line once read.
@@ -68,6 +67,9 @@
       width: 14.5
       thickness: 2.5
       want: true
+      notes:
+        - date: "1 January 2027, 5:04 pm"
+          text: "Recommended by DK."
 
     - title: When Breath Becomes Air
       drawing: when-breath-becomes-air
@@ -107,6 +109,16 @@
       thickness: 2.6
       want: true
 
+- heading: Fiction
+  books:
+    - title: The Kite Runner
+      drawing: the-kite-runner
+      author: Khaled Hosseini
+      year: 2003
+      height: 23        # Riverhead hardcover, 2003
+      width: 15
+      thickness: 2.8
+
 - heading: Self-Help
   books:
     - title: Man's Search for Meaning
@@ -138,6 +150,9 @@
       drawing: how-to-know-a-person
       author: David Brooks
       year: 2023
+      notes:
+        - date: "1 January 2027, 4:46 pm"
+          text: "My favourite lines of the book:\n\n“We live in an environment in which political animosities, technological dehumanization, and social breakdown undermine connection, strain friendships, erase intimacy, and foster distrust. We’re living in the middle of some sort of vast emotional, relational, and spiritual crisis. It is as if people across society have lost the ability to see and understand one another, thus producing a culture that can be brutalizing and isolating.”\n\nThis felt deeply personal. I felt lonely in Boston, although I was constantly surrounded by people."
       height: 25        # Random House hardcover, 2023
       width: 16
       thickness: 2.6
@@ -211,7 +226,6 @@
       thickness: 2.5
 
 - heading: Christian Books
-  want_below: true
   books:
     - title: The Meaning of Marriage
       drawing: the-meaning-of-marriage
@@ -435,13 +449,69 @@
   in_order: true
   books:
     - title: Genesis
+      number: 1
       drawing: genesis
       author: Old Testament
       height: 21
       width: 14
       thickness: 2.2
 
+    - title: Exodus
+      number: 2
+      drawing: exodus
+      author: Old Testament
+      height: 21
+      width: 14
+      thickness: 2
+      want: true
+
+    - title: Leviticus
+      number: 3
+      drawing: leviticus
+      author: Old Testament
+      height: 21
+      width: 14
+      thickness: 2
+      want: true
+
+    - title: Numbers
+      number: 4
+      drawing: numbers
+      author: Old Testament
+      height: 21
+      width: 14
+      thickness: 2
+      want: true
+
+    - title: Deuteronomy
+      number: 5
+      drawing: deuteronomy
+      author: Old Testament
+      height: 21
+      width: 14
+      thickness: 2
+      want: true
+
+    - title: Joshua
+      number: 6
+      drawing: joshua
+      author: Old Testament
+      height: 21
+      width: 14
+      thickness: 2
+      want: true
+
+    - title: Judges
+      number: 7
+      drawing: judges
+      author: Old Testament
+      height: 21
+      width: 14
+      thickness: 2
+      want: true
+
     - title: Ruth
+      number: 8
       drawing: ruth
       author: Old Testament
       height: 21
@@ -449,14 +519,97 @@
       thickness: 2
       pale: true
 
+    - title: 1 Samuel
+      number: 9
+      drawing: 1-samuel
+      author: Old Testament
+      height: 21
+      width: 14
+      thickness: 2
+      want: true
+
+    - title: 2 Samuel
+      number: 10
+      drawing: 2-samuel
+      author: Old Testament
+      height: 21
+      width: 14
+      thickness: 2
+      want: true
+
+    - title: 1 Kings
+      number: 11
+      drawing: 1-kings
+      author: Old Testament
+      height: 21
+      width: 14
+      thickness: 2
+      want: true
+
+    - title: 2 Kings
+      number: 12
+      drawing: 2-kings
+      author: Old Testament
+      height: 21
+      width: 14
+      thickness: 2
+      want: true
+
+    - title: 1 Chronicles
+      number: 13
+      drawing: 1-chronicles
+      author: Old Testament
+      height: 21
+      width: 14
+      thickness: 2
+      want: true
+
+    - title: 2 Chronicles
+      number: 14
+      drawing: 2-chronicles
+      author: Old Testament
+      height: 21
+      width: 14
+      thickness: 2
+      want: true
+
+    - title: Ezra
+      number: 15
+      drawing: ezra
+      author: Old Testament
+      height: 21
+      width: 14
+      thickness: 2
+      want: true
+
+    - title: Nehemiah
+      number: 16
+      drawing: nehemiah
+      author: Old Testament
+      height: 21
+      width: 14
+      thickness: 2
+      want: true
+
     - title: Esther
+      number: 17
       drawing: esther
       author: Old Testament
       height: 21
       width: 14
       thickness: 2
 
+    - title: Job
+      number: 18
+      drawing: job
+      author: Old Testament
+      height: 21
+      width: 14
+      thickness: 2
+      want: true
+
     - title: Psalms
+      number: 19
       drawing: psalms
       author: Old Testament
       height: 21
@@ -464,14 +617,124 @@
       thickness: 2.6
       pale: true
 
+    - title: Proverbs
+      number: 20
+      drawing: proverbs
+      author: Old Testament
+      height: 21
+      width: 14
+      thickness: 2
+      want: true
+
+    - title: Ecclesiastes
+      number: 21
+      drawing: ecclesiastes
+      author: Old Testament
+      height: 21
+      width: 14
+      thickness: 2
+      want: true
+
+    - title: Song of Songs
+      number: 22
+      drawing: song-of-songs
+      author: Old Testament
+      height: 21
+      width: 14
+      thickness: 2
+      want: true
+
+    - title: Isaiah
+      number: 23
+      drawing: isaiah
+      author: Old Testament
+      height: 21
+      width: 14
+      thickness: 2
+      want: true
+
+    - title: Jeremiah
+      number: 24
+      drawing: jeremiah
+      author: Old Testament
+      height: 21
+      width: 14
+      thickness: 2
+      want: true
+
+    - title: Lamentations
+      number: 25
+      drawing: lamentations
+      author: Old Testament
+      height: 21
+      width: 14
+      thickness: 2
+      want: true
+
+    - title: Ezekiel
+      number: 26
+      drawing: ezekiel
+      author: Old Testament
+      height: 21
+      width: 14
+      thickness: 2
+      want: true
+
+    - title: Daniel
+      number: 27
+      drawing: daniel
+      author: Old Testament
+      height: 21
+      width: 14
+      thickness: 2
+      want: true
+
     - title: Hosea
+      number: 28
       drawing: hosea
       author: Old Testament
       height: 21
       width: 14
       thickness: 2
 
+    - title: Joel
+      number: 29
+      drawing: joel
+      author: Old Testament
+      height: 21
+      width: 14
+      thickness: 2
+      want: true
+
+    - title: Amos
+      number: 30
+      drawing: amos
+      author: Old Testament
+      height: 21
+      width: 14
+      thickness: 2
+      want: true
+
+    - title: Obadiah
+      number: 31
+      drawing: obadiah
+      author: Old Testament
+      height: 21
+      width: 14
+      thickness: 2
+      want: true
+
+    - title: Jonah
+      number: 32
+      drawing: jonah
+      author: Old Testament
+      height: 21
+      width: 14
+      thickness: 2
+      want: true
+
     - title: Micah
+      number: 33
       drawing: micah
       author: Old Testament
       height: 21
@@ -479,17 +742,298 @@
       thickness: 2
       pale: true
 
+    - title: Nahum
+      number: 34
+      drawing: nahum
+      author: Old Testament
+      height: 21
+      width: 14
+      thickness: 2
+      want: true
+
+    - title: Habakkuk
+      number: 35
+      drawing: habakkuk
+      author: Old Testament
+      height: 21
+      width: 14
+      thickness: 2
+      want: true
+
+    - title: Zephaniah
+      number: 36
+      drawing: zephaniah
+      author: Old Testament
+      height: 21
+      width: 14
+      thickness: 2
+      want: true
+
+    - title: Haggai
+      number: 37
+      drawing: haggai
+      author: Old Testament
+      height: 21
+      width: 14
+      thickness: 2
+      want: true
+
+    - title: Zechariah
+      number: 38
+      drawing: zechariah
+      author: Old Testament
+      height: 21
+      width: 14
+      thickness: 2
+      want: true
+
+    - title: Malachi
+      number: 39
+      drawing: malachi
+      author: Old Testament
+      height: 21
+      width: 14
+      thickness: 2
+      want: true
+
+    - title: Matthew
+      number: 40
+      drawing: matthew
+      author: New Testament
+      height: 21
+      width: 14
+      thickness: 2
+      want: true
+
     - title: Mark
+      number: 41
       drawing: mark
       author: New Testament
       height: 21
       width: 14
       thickness: 2.1
 
+    - title: Luke
+      number: 42
+      drawing: luke
+      author: New Testament
+      height: 21
+      width: 14
+      thickness: 2
+      want: true
+
+    - title: John
+      number: 43
+      drawing: john
+      author: New Testament
+      height: 21
+      width: 14
+      thickness: 2
+      want: true
+
+    - title: Acts
+      number: 44
+      drawing: acts
+      author: New Testament
+      height: 21
+      width: 14
+      thickness: 2
+      want: true
+
+    - title: Romans
+      number: 45
+      drawing: romans
+      author: New Testament
+      height: 21
+      width: 14
+      thickness: 2
+      want: true
+
+    - title: 1 Corinthians
+      number: 46
+      drawing: 1-corinthians
+      author: New Testament
+      height: 21
+      width: 14
+      thickness: 2
+      want: true
+
+    - title: 2 Corinthians
+      number: 47
+      drawing: 2-corinthians
+      author: New Testament
+      height: 21
+      width: 14
+      thickness: 2
+      want: true
+
+    - title: Galatians
+      number: 48
+      drawing: galatians
+      author: New Testament
+      height: 21
+      width: 14
+      thickness: 2
+      want: true
+
+    - title: Ephesians
+      number: 49
+      drawing: ephesians
+      author: New Testament
+      height: 21
+      width: 14
+      thickness: 2
+      want: true
+
     - title: Philippians
+      number: 50
       drawing: philippians
       author: New Testament
       height: 21
       width: 14
       thickness: 2
       pale: true
+
+    - title: Colossians
+      number: 51
+      drawing: colossians
+      author: New Testament
+      height: 21
+      width: 14
+      thickness: 2
+      want: true
+
+    - title: 1 Thessalonians
+      number: 52
+      drawing: 1-thessalonians
+      author: New Testament
+      height: 21
+      width: 14
+      thickness: 2
+      want: true
+
+    - title: 2 Thessalonians
+      number: 53
+      drawing: 2-thessalonians
+      author: New Testament
+      height: 21
+      width: 14
+      thickness: 2
+      want: true
+
+    - title: 1 Timothy
+      number: 54
+      drawing: 1-timothy
+      author: New Testament
+      height: 21
+      width: 14
+      thickness: 2
+      want: true
+
+    - title: 2 Timothy
+      number: 55
+      drawing: 2-timothy
+      author: New Testament
+      height: 21
+      width: 14
+      thickness: 2
+      want: true
+
+    - title: Titus
+      number: 56
+      drawing: titus
+      author: New Testament
+      height: 21
+      width: 14
+      thickness: 2
+      want: true
+
+    - title: Philemon
+      number: 57
+      drawing: philemon
+      author: New Testament
+      height: 21
+      width: 14
+      thickness: 2
+      want: true
+
+    - title: Hebrews
+      number: 58
+      drawing: hebrews
+      author: New Testament
+      height: 21
+      width: 14
+      thickness: 2
+      want: true
+
+    - title: James
+      number: 59
+      drawing: james
+      author: New Testament
+      height: 21
+      width: 14
+      thickness: 2
+      want: true
+
+    - title: 1 Peter
+      number: 60
+      drawing: 1-peter
+      author: New Testament
+      height: 21
+      width: 14
+      thickness: 2
+      want: true
+
+    - title: 2 Peter
+      number: 61
+      drawing: 2-peter
+      author: New Testament
+      height: 21
+      width: 14
+      thickness: 2
+      want: true
+
+    - title: 1 John
+      number: 62
+      drawing: 1-john
+      author: New Testament
+      height: 21
+      width: 14
+      thickness: 2
+      want: true
+
+    - title: 2 John
+      number: 63
+      drawing: 2-john
+      author: New Testament
+      height: 21
+      width: 14
+      thickness: 2
+      want: true
+
+    - title: 3 John
+      number: 64
+      drawing: 3-john
+      author: New Testament
+      height: 21
+      width: 14
+      thickness: 2
+      want: true
+
+    - title: Jude
+      number: 65
+      drawing: jude
+      author: New Testament
+      height: 21
+      width: 14
+      thickness: 2
+      want: true
+
+    - title: Revelation
+      number: 66
+      drawing: revelation
+      author: New Testament
+      height: 21
+      width: 14
+      thickness: 2
+      want: true

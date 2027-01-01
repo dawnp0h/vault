@@ -5,13 +5,6 @@
 # A picture: image is a square file in assets/snippets, and alt describes it for people who can't see it.
 # caption: optional, a line about the picture. story: optional, shown only when the picture is opened. credit: who took it and when.
 # place: optional, the same name as in places.yml. It puts a small map beside the opened picture.
-- image: biggest-supporters.webp
-  alt: Oil painting style picture of a silver car by the road, with a person holding up a Veritas Forum tumbler in the front window and Skye, a fluffy white dog, looking out of the back one
-  caption: My biggest supporters
-  story: I left my tumbler in the car. Skye was confused why I'm not getting back into the car. MNR gave me the tumbler, and I've been using it for coffee ever since.
-  place: Borneo
-  credit: "Picture: DCSCP (taken 30th December 2026). Edited with AI."
-
 - image: christmas-eve-fireworks.webp
   alt: Oil painting style picture of a white firework bursting in a night sky above a crowd, with the back of Grandma's grey-haired head at the front as she watches
   caption: Christmas Eve Fireworks with Grandma

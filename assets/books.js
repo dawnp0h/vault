@@ -72,8 +72,15 @@
     li.setAttribute('aria-label', title + '. ' + hint.textContent);
 
     function open() {
-      var front = tome.querySelector('.front i');
-      front.replaceChildren.apply(front, [].map.call(cover.querySelectorAll('b, span'), function (e) { return e.cloneNode(true); }));
+      // the cover is on the outside, and again on the left once the book is open
+      tome.querySelectorAll('.front i, .leaf:not(.front) i + i').forEach(function (side) {
+        side.replaceChildren.apply(side, [].filter.call(cover.children, function (e) { return e !== hint; }).map(function (e) {
+          if (!e.matches('.number')) return e.cloneNode(true);
+          var number = document.createElement('span');
+          number.textContent = e.textContent;
+          return number;
+        }));
+      });
       tome.classList.toggle('pale', book.classList.contains('pale'));
       tome.style.setProperty('--w', li.style.getPropertyValue('--w'));
       tome.style.setProperty('--h', li.style.getPropertyValue('--h'));
