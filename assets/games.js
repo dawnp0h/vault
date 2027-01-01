@@ -7,8 +7,7 @@
 
   document.querySelectorAll('.boxes .noted').forEach(function (li) {
     var lid = li.querySelector('.lid');
-    var name = lid.querySelector('b');
-    var title = name.firstChild.textContent.trim() + (name.children[0] ? ': ' + name.children[0].textContent : '');
+    var title = lid.querySelector('b').textContent.trim() + (li.dataset.subtitle ? ': ' + li.dataset.subtitle : '');
     var notes = li.querySelector('template').content;
     var count = notes.querySelectorAll('div').length;
     li.setAttribute('role', 'button');
@@ -21,9 +20,6 @@
       crate.classList.toggle('pale', li.classList.contains('pale'));
       box.querySelector('.top').replaceChildren(lid.cloneNode(true));
       card.replaceChildren(name, notes.cloneNode(true));
-      if (count > 1) card.querySelectorAll('time').forEach(function (time, i) {   // more than one share the card, numbered
-        time.prepend((i + 1) + ' of ' + count, document.createElement('br'));
-      });
       name.append(card.querySelector('small') || '');   // how it is played, under the name
       box.showModal();
       card.scrollTop = 0;

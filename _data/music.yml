@@ -299,6 +299,44 @@
       picture: there-is-a-place.webp
       lang: zh-Hans
 
+    - title: 小幸運
+      artist: Hebe Tien 田馥甄
+      album: "我的少女時代 電影原聲帶"
+      released: July 2015         # theme of the film 我的少女時代 (Our Times)
+      video: YD9r_tTtlaA
+      chorus: 85-116
+      picture: xiao-xing-yun.webp
+      lang: zh-Hant
+      pale: true
+
+    - title: 那些年
+      artist: Hu Xia 胡夏
+      album: "那些年，我們一起追的女孩 電影原聲帶"
+      released: July 2011         # theme of the film 那些年，我們一起追的女孩 (You Are the Apple of My Eye, August 2011)
+      video: KqjgLbKZ1h0
+      chorus: 94-119
+      picture: na-xie-nian.webp
+      lang: zh-Hant
+
+    - title: 酒矸倘賣無
+      artist: Su Rui 蘇芮
+      album: "蘇芮"
+      released: June 1983         # her first album; the song is from the film 搭錯車 (Papa, Can You Hear Me Sing), and is not on the first Taiwan pressing
+      video: 2oZIEr1ghbE
+      chorus: 17-51
+      picture: jiu-gan-tang-mai-wu.webp
+      lang: zh-Hant
+      pale: true
+
+    - title: 海闊天空
+      artist: Beyond
+      album: "樂與怒"
+      released: May 1993          # sung in Cantonese
+      video: qu_FSptjRic          # from Rock Records
+      chorus: 69-97
+      picture: hai-kuo-tian-kong.webp
+      lang: zh-Hant
+
 - heading: Theatre
   tapes:
     - title: Les Misérables

@@ -23,7 +23,7 @@
       screen.replaceChildren.apply(screen, [].map.call(li.querySelector('.screen').children, function (e) { return e.cloneNode(true); }));
       chat.replaceChildren(make('b', title));
       [].forEach.call(notes, function (note) {
-        chat.append(make('time', note.querySelector('time').textContent));
+        chat.append(note.querySelector('time').cloneNode(true));
         // a new message after each full stop that a capital letter follows
         note.querySelector('p').textContent.split(/(?<=[a-z0-9\u201d][.!?])\s+(?=[A-Z\u201c])/).forEach(function (said) { chat.append(make('p', said)); });
       });
