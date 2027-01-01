@@ -69,19 +69,18 @@ section li + li { margin-top: 14px; }
 .map svg { display: block; width: 100%; height: auto; stroke-linejoin: round; }
 .map .land { fill: var(--land); stroke: var(--bg); stroke-width: 1.5; }
 .map .own { fill: var(--ink); }
-.nation { display: none; }
+/* the names, each at the end of a curved line that draws itself */
+.note path { fill: none; stroke: #6d727d; stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 1 1.1; animation: pen .7s .5s ease-out backwards; }
+.note circle { fill: #6d727d; stroke: #fff; stroke-width: 2; }
+.note text { font-size: 23px; font-weight: 500; fill: #4b505b; }
+.note:is(.own, .pin) path { stroke: #15171c; }
+.note.own circle { fill: #15171c; }
+.note:is(.own, .pin) text { font-weight: 700; fill: #15171c; }
 .dot { position: absolute; width: 10px; height: 10px; margin: -5px; border-radius: 50%; background: var(--bg); box-shadow: 0 0 0 2px var(--bg); }
 /* only the red blinks: the white under it stays solid, so the map never shows through */
 .dot::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #e3222d; animation: blink 1.2s ease-in-out infinite; }
 @keyframes blink { 50% { opacity: .1; } }
-/* the city and country, above the dot, while the cursor is on the map (a tap on a touch screen) */
-.tip { position: absolute; z-index: 2; left: 0; width: max-content; margin-top: -12px; padding: 4px 9px; border-radius: 4px; background: #15171c; color: #fff; font-size: 12px; line-height: 1.35; transform: translateY(-100%); opacity: 0; pointer-events: none; transition: opacity .2s ease; }
-.map:is(:hover, :focus) .tip { opacity: 1; }
-.map:is(:hover, :focus) .dot::before { animation: none; }
-.map:focus { outline: none; }
-.map:focus-visible { outline: 2px solid #1f3bd6; outline-offset: 2px; }
-@media (min-width: 720px) { .tip { left: var(--x); transform: translate(-50%, -100%); font-size: 13px; } }
-@media (prefers-reduced-motion: reduce) { .dot::before { animation: none; } .tip { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .dot::before, .note path { animation: none; } }
 
 #snippets li { max-width: 34em; }
 #snippets li p { font-size: 15px; }
@@ -130,8 +129,8 @@ section li + li { margin-top: 14px; }
 /* An opened picture: a polaroid on a black screen. It stays white in dark mode */
 #polaroid { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgb(0 0 0 / .96); overflow: auto; }
 #polaroid::backdrop { background: none; }
-#polaroid > div { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 10px; place-items: center; align-content: center; min-height: 100%; padding: 64px 10px 32px; box-sizing: border-box; }
-#polaroid figure { position: relative; grid-column: 2; grid-row: 1; box-sizing: border-box; width: min(100%, max(200px, 100dvh - 170px)); margin: 0; padding: 14px 14px 56px; background: #fff; }
+#polaroid > div { --pic: min(100vw - 118px, max(200px, 100dvh - 170px)); display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; place-items: center; align-content: center; min-height: 100%; padding: 64px 10px 32px; box-sizing: border-box; }
+#polaroid figure { position: relative; box-sizing: border-box; width: var(--pic); margin: 0; padding: 14px 14px 56px; background: #fff; }
 #polaroid img { display: block; width: 100%; height: auto; }
 /* the words lie over the picture, only while the cursor is on it. On a touch screen a tap shows and hides them */
 #polaroid figcaption { position: absolute; inset: auto 14px 56px; box-sizing: border-box; max-height: calc(100% - 70px); overflow: auto; display: grid; gap: 3px; padding: 10px 12px; background: rgb(0 0 0 / .72); color: #fff; font-size: 14px; line-height: 1.35; opacity: 0; pointer-events: none; transition: opacity .25s ease; }
@@ -145,17 +144,19 @@ section li + li { margin-top: 14px; }
 @media (max-width: 480px) {
   #polaroid figcaption { padding: 8px 10px; font-size: 12px; line-height: 1.3; }
 }
-/* where it was taken: a small map at the left of the screen, level with the top of the picture */
-#polaroid .spot { position: relative; z-index: 1; align-self: start; grid-column: 1; grid-row: 1; color-scheme: light; box-sizing: border-box; width: 100%; padding: 5px; border: 0; background: #fff; color: #15171c; font-size: 12px; line-height: 1.3; animation: fade .6s ease; }
-#polaroid .spot b { display: block; margin-top: 5px; font-weight: 600; }
-#polaroid .spot .dot { width: 6px; height: 6px; margin: -3px; }
+/* where it was taken: a map in the black to the left of the picture, or on an upright screen under it, without scrolling */
+#polaroid .spot { color-scheme: light; box-sizing: border-box; width: min(var(--pic), max(150px, 100dvh - 190px - var(--pic))); padding: 10px 10px 8px; background: #fff; color: #15171c; font-size: 14px; line-height: 1.3; animation: fade .6s ease; }
+#polaroid .spot b { display: block; margin-top: 8px; font-weight: 600; }
+#polaroid .spot .dot { width: 9px; height: 9px; margin: -4.5px; }
 @media (min-width: 720px) {
-  #polaroid > div { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 24px; padding: 64px 20px 32px; }
-  #polaroid figure { width: min(100vw - 400px, max(300px, 100dvh - 170px)); padding: 18px 18px 72px; }
+  #polaroid > div { --pic: min(100vw - 400px, max(300px, 100dvh - 170px)); }
+  #polaroid figure { padding: 18px 18px 72px; }
   #polaroid figcaption { inset: auto 18px 72px; max-height: calc(100% - 90px); padding: 14px 16px; font-size: 15px; }
-  #polaroid .spot { justify-self: start; width: min(100%, 260px); padding: 10px 10px 8px; font-size: 14px; }
-  #polaroid .spot b { margin-top: 8px; }
-  #polaroid .spot .dot { width: 10px; height: 10px; margin: -5px; }
+}
+@media (min-width: 720px) and (min-aspect-ratio: 1) {
+  #polaroid > div:has(.spot) { grid-template-columns: minmax(min(360px, 100vw - 132px - var(--pic)), 1fr) var(--pic) minmax(44px, 1fr); gap: 24px; padding: 64px 20px 32px; }
+  #polaroid > div:has(.spot) figure { grid-column: 2; grid-row: 1; }
+  #polaroid .spot { grid-column: 1; grid-row: 1; align-self: start; width: min(100%, 520px); }
 }
 /* the arrows, in the white strip under the picture */
 #polaroid .step { position: absolute; bottom: 6px; width: 44px; height: 44px; padding: 10px; border: 0; background: none; color: #15171c; cursor: pointer; }
@@ -938,7 +939,6 @@ article table { display: block; overflow-x: auto; }
   .doors img { margin-bottom: 14px; }
   .doors b { font-size: 22px; }
   .doors span { display: block; font-size: 14px; line-height: 1.45; }
-  .nation { font-size: 10px; }
   .intro { font-size: 24px; margin-bottom: 56px; }
   article h1 { font-size: 30px; }
 }
