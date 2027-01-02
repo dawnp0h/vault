@@ -5,6 +5,7 @@
 # drawing: the one-line drawing on the cover, a file in _includes/books. It draws itself when the book is picked up.
 # notes: optional, a list of reflections, newest first, each with a date and text. The book gets a ribbon with their number,
 # and opens to them when it is clicked.
+# A reflection can have a quote too: a few lines from the book, set apart under the text.
 # year: when the first edition came out.
 # height and width: the first printed edition, in cm. thickness and short (a shorter author line) are kept but not shown.
 - heading: Non-Fiction
@@ -555,8 +556,9 @@
       width: 13.3
       thickness: 2.2
       notes:
-        - date: "2 January 2027, 9:59 pm"
-          text: "Gentle and Lowly focuses heavily on the emotional side of Christ's person. Ortlund wants readers to see not only what Christ has done, but how he feels towards sinners and sufferers. While this is often moving, he sometimes seems to infer Jesus' inner emotional life with more confidence than the biblical text allows. The book is also somewhat long-winded: its central point, that Christ's heart is naturally drawn towards the weak and sinful, is clear early on, and later chapters often restate it rather than develop it."
+        - date: "2 January 2027, 10:15 pm"
+          text: "Gentle and Lowly focuses heavily on the emotional side of Christ's person, and at times Ortlund seems to infer what Jesus feels beyond what the text states. The central point, that Christ's heart is drawn towards sinners and sufferers, is a good one, but it is restated from chapter to chapter more than it is developed. As a result, the book feels long-winded and less deep than its subject deserves. The language can also be sentimental and imprecise. In chapter 10, “The Beauty of the Heart of Christ”, for example, readers are urged to let the heart of Jesus be lovely to them, but it is not very clear what this means or looks like in practice.\n\nAn example of the long-windedness:"
+          quote: "What would it be like for a friend to take our two hands and place them on the chest of the risen Lord Jesus Christ so that, like a stethoscope letting us hear the vigorous strength of a beating heart physically, our hands let us feel the vigorous strength of Christ’s deepest affections and longings? Goodwin is saying: We don’t have to wonder. Hebrews 4:15 is that friend."
 
     - title: The Pursuit of Holiness
       drawing: the-pursuit-of-holiness
@@ -574,6 +576,9 @@
       height: 19        # size of a small quarto of the time, estimated
       width: 14
       thickness: 3
+      notes:
+        - date: "2 January 2027, 10:27 pm"
+          text: "The armour of God matters most when it is complete. If even one piece is missing, the devil targets that weak spot and uses it to his advantage.\n\n• Borrowed strength over self-reliance: Gurnall teaches that believers need courage, yet their strength comes strictly from God rather than personal willpower or skill.\n\n• Complete, God-made armour: Leaving off even one piece of God’s appointed armour leaves a gap, and owning truth without putting it into daily practice leaves a person exposed.\n\n• A real enemy on a leash: Satan targets seasons of weakness, twists truth, and stirs up accusations, yet remains strictly under God’s governing power.\n\n• Pride inside religious life: One of Gurnall’s sharpest warnings is that pride can feed on intellect, privileges, and even genuine spiritual growth (“a saint may be proud of his grace”)."
 
 # Books of the Bible, in the order of the Protestant Bible: add each new one in its place.
 # chapters: how many it has, each a small number inside the book, above the reflections on the whole book (notes).
