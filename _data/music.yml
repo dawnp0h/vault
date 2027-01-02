@@ -104,6 +104,47 @@
       picture: four-seasons.webp
       pale: true
 
+- heading: Theatre
+  tapes:
+    - title: Les Misérables
+      artist: Original London Cast
+      singer: "Michel Sardou, in French (1980)"
+      song: "Do You Hear the People Sing?"
+      album: "Les Misérables (Original London Cast Recording)"
+      released: 1985             # recorded Oct 28 to Nov 12, 1985, so out in Nov or Dec; exact month not found
+      video: V2NsOOkwWow   # "Do You Hear The People Sing?" from this recording
+      chorus: 1-29
+      picture: les-miserables.webp
+    - title: Hamilton
+      artist: Original Broadway Cast
+      singer: "Lin-Manuel Miranda (2009)"
+      song: "Alexander Hamilton"
+      album: "Hamilton (Original Broadway Cast Recording)"
+      released: September 2015
+      video: cuyMAneJqms   # "Alexander Hamilton", the opening number
+      chorus: 148-178
+      picture: hamilton.webp
+      pale: true
+    - title: Hadestown
+      artist: Original Broadway Cast
+      singer: "Chris Sullivan (2016)"
+      song: "Road to Hell"
+      album: "Hadestown (Original Broadway Cast Recording)"
+      released: July 2019
+      video: ZgsfT2w7FfM   # "Road to Hell", the opening number, from this recording
+      chorus: 155-185
+      picture: hadestown.webp
+    - title: The Lion King
+      artist: Original Broadway Cast
+      singer: "Carmen Twillie and Lebo M (1994)"
+      song: "Circle of Life"
+      album: "The Lion King (Original Broadway Cast Recording)"
+      released: 1997             # month not found; stores list July 8, which is the day the show first opened in Minneapolis
+      video: wgSLxl1oAwA   # "Circle of Life", sung by the Australian cast, from Disney on Broadway
+      chorus: 69-100
+      picture: the-lion-king.webp
+      pale: true
+
 - heading: Christian Music
   tapes:
     - title: The Lord Is My Shepherd (Psalm 23)
@@ -543,44 +584,3 @@
       chorus: 69-97
       picture: hai-kuo-tian-kong.webp
       lang: zh-Hant
-
-- heading: Theatre
-  tapes:
-    - title: Les Misérables
-      artist: Original London Cast
-      singer: "Michel Sardou, in French (1980)"
-      song: "Do You Hear the People Sing?"
-      album: "Les Misérables (Original London Cast Recording)"
-      released: 1985             # recorded Oct 28 to Nov 12, 1985, so out in Nov or Dec; exact month not found
-      video: V2NsOOkwWow   # "Do You Hear The People Sing?" from this recording
-      chorus: 1-29
-      picture: les-miserables.webp
-    - title: Hamilton
-      artist: Original Broadway Cast
-      singer: "Lin-Manuel Miranda (2009)"
-      song: "Alexander Hamilton"
-      album: "Hamilton (Original Broadway Cast Recording)"
-      released: September 2015
-      video: cuyMAneJqms   # "Alexander Hamilton", the opening number
-      chorus: 148-178
-      picture: hamilton.webp
-      pale: true
-    - title: Hadestown
-      artist: Original Broadway Cast
-      singer: "Chris Sullivan (2016)"
-      song: "Road to Hell"
-      album: "Hadestown (Original Broadway Cast Recording)"
-      released: July 2019
-      video: ZgsfT2w7FfM   # "Road to Hell", the opening number, from this recording
-      chorus: 155-185
-      picture: hadestown.webp
-    - title: The Lion King
-      artist: Original Broadway Cast
-      singer: "Carmen Twillie and Lebo M (1994)"
-      song: "Circle of Life"
-      album: "The Lion King (Original Broadway Cast Recording)"
-      released: 1997             # month not found; stores list July 8, which is the day the show first opened in Minneapolis
-      video: wgSLxl1oAwA   # "Circle of Life", sung by the Australian cast, from Disney on Broadway
-      chorus: 69-100
-      picture: the-lion-king.webp
-      pale: true

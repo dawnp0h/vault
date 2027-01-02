@@ -107,11 +107,11 @@ header .menu nav { position: static; display: grid; grid-template-columns: auto 
 /* the sections at the top, like paints tried out on a palette: a thick stroke of oil paint for each, near the colour of its notes, with its name on it. One with nothing in it yet is faint */
 section .flags { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 12px; }
 section .flags li { margin: 0; }
-.flags button { position: relative; display: flex; align-items: center; width: 100%; height: 100%; min-height: 62px; padding: 13px 24px 13px 26px; border: 0; background: none; color: #15171c; font: inherit; font-size: 13.5px; font-weight: 600; line-height: 1.25; text-align: left; cursor: pointer; transition: opacity .25s ease; }
+.flags button { position: relative; display: flex; align-items: center; width: 100%; height: 100%; min-height: 62px; padding: 17px 18px 17px 24px; border: 0; background: none; color: #0c0d11; font: inherit; font-size: 15px; font-weight: 700; line-height: 1.25; text-align: left; cursor: pointer; transition: opacity .25s ease; }
 .flags i { position: absolute; inset: 0; background: url(strokes.webp) calc(var(--x) * 100% / 3) calc(var(--y) * 100% / 3) / 400% 400%; }
 .flags span { position: relative; }
-.flags small { margin-left: 2px; font-size: 11.5px; font-weight: 500; }
-.flags .bare { color: var(--quiet); color: color-mix(in srgb, var(--ink) 74%, transparent); font-weight: 500; }
+.flags small { margin-left: 2px; font-size: 13px; font-weight: 600; }
+.flags .bare { color: var(--ink); font-weight: 500; }
 .flags .bare i { opacity: .27; }
 .flags button[aria-pressed=true] span { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
 .flags button[aria-pressed=true] small { display: inline-block; }   /* not underlined */
@@ -208,7 +208,7 @@ section .board .kind.subjects { margin: auto 0 0; padding-top: 12px; }
 @media (max-width: 760px) { .stages { grid-template-columns: minmax(0, 1fr); } .concept dl div { grid-template-columns: minmax(0, 1fr); gap: 8px; } }
 @media (max-width: 600px) {
   section .flags { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 8px; }
-  .flags button { min-height: 58px; padding: 13px 16px 13px 20px; font-size: 12.5px; }
+  .flags button { min-height: 58px; padding: 17px 12px 17px 20px; font-size: 14px; }
   section .board { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   .board .single { min-height: 164px; padding: 14px 12px; font-size: calc(18.5px * var(--size, 1)); line-height: 1.2; }
   .board .concept { padding: 16px 16px 18px; }
