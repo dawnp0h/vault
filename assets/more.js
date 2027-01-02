@@ -84,6 +84,20 @@ document.querySelectorAll('.shelf, .rack').forEach(function (shelf) {
   ruler.setAttribute('aria-hidden', 'true');
   shelf.after(ruler);
 
+  // Want to read, above the shelf, slides it along to those books. Pressed there, it slides back to the start
+  var label = shelf.parentNode.querySelector('.ends > .n');
+  var jump = label && document.createElement('button');
+  if (jump) {
+    jump.type = 'button';
+    jump.textContent = label.textContent;
+    label.replaceChildren(jump);
+    jump.addEventListener('click', function () {
+      var to = Math.min(most(), shelf.querySelector('.want').offsetLeft - shelf.offsetLeft - parseFloat(getComputedStyle(shelf).paddingLeft));
+      var calm = window.calm && window.calm() || matchMedia('(prefers-reduced-motion: reduce)').matches;
+      shelf.scrollTo({ left: Math.abs(shelf.scrollLeft - to) < 3 ? 0 : to, behavior: calm ? 'auto' : 'smooth' });
+    });
+  }
+
   // how far it scrolls, measured to the last item where it stands, as books that move aside make the shelf seem longer
   function most() {
     var last = shelf.lastElementChild;
@@ -92,6 +106,7 @@ document.querySelectorAll('.shelf, .rack').forEach(function (shelf) {
   function lay() {
     var far = most();
     ruler.hidden = far <= 1;
+    if (jump) jump.disabled = far <= 1;   // all in view already
     if (ruler.hidden) return;
     var at = Math.min(1, Math.max(0, shelf.scrollLeft / far));
     if (plain) {
