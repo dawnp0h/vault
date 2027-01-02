@@ -152,6 +152,14 @@
       chorus: 50-88
       picture: to-god-be-the-glory.webp
       pale: true
+    - title: Undivided
+      artist: Emu Music
+      singer: "Emu Music"
+      album: "Undivided"
+      released: November 2010    # album Undivided; words and music by Rob Smith
+      video: SyZeOVJ5_Do   # the album recording, on Emu Music's channel
+      chorus: 75-112
+      picture: undivided.webp
 
 - heading: Pop Music
   tapes:
