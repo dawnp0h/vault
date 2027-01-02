@@ -242,6 +242,14 @@
       picture: to-god-be-the-glory.webp
       pale: true
 
+    - title: Crown Him with Many Crowns
+      artist: Huddersfield Choral Society
+      album: "The Hymns Album"
+      released: May 2006         # album The Hymns Album; words by Matthew Bridges (1851) and Godfrey Thring, tune Diademata by George Elvey (1868). No first singer is known
+      video: V0F-kXSwJVM
+      chorus: 11-51              # it has no chorus: the first verse
+      picture: crown-him.webp
+
 - heading: Pop Music
   tapes:
     - title: All Too Well (10 Minute Version)

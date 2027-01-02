@@ -172,7 +172,6 @@
     - q: "KRAS"
       tags: [Neoplasia, Pathology]
       a: "GTPase"
-      source: https://pmc.ncbi.nlm.nih.gov/articles/PMC8489073/
     - title: "p53"
       tags: [Neoplasia, Pathology]
       about: "Blocks G₁ → S phase. SBLA syndrome:"
