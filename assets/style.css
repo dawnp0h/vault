@@ -200,6 +200,7 @@ section .board .concept .graph p { position: relative; height: 30px; margin: 8px
 .kinds { margin-top: 30px; gap: 10px; }
 .kinds .tag { padding: 8px 20px; font-size: 17px; }
 .wide { margin-top: 24px; }
+.wide + .seek { margin: 30px 0 0; }
 section .board .kind.subjects { margin: auto 0 0; padding-top: 12px; }
 .parts { margin: 12px 0 0; padding-right: 20px; }
 @media (max-width: 600px) { .parts { margin: 10px 0 4px; } }

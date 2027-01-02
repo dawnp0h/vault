@@ -109,9 +109,18 @@ permalink: /personal/
 <p class="seek" hidden><input type="search" placeholder="I’m looking for..." aria-label="I’m looking for a quote, a word or a phrase" autocomplete="off" spellcheck="false"><span role="status"></span></p>
 </div>
 {% if site.data.quotes.size > 0 %}<div class="part">
-<h3>Quotes <span class="n">({{ site.data.quotes.size }})</span></h3>
 <div>
-{% for quote in site.data.quotes %}<figure class="said">
+<h3>Quotes <span class="n">({{ site.data.quotes.size }})</span></h3>
+{% assign sources = "" | split: "" %}{% for quote in site.data.quotes %}{% assign who = quote.tag | default: quote.by %}{% assign sources = sources | push: who %}{% endfor %}{% assign sources = sources | uniq | sort_natural %}
+<div class="find" hidden>
+<input type="search" placeholder="Find in Quotes" aria-label="Find in Quotes" autocomplete="off" spellcheck="false">
+<p id="find-quote">Find by author</p>
+<div class="tags" role="group" aria-labelledby="find-quote">{% for source in sources %}<button class="tag" type="button" aria-pressed="false">{{ source | escape }}</button>{% endfor %}</div>
+<p><span role="status"></span> <button class="all" type="button" hidden>Show all</button></p>
+</div>
+</div>
+<div>
+{% for quote in site.data.quotes %}<figure class="said" data-from="{{ quote.tag | default: quote.by | escape }}">
 <blockquote>{{ quote.text | escape }}</blockquote>
 <figcaption>{% if quote.latin %}<p>Original Latin: <i lang="la">{{ quote.latin | escape }}</i></p>{% endif %}
 <p>{% if quote.before %}{{ quote.before | escape }} {% endif %}<b>{{ quote.by | escape }}</b>{% if quote.source %}, {% if quote.link %}<a href="{{ quote.link | escape }}" target="_blank" rel="noopener">{{ quote.source | escape }}</a>{% else %}{{ quote.source | escape }}{% endif %}{% endif %}</p>
@@ -124,16 +133,17 @@ permalink: /personal/
 <div class="part">
 <div>
 <h3>{{ called }} <span class="n">({{ cards.size }})</span></h3>
-{% if part == 1 %}<div class="find" hidden>
-<input type="search" placeholder="Find in Vocabulary" aria-label="Find in Vocabulary" autocomplete="off" spellcheck="false">
-<p id="find-word">Find by book</p>
-<div class="tags" role="group" aria-labelledby="find-word">{% assign sources = words | map: "book" | compact | uniq | sort_natural %}{% for source in sources %}<button class="tag" type="button" aria-pressed="false">{{ source | escape }}</button>{% endfor %}</div>
+{% if part == 1 %}{% assign by = "book" %}{% assign sources = cards | map: "book" | compact | uniq | sort_natural %}{% else %}{% assign by = "author" %}{% assign sources = "" | split: "" %}{% for card in cards %}{% assign from = nil %}{% for shelf in site.data.books %}{% for b in shelf.books %}{% if b.title == card.book %}{% assign from = b %}{% endif %}{% endfor %}{% endfor %}{% assign who = card.by | default: from.author %}{% if who %}{% assign sources = sources | push: who %}{% endif %}{% endfor %}{% assign sources = sources | uniq | sort_natural %}{% endif %}
+<div class="find" hidden>
+<input type="search" placeholder="Find in {{ called }}" aria-label="Find in {{ called }}" autocomplete="off" spellcheck="false">
+<p id="find-{{ by }}">Find by {{ by }}</p>
+<div class="tags" role="group" aria-labelledby="find-{{ by }}">{% for source in sources %}<button class="tag" type="button" aria-pressed="false">{{ source | escape }}</button>{% endfor %}</div>
 <p><span role="status"></span> <button class="all" type="button" hidden>Show all</button></p>
-</div>{% endif %}
+</div>
 </div>
 <div class="drawer">
 <ul class="words">
-{% assign held = "" %}{% for card in cards %}{% assign letter = card.word | slice: 0 | upcase %}<li data-book="{{ card.book | escape }}"{% if forloop.first %} class="on"{% endif %}><button{% if card.word.size > 20 %} class="long{% if card.word.size > 27 %} longer{% endif %}"{% endif %} type="button" aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}"><i aria-hidden="true"{% if letter == held %} hidden{% endif %}>{{ letter | escape }}</i>{{ card.word | escape }}</button>
+{% assign held = "" %}{% for card in cards %}{% assign letter = card.word | slice: 0 | upcase %}{% assign from = nil %}{% for shelf in site.data.books %}{% for b in shelf.books %}{% if b.title == card.book %}{% assign from = b %}{% endif %}{% endfor %}{% endfor %}{% if part == 1 %}{% assign who = card.book %}{% else %}{% assign who = card.by | default: from.author %}{% endif %}<li data-from="{{ who | escape }}"{% if forloop.first %} class="on"{% endif %}><button{% if card.word.size > 20 %} class="long{% if card.word.size > 27 %} longer{% endif %}"{% endif %} type="button" aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}"><i aria-hidden="true"{% if letter == held %} hidden{% endif %}>{{ letter | escape }}</i>{{ card.word | escape }}</button>
 <div class="entry"><b>{{ card.word | escape }}</b><em>{{ card.kind | join: ", " | escape }}</em>
 {% if card.british %}<a class="say" href="{{ card.link | escape }}" target="_blank" rel="noopener" aria-label="Hear {{ card.word | escape }} in British English at {{ card.dictionary | escape }}"><svg viewBox="0 0 20 16" aria-hidden="true"><path d="M1 5.500v5h3.500L9 14.500v-13L4.500 5.500Z"/><path d="M12 5q2 3 0 6M15 2.500q4 5.500 0 11"/></svg><span>UK {% if card.key %}{{ card.key | escape }} {% endif %}/{{ card.british | escape }}/</span></a>{% endif %}
 <p>{{ card.meaning | escape }}</p>
@@ -141,7 +151,7 @@ permalink: /personal/
 {% if card.forms.size > 0 %}<dl>{% assign four = "noun,verb,adjective,adverb" | split: "," %}{% for form in four %}{% if card.forms[form] %}<div{% if card.kind contains form %} class="is"{% endif %}><dt>{{ form | capitalize }}</dt><dd>{{ card.forms[form] | escape }}</dd></div>{% endif %}{% endfor %}</dl>{% endif %}
 {% assign classes = "pronoun,preposition,conjunction,interjection" | split: "," %}{% for class in classes %}{% if card.kind contains class %}<p class="class">{{ class | capitalize }}</p>{% endif %}{% endfor %}
 {% if card.fact %}<p class="fact"><b>Fun fact</b> {{ card.fact | escape }}</p>{% endif %}
-{% if card.book %}{% assign from = nil %}{% for shelf in site.data.books %}{% for b in shelf.books %}{% if b.title == card.book %}{% assign from = b %}{% endif %}{% endfor %}{% endfor %}<cite><span>{{ card.book | escape }}</span>{% if from %} by {{ from.author | escape }} ({{ from.year }}){% endif %}</cite>{% endif %}</div></li>
+{% if card.book %}<cite><span>{{ card.book | escape }}</span>{% if from %} by {{ from.author | escape }} ({{ from.year }}){% endif %}</cite>{% endif %}</div></li>
 {% assign held = letter %}{% endfor %}</ul>
 <div class="pull" aria-hidden="true"><span>A – Z</span><i></i></div>
 </div>

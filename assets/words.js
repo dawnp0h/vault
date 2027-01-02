@@ -1,13 +1,13 @@
-// Quotes, Vocabulary and Phrases: the bar at the top leaves only the quotes, words and phrases that hold what is typed in it, and the one under Vocabulary only its words.
+// Quotes, Vocabulary and Phrases: the bar at the top leaves only the quotes, words and phrases that hold what is typed in it, and the one under each part's name looks through that part alone.
 // Vocabulary: pointing at a word in a drawer, tapping it or reaching it with the Tab key shows its card. Words and phrases have a drawer each, and each has one card out.
-// A book's tag, under Vocabulary, leaves only the words that came from it.
+// The tags under a part's name leave only what is from that book (Vocabulary) or that author (Quotes and Phrases).
 // Every card in a drawer is as tall as the longest one, measured once, so nothing on the page shifts from word to word
 (function () {
 var section = document.getElementById('vocabulary');
 if (!section) return;
 var sorts = [];
-// capitals, accents and the shape of an apostrophe make no difference to what is found
-function plain(text) { return text.normalize('NFD').replace(/[\u0300-\u036f\u00ad]/g, '').replace(/[‘’]/g, "'").replace(/\s+/g, ' ').trim().toLowerCase(); }
+// capitals, accents, a space between initials and the shape of an apostrophe make no difference to what is found
+function plain(text) { return text.normalize('NFD').replace(/[\u0300-\u036f\u00ad]/g, '').replace(/[‘’]/g, "'").replace(/\s+/g, ' ').replace(/(\b\w\.) (?=\w\.)/g, '$1').trim().toLowerCase(); }
 function holds(item, typed) {
   if (!typed) return true;
   // not the names of the dictionary and the kinds, which are on every card
@@ -61,25 +61,22 @@ section.querySelectorAll('.drawer').forEach(function (drawer) {
     word.querySelector('button').setAttribute('aria-expanded', 'true');
     out = word;
   }
-  // the words from one book, those that hold what is typed, or all of them, with a tab at each new letter
-  sorts.push(function (book, typed, everywhere) {
-    var left = words.filter(function (w) { return !(w.hidden = Boolean(book) && w.dataset.book !== book || !holds(w, typed)); });
+  // the words from one book or author, those that hold what is typed, or all of them, with a tab at each new letter
+  sorts.push({ part: drawer.parentNode, sort: function (from, typed) {
+    var left = words.filter(function (w) { return !(w.hidden = Boolean(from) && w.dataset.from !== from || !holds(w, typed)); });
     var letter = '';
     left.forEach(function (w) {
       var tab = w.querySelector('i');
       tab.hidden = tab.textContent === letter;
       letter = tab.textContent;
     });
-    var part = drawer.parentNode;
-    part.hidden = !left.length && !(part.querySelector('.find') && !everywhere);   // its own bar and the books' tags stay within reach
     drawer.hidden = !left.length;
-    part.querySelector('.n').textContent = '(' + left.length + ')';
     drawer.querySelector('.words').scrollTop = 0;
     slid();
     // what is typed brings out the word that starts with it, before one that only mentions it
     if (left.length) show(typed && left.filter(function (w) { return plain(w.querySelector('b').textContent).indexOf(typed) === 0; })[0] || left[0]);
     return left.length;
-  });
+  } });
   words.forEach(function (word) {
     var button = word.querySelector('button');
     function lift() { show(word); }
@@ -113,47 +110,53 @@ more.addEventListener('click', function () {
 });
 fold();
 
-var find = section.querySelector('.find');
-var all = find.querySelector('.all');
-var inner = find.querySelector('input');      // the bar under Vocabulary, for its words alone
+if (quotes.length) sorts.unshift({ part: quotes[0].closest('.part'), sort: function (from, typed) {
+  var left = quotes.filter(function (q) { return !(q.hidden = Boolean(from) && q.dataset.from !== from || !holds(q, typed)); });
+  fold(from || typed);
+  return left.length;
+} });
 var seek = section.querySelector('.seek');
 var bar = seek.querySelector('input');        // the bar at the top, for all three parts
-var chosen = '';                              // the book whose tag is pressed
+sorts.forEach(function (s) {
+  s.find = s.part.querySelector('.find');
+  s.inner = s.find.querySelector('input');    // the bar under the part's name, for that part alone
+  s.chosen = '';                              // the tag that is pressed
+});
 function look() {
   var typed = plain(bar.value);
-  var word = typed || plain(inner.value);
-  find.hidden = Boolean(typed);
-  var said = quotes.filter(function (q) { return !(q.hidden = !holds(q, typed)); }).length;
-  if (quotes.length) {
-    quotes[0].closest('.part').hidden = !said;
-    quotes[0].closest('.part').querySelector('.n').textContent = '(' + said + ')';
-  }
-  // the first drawer is Vocabulary. A book leaves its words and its phrases, and the bar under Vocabulary only looks through the words
-  var counts = sorts.map(function (sort, i) { return sort(chosen, i ? typed : word, typed); });
-  fold(typed);
-  var found = counts.reduce(function (sum, n) { return sum + n; }, said);
+  var found = 0;
+  sorts.forEach(function (s) {
+    var word = typed || plain(s.inner.value);
+    var here = s.sort(s.chosen, word);
+    found += here;
+    s.find.hidden = Boolean(typed);
+    s.part.hidden = Boolean(typed) && !here;   // its own bar and tags stay within reach
+    s.part.querySelector('.n').textContent = '(' + here + ')';
+    s.find.querySelector('[role=status]').textContent = typed || !word && !s.chosen ? '' : here ? here + ' found' : 'Nothing found';
+    s.find.querySelector('.all').hidden = !word && !s.chosen;
+    s.find.querySelectorAll('.tag').forEach(function (b) { b.setAttribute('aria-pressed', String(b.textContent === s.chosen)); });
+  });
   seek.querySelector('[role=status]').textContent = typed ? (found ? found + ' found' : 'Nothing found') : '';
-  var here = inner.value.trim() ? counts[0] : found - said;
-  find.querySelector('[role=status]').textContent = typed || !word && !chosen ? '' : here ? here + ' found' : 'Nothing found';
-  all.hidden = !word && !chosen;
-  find.querySelectorAll('.tag').forEach(function (b) { b.setAttribute('aria-pressed', String(b.textContent === chosen)); });
 }
-find.addEventListener('click', function (e) {
-  var tag = e.target.closest('.tag');
-  if (!tag && !e.target.closest('.all')) return;
-  chosen = tag && tag.textContent !== chosen ? tag.textContent : '';
-  if (!tag) inner.value = '';
-  look();
-  if (!tag) inner.focus({ preventScroll: true });
+sorts.forEach(function (s) {
+  s.find.addEventListener('click', function (e) {
+    var tag = e.target.closest('.tag');
+    if (!tag && !e.target.closest('.all')) return;
+    s.chosen = tag && tag.textContent !== s.chosen ? tag.textContent : '';
+    if (!tag) s.inner.value = '';
+    look();
+    if (!tag) s.inner.focus({ preventScroll: true });
+  });
+  s.inner.addEventListener('input', look);
+  s.find.hidden = false;
 });
 // looking through everything starts afresh
-bar.addEventListener('input', function () { chosen = inner.value = ''; look(); });
-inner.addEventListener('input', look);
+bar.addEventListener('input', function () { sorts.forEach(function (s) { s.chosen = s.inner.value = ''; }); look(); });
 section.addEventListener('keydown', function (e) {
   if (e.key !== 'Escape' || !e.target.matches('input') || !e.target.value) return;
   e.preventDefault();
   e.target.value = '';
   look();
 });
-seek.hidden = find.hidden = false;
+seek.hidden = false;
 })();

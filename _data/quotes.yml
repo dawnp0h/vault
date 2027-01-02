@@ -1,6 +1,6 @@
 # Favourite quotes, the first part of Quotes, Vocabulary and Phrases, in the order they are shown
 # text and by are needed. source, year, link (where the source can be read), before (what stands before the name), latin (the original words),
-# earlier (who said much the same before, with earlier_source and earlier_link) and about are not.
+# tag (the name on the author’s tag, if not the same as by), earlier (who said much the same before, with earlier_source and earlier_link) and about are not.
 - text: "I believe in Christianity as I believe that the sun has risen: not only because I see it, but because by it I see everything else."
   by: C.S. Lewis
   source: "“Is Theology Poetry?”, a paper read to the Oxford University Socratic Club on 6 November 1944, later printed in The Weight of Glory"
@@ -39,4 +39,5 @@
   about: "He was taken on the death-walk. Before him went the prison chaplain, routinely and sleepily reading some Bible verses. The criminal touched the preacher and asked what he was reading. “The Consolations of Religion,” was the reply. All this was too much for Charlie Peace."
 - text: "When you can measure what you are speaking about, and express it in numbers, you know something about it; but when you cannot measure it, when you cannot express it in numbers, your knowledge is of a meagre and unsatisfactory kind: it may be the beginning of knowledge, but you have scarcely, in your thoughts, advanced to the stage of science, whatever the matter may be."
   by: Sir William Thomson, later Lord Kelvin
+  tag: Lord Kelvin
   source: "“Electrical Units of Measurement”, a lecture given on 3 May 1883, printed in Popular Lectures and Addresses, Volume I"

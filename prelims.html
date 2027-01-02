@@ -11,6 +11,7 @@ permalink: /prelims/
 {% endfor %}</ul>
 <div class="tags kinds" role="group" aria-label="Show only" hidden><button class="tag" type="button" aria-pressed="false">Concept</button><button class="tag" type="button" aria-pressed="false">Card</button></div>
 {% assign usual = "Embryology,Anatomy,Physiology,Pathology,Pharmacology" | split: "," %}{% assign used = site.data.step1 | map: "notes" | flatten | map: "tags" | flatten | uniq %}<div class="tags wide" role="group" aria-label="Show only, in every section" hidden>{% for tag in usual %}{% if used contains tag %}<button class="tag" type="button" aria-pressed="false">{{ tag }}</button>{% endif %}{% endfor %}</div>
+<p class="seek" hidden><input type="search" placeholder="Find flashcard" aria-label="Find flashcard" autocomplete="off" spellcheck="false"><span role="status"></span></p>
 </div>
 </section>
 {% for topic in site.data.step1 %}

@@ -1,6 +1,7 @@
 # Words learned from books, one card each in the library drawer, shown from A to Z, with the phrases in a drawer of their own. The section, its drawing and its line in the menu appear once there is a word here.
 # word, kind and meaning are needed. book: the book it is from, if it is from one
 # fact: a fun fact about the word, shown under it
+# by: for a phrase, the name on its author’s tag. Without it, the tag is the author of its book
 # kind: noun, verb, adjective, adverb, pronoun, preposition, conjunction or interjection. Two can stand together, as in [noun, verb]
 # british: how it is said in British English
 # dictionary and link: where the meaning and the pronunciation come from. Put the meaning in your own words (the card says "adapted from"), and a recording plays at the link
@@ -273,6 +274,7 @@
   book: The Screwtape Letters
 - word: innocuous merriment
   kind: [phrase]
+  by: C.S. Lewis
   key: innocuous
   british: ɪˈnɒkjuəs
   meaning: "Laughter and fun that do no harm and offend nobody."
@@ -628,6 +630,7 @@
   book: The Screwtape Letters
 - word: satirical wit
   kind: [phrase]
+  by: C.S. Lewis
   key: satirical
   british: səˈtɪrɪkl
   meaning: "Clever humour that criticises people or ideas by making fun of them."
@@ -775,6 +778,7 @@
   fact: "Taylor Swift sings this word in “Guilty as Sin?”, from her album The Tortured Poets Department (2024)."
 - word: illicit affairs
   kind: [phrase]
+  by: Taylor Swift
   key: illicit
   british: ɪˈlɪsɪt
   meaning: "Secret love affairs that the rules of society do not approve of."
@@ -786,6 +790,7 @@
   fact: "“illicit affairs” is a song by Taylor Swift, from her album folklore (2020)."
 - word: fever dream
   kind: [phrase]
+  by: Taylor Swift
   key: fever
   british: ˈfiːvə
   meaning: "A vivid, strange dream that comes with a fever. Also, anything as strange and unreal as one."
@@ -798,6 +803,7 @@
   fact: "Taylor Swift and Phoebe Bridgers sing this phrase in “Nothing New”, from the album Red (Taylor’s Version) (2021)."
 - word: cut off my nose to spite my face
   kind: [phrase]
+  by: Taylor Swift
   key: spite
   british: spaɪt
   meaning: "To do something in anger to hurt someone else, and end up hurting myself."
@@ -811,6 +817,7 @@
   fact: "Taylor Swift sings of this in “The Archer”, from her album Lover (2019)."
 - word: death by a thousand cuts
   kind: [phrase]
+  by: Taylor Swift
   key: thousand
   british: ˈθaʊznd
   meaning: "The slow end of something through many small hurts, none of them enough to end it alone."
