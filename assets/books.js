@@ -1,5 +1,6 @@
 // A book with reflections opens when it is clicked: the cover swings back and a library card slides up
 // from a pocket on the first page, with them on it, newest first.
+// A book of the Bible has its chapters under the reflections on the whole book; one with a reflection of its own opens it in their place.
 // A book named on a word's card in Vocabulary opens from there too, with the word on its library card
 (function () {
   var box = document.getElementById('opened');
@@ -41,11 +42,36 @@
     note.scrollTop = 0;
   }
 
+  // a chapter, and back to all of them
+  note.addEventListener('click', function (e) {
+    var chapter = e.target.closest('.chapters button');
+    if (!chapter) return;
+    var whole = [].slice.call(note.childNodes);
+    var at = note.scrollTop;
+    var head = tome.querySelector('.head b');
+    var title = head.textContent;
+    var back = document.createElement('button');
+    back.type = 'button';
+    back.className = 'back';
+    back.textContent = 'All chapters';
+    head.textContent = title + ' ' + chapter.textContent;
+    note.replaceChildren(back, chapter.nextElementSibling.content.cloneNode(true));
+    note.scrollTop = 0;
+    back.focus({ preventScroll: true });
+    back.addEventListener('click', function () {
+      head.textContent = title;
+      note.replaceChildren.apply(note, whole);
+      note.scrollTop = at;
+      chapter.focus({ preventScroll: true });
+    });
+  });
+
   document.querySelectorAll('.shelf .noted').forEach(function (li) {
-    var count = li.querySelector('template').content.children.length;
+    var inside = li.querySelector('template').dataset;
+    var count = Number(inside.count);
     li.setAttribute('role', 'button');
     li.setAttribute('aria-haspopup', 'dialog');
-    li.setAttribute('aria-label', name(li) + '. Read ' + count + (count === 1 ? ' reflection' : ' reflections'));
+    li.setAttribute('aria-label', name(li) + '. ' + (count ? 'Read ' + count + (count === 1 ? ' reflection' : ' reflections') : 'See its ' + inside.chapters + (inside.chapters === '1' ? ' chapter' : ' chapters')));
     li.addEventListener('click', function () { open(li); });
     li.addEventListener('keydown', function (e) {
       if (e.key !== 'Enter' && e.key !== ' ') return;

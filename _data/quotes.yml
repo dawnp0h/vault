@@ -1,5 +1,6 @@
 # Favourite quotes, the first part of Quotes, Vocabulary and Phrases, in the order they are shown
-# text and by are needed. source, year, link (where the source can be read), latin (the original words), earlier and about are not.
+# text and by are needed. source, year, link (where the source can be read), before (what stands before the name), latin (the original words),
+# earlier (who said much the same before, with earlier_source and earlier_link) and about are not.
 - text: "I believe in Christianity as I believe that the sun has risen: not only because I see it, but because by it I see everything else."
   by: C.S. Lewis
   source: "“Is Theology Poetry?”, a paper read to the Oxford University Socratic Club on 6 November 1944, later printed in The Weight of Glory"
@@ -7,7 +8,7 @@
   by: Noah Eckstein
   source: "“The Punchline”, Senior English Address, Harvard Commencement, 28 May 2026"
   link: https://singjupost.com/noah-ecksteins-senior-english-address-harvard-commencement-2026-transcript/
-  recent: true        # puts "More recently" before the name
+  before: "More recently:"
   earlier: Adam Grant and Bob Sutton
 - text: "Rule your feelings, lest your feelings rule you."
   by: Publilius Syrus
@@ -25,3 +26,9 @@
   source: "German Lutheran pastor, from his lectures in Germany in 1946"
   link: https://encyclopedia.ushmm.org/content/en/article/martin-niemoeller-first-they-came-for-the-socialists
   about: "He spoke without a script, so the wording and the groups he named varied from one lecture to the next."
+- text: "Our greatest glory is not in never failing, but in rising up every time we fail."
+  by: Ralph Waldo Emerson
+  before: "Often credited to"
+  earlier: Oliver Goldsmith
+  earlier_source: "The Citizen of the World (1762): “Our greatest glory is, not in never falling, but in rising every time we fall.”"
+  earlier_link: https://quoteinvestigator.com/2014/05/27/rising/

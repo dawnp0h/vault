@@ -82,14 +82,14 @@ permalink: /personal/
 <div class="tier">
 <div class="ends"><h4>{{ shelf.heading | escape }} <span class="n">({{ read.size }})</span></h4>{% if want.size > 0 %}<span class="n">Want to read ({{ want.size }})</span>{% endif %}</div>
 <ul class="shelf">
-{% for book in books %}
-<li tabindex="0" class="tone{{ forloop.index0 | modulo: 5 }}{% if book.want %} want{% endif %}{% if book.notes %} noted{% endif %}{% if book.title.size > 30 %} long{% endif %}" style="--h:{{ book.height }};--w:{{ book.width }}">
+{% for book in books %}{% assign count = book.notes.size | default: 0 %}{% for one in book.studied %}{% assign count = count | plus: one.notes.size %}{% endfor %}
+<li tabindex="0" class="tone{{ forloop.index0 | modulo: 5 }}{% if book.want %} want{% endif %}{% if book.notes or book.chapters %} noted{% endif %}{% if book.title.size > 30 %} long{% endif %}" style="--h:{{ book.height }};--w:{{ book.width }}">
 <div class="book{% if book.height < 15 %} pocket{% endif %}">
-<div class="spine" aria-hidden="true">{% if book.notes %}<i class="ribbon">{{ book.notes.size }}</i>{% endif %}{% if book.number %}<i class="number">{{ book.number }}</i>{% endif %}<b>{{ book.title | escape }}</b></div>
+<div class="spine" aria-hidden="true">{% if count > 0 %}<i class="ribbon">{{ count }}</i>{% endif %}{% if book.number %}<i class="number">{{ book.number }}</i>{% endif %}<b>{{ book.title | escape }}</b></div>
 <div class="cover">{% if book.number %}<i class="number">{{ book.number }}</i>{% endif %}<b>{{ book.title | escape }}{% if book.subtitle %}<small>{{ book.subtitle | escape }}</small>{% endif %}</b>{% if book.drawing %}{% include books/{{ book.drawing }}.html %}{% endif %}<span>{{ book.author | escape }}{% if book.year %}<br>{{ book.year }}{% endif %}</span></div>
 <div class="pages"></div>
 </div>
-{% if book.notes %}<template>{% for note in book.notes %}<div><time>{% if forloop.length > 1 %}{{ forloop.index }}/{{ forloop.length }}<br>{% endif %}{{ note.date | escape }}</time><p>{{ note.text | escape }}</p></div>{% endfor %}</template>
+{% if book.notes or book.chapters %}<template data-count="{{ count }}"{% if book.chapters %} data-chapters="{{ book.chapters }}"{% endif %}>{% for note in book.notes %}<div><time>{% if forloop.length > 1 %}{{ forloop.index }}/{{ forloop.length }}<br>{% endif %}{{ note.date | escape }}</time><p>{{ note.text | escape }}</p></div>{% endfor %}{% if book.chapters %}<div class="chapters"><h5>Chapters</h5><ol>{% for n in (1..book.chapters) %}{% assign one = book.studied | where: "chapter", n | first %}<li>{% if one.notes.size > 0 %}<button class="read" type="button" aria-label="Chapter {{ n }}: read the reflection">{{ n }}</button><template>{% for note in one.notes %}<div><time>{% if forloop.length > 1 %}{{ forloop.index }}/{{ forloop.length }}<br>{% endif %}{{ note.date | escape }}</time><p>{{ note.text | escape }}</p></div>{% endfor %}</template>{% else %}<span{% if one %} class="read"{% endif %}>{{ n }}</span>{% endif %}</li>{% endfor %}</ol></div>{% endif %}</template>
 {% endif %}</li>
 {% endfor %}
 </ul>
@@ -108,20 +108,20 @@ permalink: /personal/
 <div>
 <p class="seek" hidden><input type="search" placeholder="I’m looking for..." aria-label="I’m looking for a quote, a word or a phrase" autocomplete="off" spellcheck="false"><span role="status"></span></p>
 </div>
-{% if site.data.quotes.size > 0 %}<div class="part" data-all="{{ site.data.quotes.size }} quotes">
+{% if site.data.quotes.size > 0 %}<div class="part">
 <h3>Quotes <span class="n">({{ site.data.quotes.size }})</span></h3>
 <div>
 {% for quote in site.data.quotes %}<figure class="said">
 <blockquote>{{ quote.text | escape }}</blockquote>
 <figcaption>{% if quote.latin %}<p>Original Latin: <i lang="la">{{ quote.latin | escape }}</i></p>{% endif %}
-<p>{% if quote.recent %}More recently: {% endif %}<b>{{ quote.by | escape }}</b>{% if quote.source %}, {% if quote.link %}<a href="{{ quote.link | escape }}" target="_blank" rel="noopener">{{ quote.source | escape }}</a>{% else %}{{ quote.source | escape }}{% endif %}{% endif %}</p>
-{% if quote.earlier %}<p>Earlier, in similar words: <b>{{ quote.earlier | escape }}</b></p>{% endif %}{% if quote.about %}<p>{{ quote.about | escape }}</p>{% endif %}</figcaption>
+<p>{% if quote.before %}{{ quote.before | escape }} {% endif %}<b>{{ quote.by | escape }}</b>{% if quote.source %}, {% if quote.link %}<a href="{{ quote.link | escape }}" target="_blank" rel="noopener">{{ quote.source | escape }}</a>{% else %}{{ quote.source | escape }}{% endif %}{% endif %}</p>
+{% if quote.earlier %}<p>Earlier, in similar words: <b>{{ quote.earlier | escape }}</b>{% if quote.earlier_source %}, {% if quote.earlier_link %}<a href="{{ quote.earlier_link | escape }}" target="_blank" rel="noopener">{{ quote.earlier_source | escape }}</a>{% else %}{{ quote.earlier_source | escape }}{% endif %}{% endif %}</p>{% endif %}{% if quote.about %}<p>{{ quote.about | escape }}</p>{% endif %}</figcaption>
 </figure>
 {% endfor %}</div>
 </div>{% endif %}
 {% assign phrases = "" | split: "" %}{% assign single = phrases %}{% for card in words %}{% if card.kind contains "phrase" %}{% assign phrases = phrases | push: card %}{% else %}{% assign single = single | push: card %}{% endif %}{% endfor %}
 {% for part in (1..2) %}{% if part == 1 %}{% assign cards = single %}{% assign called = "Vocabulary" %}{% else %}{% assign cards = phrases %}{% assign called = "Phrases" %}{% endif %}{% if cards.size > 0 %}
-<div class="part" data-all="{{ cards.size }} {% if part == 1 %}words{% else %}phrases{% endif %}">
+<div class="part">
 <div>
 <h3>{{ called }} <span class="n">({{ cards.size }})</span></h3>
 {% if part == 1 %}<div class="find" hidden>

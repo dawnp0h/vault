@@ -356,6 +356,15 @@
         - date: "31 December 2026, 3:58 pm"
           text: "Ps BK lent me this book. It served as a great reminder to me, in learning to preach the gospel to myself every day."
 
+    - title: Mere Christianity
+      drawing: mere-christianity
+      author: C. S. Lewis
+      year: 1952
+      height: 19        # Geoffrey Bles, 1952; size estimated
+      width: 13
+      thickness: 2
+      want: true
+
     - title: The Screwtape Letters
       drawing: the-screwtape-letters
       author: C. S. Lewis
@@ -556,6 +565,13 @@
       thickness: 3
 
 # Books of the Bible, in the order of the Protestant Bible: add each new one in its place.
+# chapters: how many it has, each a small number inside the book, under the reflections on the whole book (notes).
+# studied: the chapters read more deeply, which are filled in. Each has its chapter and, if there are any, its own notes, which open when it is clicked:
+#      studied:
+#        - chapter: 8
+#          notes:
+#            - date: "1 January 2027, 5:04 pm"
+#              text: "..."
 # They have no single author or first edition, so the part of the Bible stands in for the author and the sizes only set how they look.
 - heading: Bible
   in_order: true

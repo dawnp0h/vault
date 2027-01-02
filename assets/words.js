@@ -89,39 +89,35 @@ section.querySelectorAll('.drawer').forEach(function (drawer) {
   });
 });
 
-// Each part is folded to its first row until See all is pressed: one quote with the next one fading, or the top of the drawer.
-// Looking for something, or choosing a book, opens them, and they fold back as they were afterwards
-var folds = [].map.call(section.querySelectorAll('.part'), function (part) {
-  var rows = [].slice.call(part.querySelectorAll('.said'));
-  var words = [].slice.call(part.querySelectorAll('.words > li'), 3);
-  var folded = rows.length !== 1;
-  var more = document.createElement('button');
-  more.type = 'button';
-  more.className = 'more';
-  part.append(more);
-  function lay(finding) {
-    var shut = folded && !finding;
-    part.classList.toggle('folded', shut);
-    rows.slice(1).concat(words).forEach(function (e) { e.inert = shut; });
-    more.hidden = Boolean(finding) || rows.length === 1;
-    more.textContent = folded ? 'See all ' + part.dataset.all : 'See less';
-    more.setAttribute('aria-expanded', String(!folded));
-  }
-  more.addEventListener('click', function () {
-    folded = !folded;
-    lay();
-    if (folded) more.scrollIntoView({ block: 'nearest' });
-  });
-  lay();
-  return lay;
+// The quotes are folded to the first one, with the next one fading, until See all is pressed. Looking for something opens them, and they fold back afterwards
+var quotes = [].slice.call(section.querySelectorAll('.said'));
+var folded = quotes.length > 1;
+var more = document.createElement('button');
+more.type = 'button';
+more.className = 'more';
+function fold(finding) {
+  if (quotes.length < 2) return;
+  var shut = folded && !finding;
+  var part = quotes[0].closest('.part');
+  part.classList.toggle('folded', shut);
+  quotes.slice(1).forEach(function (q) { q.inert = shut; });
+  more.hidden = Boolean(finding);
+  more.textContent = folded ? 'See all ' + quotes.length + ' quotes' : 'See less';
+  more.setAttribute('aria-expanded', String(!folded));
+  if (!more.parentNode) part.append(more);
+}
+more.addEventListener('click', function () {
+  folded = !folded;
+  fold();
+  if (folded) more.scrollIntoView({ block: 'nearest' });
 });
+fold();
 
 var find = section.querySelector('.find');
 var all = find.querySelector('.all');
 var inner = find.querySelector('input');      // the bar under Vocabulary, for its words alone
 var seek = section.querySelector('.seek');
 var bar = seek.querySelector('input');        // the bar at the top, for all three parts
-var quotes = [].slice.call(section.querySelectorAll('.said'));
 var chosen = '';                              // the book whose tag is pressed
 function look() {
   var typed = plain(bar.value);
@@ -132,12 +128,9 @@ function look() {
     quotes[0].closest('.part').hidden = !said;
     quotes[0].closest('.part').querySelector('.n').textContent = '(' + said + ')';
   }
-  // the first drawer is Vocabulary. A book opens the words and the phrases, and the bar under Vocabulary only the words
+  // the first drawer is Vocabulary. A book leaves its words and its phrases, and the bar under Vocabulary only looks through the words
   var counts = sorts.map(function (sort, i) { return sort(chosen, i ? typed : word, typed); });
-  folds.forEach(function (lay, i) {
-    var drawer = quotes.length ? i - 1 : i;
-    lay(drawer < 0 ? typed : drawer ? typed || chosen : word || chosen);
-  });
+  fold(typed);
   var found = counts.reduce(function (sum, n) { return sum + n; }, said);
   seek.querySelector('[role=status]').textContent = typed ? (found ? found + ' found' : 'Nothing found') : '';
   var here = inner.value.trim() ? counts[0] : found - said;

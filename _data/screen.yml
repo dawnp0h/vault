@@ -23,6 +23,9 @@
     - title: 12 Years a Slave
       year: 2013
       picture: 12-years-a-slave.webp
+    - title: The Passion of the Christ
+      year: 2004
+      picture: the-passion-of-the-christ.webp
 
 - heading: "Movies: Love and romance"
   items:
@@ -112,6 +115,9 @@
     - title: Ratatouille
       year: 2007
       picture: ratatouille.webp
+    - title: The Pilgrim's Progress
+      year: 2019
+      picture: the-pilgrims-progress.webp
 
 - heading: Film series
   items:
