@@ -397,6 +397,37 @@
       chorus: 55-85
       picture: bang-bang-bang.webp
 
+- heading: K-Drama Original Soundtrack
+  tapes:
+    - title: Every Sweet Day
+      artist: IU
+      singer: "IU"
+      album: "Lost and Found"
+      released: September 2008        # from IU's first mini album
+      video: zRiQK4SmXSU
+      chorus: 48-76
+      picture: every-sweet-day.webp
+      pale: true
+
+    - title: Midnight Walk
+      artist: IU
+      singer: "IU"
+      album: "When Life Gives You Tangerines"
+      released: March 2025
+      video: nFOws0FC6TY
+      chorus: 33-64
+      picture: midnight-walk.webp
+
+    - title: Moment
+      artist: Lee Changmin of 2AM
+      singer: "Lee Changmin of 2AM"
+      album: "The Inheritors"        # also called The Heirs
+      released: October 2013
+      video: NMh-XRBoMMI        # the singer and the drama have no upload of it of their own
+      chorus: 44-72
+      picture: moment.webp
+      pale: true
+
 - heading: J-Pop
   tapes:
     - title: trust you
@@ -407,6 +438,16 @@
       video: KBn0mNHeU-M
       chorus: 78-115
       picture: trust-you.webp
+
+    - title: Aoi Shiori
+      artist: Galileo Galilei
+      singer: "Galileo Galilei"
+      album: "Aoi Shiori"
+      released: June 2011        # the opening song of Anohana: The Flower We Saw That Day
+      video: T3bxbVGWy5k
+      chorus: 105-149
+      picture: aoi-shiori.webp
+      pale: true
 
 - heading: Mandopop
   tapes:
