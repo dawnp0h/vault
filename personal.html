@@ -4,14 +4,7 @@ title: Personal
 permalink: /personal/
 ---
 {% comment %} each one: the id of a section below, which is also its drawing in _includes/marks, and its name {% endcomment %}
-{% assign marks = "snippets|Snippets,filmography|Filmography,books|Books,music|Music,board-games|Board Games,mobile-games|Mobile Games,cultures-and-festivals|Cultures and Festivals,skincare|Skincare Routine" | split: "," %}
-<section id="contents">
-<h2>Contents</h2>
-<ol>
-{% for one in marks %}{% assign part = one | split: "|" %}{% assign mark = part[0] %}<li><button type="button" aria-controls="{{ mark }}" aria-expanded="false">{% include marks/{{ mark }}.html %}<b>{{ part[1] }}</b></button></li>
-{% endfor %}</ol>
-</section>
-
+{% assign marks = "filmography|Filmography,books|Books,music|Music,board-games|Board Games,mobile-games|Mobile Games,cultures-and-festivals|Cultures and Festivals,skincare|Skincare Routine" | split: "," %}
 <section id="snippets">
 <h2>Snippets</h2>
 {% if site.data.snippets.size > 0 %}
@@ -36,9 +29,16 @@ permalink: /personal/
 {% endif %}
 </section>
 
+<section id="contents">
+<h2>Reviews</h2>
+<ol>
+{% for one in marks %}{% assign part = one | split: "|" %}{% assign mark = part[0] %}<li><button type="button" aria-controls="{{ mark }}" aria-expanded="false">{% include marks/{{ mark }}.html %}<b>{{ part[1] }}</b></button></li>
+{% endfor %}</ol>
+</section>
+
 {% if site.data.screen.size > 0 %}
 <section id="filmography" class="review">
-<h2>Reviews <small>Filmography</small></h2>
+<h2>Filmography</h2>
 <div>
 <div class="stream" data-rows="1">
 {% for group in site.data.screen %}
@@ -69,7 +69,7 @@ permalink: /personal/
 {% endif %}
 {% if site.data.books.size > 0 %}
 <section id="books" class="review">
-<h2>Reviews <small>Books</small></h2>
+<h2>Books</h2>
 <div>
 <div class="shelves" data-rows="1">
 {% for shelf in site.data.books %}
@@ -81,12 +81,9 @@ permalink: /personal/
 <h4>{{ shelf.heading | escape }}</h4>
 <ul class="shelf">
 {% for book in books %}
-<li tabindex="0"{% if book.want and book.notes %} class="want noted"{% elsif book.want %} class="want"{% elsif book.notes %} class="noted"{% endif %} style="--h:{{ book.height }};--w:{{ book.width }};--t:{{ book.thickness }}">
-<div class="book{% if book.pale %} pale{% endif %}{% if book.height < 15 %} pocket{% endif %}">
-<div class="spine" aria-hidden="true">{% if book.notes %}<i class="ribbon">{{ book.notes.size }}</i>{% endif %}{% if book.number %}<i class="number">{{ book.number }}</i>{% endif %}<b>{{ book.title | escape }}</b><span>{{ book.short | default: book.author | escape }}</span>{% if book.year %}<span class="year">{{ book.year }}</span>{% endif %}</div>
-<div class="cover">{% if book.number %}<i class="number">{{ book.number }}</i>{% endif %}<b>{{ book.title | escape }}{% if book.subtitle %}<small>{{ book.subtitle | escape }}</small>{% endif %}</b>{% if book.drawing %}{% include books/{{ book.drawing }}.html %}{% endif %}<span>{{ book.author | escape }}{% if book.year %}<br>{{ book.year }}{% endif %}</span></div>
-<div class="pages"></div>
-</div>
+<li class="tone{{ forloop.index0 | modulo: 5 }}{% if book.want %} want{% endif %}{% if book.height < 15 %} pocket{% endif %}{% if book.title.size > 32 %} long{% endif %}" style="--h:{{ book.height }};--w:{{ book.width }}">
+<button class="spine" type="button" aria-expanded="false">{% if book.notes %}<i class="ribbon" aria-hidden="true">{{ book.notes.size }}</i>{% endif %}{% if book.number %}<i class="number">{{ book.number }}</i>{% endif %}<b>{{ book.title | escape }}</b></button>
+<div class="cover">{% if book.number %}<i class="number">{{ book.number }}</i>{% endif %}<b>{{ book.title | escape }}{% if book.subtitle %}<small>{{ book.subtitle | escape }}</small>{% endif %}</b>{% if book.drawing %}{% include books/{{ book.drawing }}.html %}{% endif %}<span>{{ book.author | escape }}{% if book.year %}<br>{{ book.year }}{% endif %}</span>{% if book.notes %}<button class="read" type="button" aria-haspopup="dialog">Read {{ book.notes.size }} reflection{% if book.notes.size > 1 %}s{% endif %}</button>{% endif %}</div>
 {% if book.notes %}<template>{% for note in book.notes %}<div><time>{% if forloop.length > 1 %}{{ forloop.index }}/{{ forloop.length }}<br>{% endif %}{{ note.date | escape }}</time><p>{{ note.text | escape }}</p></div>{% endfor %}</template>
 {% endif %}</li>
 {% endfor %}
@@ -100,7 +97,7 @@ permalink: /personal/
 
 {% if site.data.music.size > 0 %}
 <section id="music" class="review">
-<h2>Reviews <small>Music</small></h2>
+<h2>Music</h2>
 <div>
 <div class="music" data-rows="1">
 {% for group in site.data.music %}
@@ -130,7 +127,7 @@ permalink: /personal/
 
 {% if site.data.boardgames.size > 0 %}
 <section id="board-games" class="review">
-<h2>Reviews <small>Board Games</small></h2>
+<h2>Board Games</h2>
 <div>
 <ul class="boxes" data-rows="1">
 {% for game in site.data.boardgames %}
@@ -143,7 +140,7 @@ permalink: /personal/
 
 {% if site.data.games.size > 0 %}
 <section id="mobile-games" class="review">
-<h2>Reviews <small>Mobile Games</small></h2>
+<h2>Mobile Games</h2>
 <div>
 <ul class="tablets" data-rows="1">
 {% for game in site.data.games %}
@@ -176,7 +173,7 @@ permalink: /personal/
 
 <section id="skincare" class="review">
 <div>
-<h2>Reviews <small>Skincare Routine</small></h2>
+<h2>Skincare Routine</h2>
 <div class="find" hidden>
 <p id="care-find">Find by tag</p>
 <div class="tags" role="group" aria-labelledby="care-find">{% assign care_tags = site.data.skincare | map: "products" | flatten | map: "brand" | uniq | sort_natural %}{% for tag in care_tags %}<button class="tag" type="button" aria-pressed="false">{{ tag | escape }}</button>{% endfor %}</div>

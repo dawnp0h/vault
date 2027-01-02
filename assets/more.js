@@ -62,18 +62,6 @@ document.querySelectorAll('[data-rows]').forEach(function (list) {
   }).observe(list);
 });
 
-// A book near the right end of its shelf moves left as it is picked up, just far enough for its cover to stay in view
-document.querySelectorAll('.shelf li').forEach(function (book) {
-  var shelf = book.parentNode;
-  function room() {
-    var cover = book.querySelector('.cover').offsetWidth;
-    var right = book.getBoundingClientRect().left + book.offsetWidth * .75 + cover * .8 + 8;
-    shelf.style.setProperty('--s', Math.max(0, Math.round(right - shelf.getBoundingClientRect().right + 24)));
-  }
-  book.addEventListener('pointerenter', room);
-  book.addEventListener('focus', room);
-});
-
 // Under a row too long for the page, something shows how far along it you are. Under books it is a slim ruler: the line there
 // stands tall, and the ones beside it rise a little. Under cassettes it is a plain slim bar. Both can be dragged or clicked
 document.querySelectorAll('.shelf, .rack').forEach(function (shelf) {
@@ -84,7 +72,7 @@ document.querySelectorAll('.shelf, .rack').forEach(function (shelf) {
   ruler.setAttribute('aria-hidden', 'true');
   shelf.after(ruler);
 
-  // how far it scrolls, measured to the last item where it stands, as books that move aside make the shelf seem longer
+  // how far it scrolls
   function most() {
     var last = shelf.lastElementChild;
     return last.offsetLeft + last.offsetWidth - shelf.offsetLeft + parseFloat(getComputedStyle(shelf).paddingRight) - shelf.clientWidth;
@@ -123,6 +111,7 @@ document.querySelectorAll('.shelf, .rack').forEach(function (shelf) {
   ruler.addEventListener('pointermove', function (e) { if (ruler.hasPointerCapture(e.pointerId)) move(e); });
   ruler.addEventListener('lostpointercapture', function () { shelf.style.scrollSnapType = ''; });
   shelf.addEventListener('scroll', lay, { passive: true });
+  shelf.addEventListener('transitionend', lay);   // a book that opens makes the row longer
   new ResizeObserver(lay).observe(shelf);
   lay();
 });

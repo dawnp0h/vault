@@ -1,4 +1,28 @@
-// A book with reflections opens when it is clicked: the cover swings back and a library card slides up
+// A book opens when its spine is clicked: its cover slides out with the drawing. One book is open at a time, and clicking its spine again closes it
+(function () {
+  var open = null;
+  function turn(li, on) {
+    li.classList.toggle('open', on);
+    li.querySelector('.spine').setAttribute('aria-expanded', String(on));
+  }
+  document.querySelectorAll('.shelf .spine').forEach(function (spine) {
+    var li = spine.parentNode;
+    spine.addEventListener('click', function () {
+      if (open && open !== li) turn(open, false);
+      turn(li, open !== li);
+      open = open === li ? null : li;
+    });
+    // a cover that would end outside the shelf is brought into view once it is out
+    li.addEventListener('transitionend', function (e) {
+      if (e.propertyName !== 'width' || e.target !== li || open !== li) return;
+      var shelf = li.parentNode;
+      var over = li.getBoundingClientRect().right - shelf.getBoundingClientRect().right;
+      if (over > 0) shelf.scrollBy({ left: over, behavior: 'smooth' });
+    });
+  });
+})();
+
+// Read reflections, on the cover, opens the book itself: the cover swings back and a library card slides up
 // from a pocket on the first page, with them on it, newest first
 (function () {
   var box = document.getElementById('opened');
@@ -7,30 +31,23 @@
   var loan = box.querySelector('.loan');   // the library card
   var note = box.querySelector('.note');
 
-  document.querySelectorAll('.shelf .noted').forEach(function (li) {
-    var book = li.querySelector('.book');
+  document.querySelectorAll('.shelf .read').forEach(function (read) {
+    var li = read.closest('li');
     var cover = li.querySelector('.cover');
     var title = cover.querySelector('b').firstChild.textContent;   // without the subtitle
-    var author = cover.querySelector('span:not(.number)').firstChild.textContent.trim();
-    var found = li.querySelector('template').content.children;
-    var hint = document.createElement('em');
-    hint.textContent = 'Read ' + found.length + (found.length === 1 ? ' reflection' : ' reflections');
-    cover.append(hint);
-    li.setAttribute('role', 'button');
-    li.setAttribute('aria-haspopup', 'dialog');
-    li.setAttribute('aria-label', title + '. ' + hint.textContent);
+    var author = cover.querySelector('span').firstChild.textContent.trim();
 
     function open() {
       // the cover is on the outside, and again on the left once the book is open
       tome.querySelectorAll('.front i').forEach(function (side) {
-        side.replaceChildren.apply(side, [].filter.call(cover.children, function (e) { return e !== hint; }).map(function (e) {
+        side.replaceChildren.apply(side, [].filter.call(cover.children, function (e) { return e !== read; }).map(function (e) {
           if (!e.matches('.number')) return e.cloneNode(true);
           var number = document.createElement('span');
           number.textContent = e.textContent;
           return number;
         }));
       });
-      tome.classList.toggle('pale', book.classList.contains('pale'));
+      tome.style.setProperty('--c', getComputedStyle(li).getPropertyValue('--c'));
       tome.style.setProperty('--w', li.style.getPropertyValue('--w'));
       tome.style.setProperty('--h', li.style.getPropertyValue('--h'));
       tome.querySelector('.head b').textContent = title;
@@ -39,12 +56,7 @@
       box.showModal();
       note.scrollTop = 0;
     }
-    li.addEventListener('click', open);
-    li.addEventListener('keydown', function (e) {
-      if (e.key !== 'Enter' && e.key !== ' ') return;
-      e.preventDefault();
-      open();
-    });
+    read.addEventListener('click', open);
   });
 
   // closes from the cross, or from anywhere outside the card

@@ -1,14 +1,12 @@
 # Books under Reviews, one shelf per heading. Each shelf is sorted tallest first.
 # in_order: true on a shelf keeps the order written here instead.
 # subtitle: optional, shown only on the cover.
-# short: optional, a shorter author line for the spine.
-# want: true marks a book you want to read. It moves to the right end of its shelf, in grey. Remove the line once read.
-# drawing: the one-line drawing on the cover, a file in _includes/books. It draws itself when the book is picked up.
+# want: true marks a book you want to read. It moves to the right end of its shelf, as an outline. Remove the line once read.
+# drawing: the one-line drawing on the cover, a file in _includes/books. It draws itself when the book opens.
 # notes: optional, a list of reflections, newest first, each with a date and text. The book gets a ribbon with their number,
-# and opens to them when it is clicked.
-# pale: true gives a white book instead of a black one.
+# and its cover has a link that opens them.
 # year: when the first edition came out.
-# height and width: the first printed edition, in cm. thickness only sets how wide the spine looks.
+# height and width: the first printed edition, in cm. thickness and short (a shorter author line) are kept but not shown.
 - heading: Non-Fiction
   books:
     - title: Quotations from Chairman Mao Tse‑tung   # with a hyphen that does not break over two lines
@@ -38,7 +36,6 @@
       height: 24        # University of California Press, 2013
       width: 15.2
       thickness: 3.4
-      pale: true
 
     - title: Crying in H Mart
       drawing: crying-in-h-mart
@@ -78,7 +75,6 @@
       height: 19        # Random House hardcover, 2016
       width: 12.7
       thickness: 2.2
-      pale: true
 
     - title: One Man's View of the World
       drawing: one-mans-view-of-the-world
@@ -163,7 +159,6 @@
       height: 20        # Harper & Brothers hardcover, 1956
       width: 13.5
       thickness: 1.9
-      pale: true
 
     - title: How to Know a Person
       drawing: how-to-know-a-person
@@ -175,7 +170,6 @@
       height: 25        # Random House hardcover, 2023
       width: 16
       thickness: 2.6
-      pale: true
 
     - title: The Road Less Traveled
       drawing: the-road-less-traveled
@@ -262,7 +256,6 @@
       height: 24        # Dutton hardcover, 2011
       width: 15.5
       thickness: 2.6
-      pale: true
 
     - title: The Discipline of Grace
       drawing: the-discipline-of-grace
@@ -282,7 +275,6 @@
       height: 20        # from the 160-page 1945 Saunders printing; 1942 Geoffrey Bles height not found
       width: 13
       thickness: 2
-      pale: true
 
     - title: A Grief Observed
       drawing: a-grief-observed
@@ -310,7 +302,6 @@
       height: 20.2      # estimated
       width: 13.5
       thickness: 1.5
-      pale: true
 
     - title: Hit Hard
       drawing: hit-hard
@@ -319,7 +310,6 @@
       height: 20.9      # Tyndale paperback, 2019
       width: 14
       thickness: 2.1
-      pale: true
 
     - title: Pressed but Not Crushed
       drawing: pressed-but-not-crushed
@@ -330,7 +320,6 @@
       height: 20.3      # Graceworks paperback, 2024
       width: 12.7
       thickness: 2.2
-      pale: true
 
     - title: The Prodigal God
       drawing: the-prodigal-god
@@ -545,7 +534,6 @@
       height: 21
       width: 14
       thickness: 2
-      pale: true
 
     - title: 1 Samuel
       number: 9
@@ -643,7 +631,6 @@
       height: 21
       width: 14
       thickness: 2.6
-      pale: true
 
     - title: Proverbs
       number: 20
@@ -768,7 +755,6 @@
       height: 21
       width: 14
       thickness: 2
-      pale: true
 
     - title: Nahum
       number: 34
@@ -920,7 +906,6 @@
       height: 21
       width: 14
       thickness: 2
-      pale: true
 
     - title: Colossians
       number: 51
