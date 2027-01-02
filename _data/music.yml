@@ -388,6 +388,15 @@
       picture: bad-girl-good-girl.webp
       pale: true
 
+    - title: BANG BANG BANG
+      artist: BIGBANG
+      singer: "BIGBANG"
+      album: "MADE"
+      released: December 2016        # first out in June 2015
+      video: 2ips2mM7Zqw
+      chorus: 55-85
+      picture: bang-bang-bang.webp
+
 - heading: J-Pop
   tapes:
     - title: trust you

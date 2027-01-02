@@ -1,4 +1,4 @@
-// The Prelims wall of sticky notes. At the top, a coloured flag leaves one section on the page (pressing it again brings back the rest), and Concept or Card leaves only the notes of that kind, and an overarching tag, such as Pathology, only the notes that have it.
+// The Prelims wall of sticky notes. At the top, a stroke of paint leaves one section on the page (pressing it again brings back the rest), and Concept or Card leaves only the notes of that kind, and an overarching tag, such as Pathology, only the notes that have it.
 // Under a section's name, its own parts, such as Metabolism under Biochemistry, leave only the notes of that part in that section
 (function () {
   var topics = [].slice.call(document.querySelectorAll('.topic'));

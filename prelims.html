@@ -7,7 +7,7 @@ permalink: /prelims/
 <h2>Flashcards <small>USMLE Step 1</small></h2>
 <div>
 <ul class="flags" aria-label="Choose a section" hidden>
-{% for topic in site.data.step1 %}<li><button type="button" data-topic="{{ topic.id }}" aria-pressed="false"{% if topic.notes.size == 0 or topic.notes == nil %} class="bare"{% endif %}><span>{{ topic.name | escape | replace: "/", "/<wbr>" }}</span>{% if topic.notes.size > 0 %}<small>{{ topic.notes.size }}</small>{% endif %}</button></li>
+{% for topic in site.data.step1 %}<li><button type="button" data-topic="{{ topic.id }}" aria-pressed="false"{% if topic.notes.size == 0 or topic.notes == nil %} class="bare"{% endif %}><i aria-hidden="true" style="--x:{{ forloop.index0 | modulo: 4 }};--y:{{ forloop.index0 | divided_by: 4 }}"></i><span>{{ topic.name | escape | replace: "/", "/<wbr>" }}{% if topic.notes.size > 0 %}&nbsp;<small>{{ topic.notes.size }}</small>{% endif %}</span></button></li>
 {% endfor %}</ul>
 <div class="tags kinds" role="group" aria-label="Show only" hidden><button class="tag" type="button" aria-pressed="false">Concept</button><button class="tag" type="button" aria-pressed="false">Card</button></div>
 {% assign usual = "Embryology,Anatomy,Physiology,Pathology,Pharmacology" | split: "," %}{% assign used = site.data.step1 | map: "notes" | flatten | map: "tags" | flatten | uniq %}<div class="tags wide" role="group" aria-label="Show only, in every section" hidden>{% for tag in usual %}{% if used contains tag %}<button class="tag" type="button" aria-pressed="false">{{ tag }}</button>{% endif %}{% endfor %}</div>

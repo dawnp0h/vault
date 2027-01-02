@@ -31,6 +31,7 @@
     tome.querySelector('.head b').textContent = name(li);
     tome.querySelector('.head span').textContent = cover.querySelector('span:not(.number)').firstChild.textContent.trim();
     note.replaceChildren(notes ? notes.content.cloneNode(true) : '');
+    note.querySelectorAll('.chapters button').forEach(function (b) { if (seen.has(name(li) + b.textContent.trim())) b.classList.add('seen'); });
     if (word) {
       var found = document.createElement('div');
       found.className = 'found-word';
@@ -42,28 +43,52 @@
     note.scrollTop = 0;
   }
 
-  // a chapter, and back to all of them
+  // A chapter opens like a window of an advent calendar: its door swings open, and the paper behind it grows from there to fill the card.
+  // Going back shrinks it into its window again, and the door stays ajar
+  var seen = new Set();
+  function still() { return window.calm && window.calm() || matchMedia('(prefers-reduced-motion: reduce)').matches; }
+  // the window's place on the card, as what has to be cut away on each side
+  function place(chapter) {
+    var x = chapter.offsetLeft - note.offsetLeft, y = chapter.offsetTop - note.offsetTop - note.scrollTop;
+    return 'inset(' + [y, note.clientWidth - x - chapter.offsetWidth, note.clientHeight - y - chapter.offsetHeight, x].map(function (n) { return Math.max(0, n) + 'px'; }).join(' ') + ' round 3px)';
+  }
   note.addEventListener('click', function (e) {
     var chapter = e.target.closest('.chapters button');
-    if (!chapter) return;
-    var whole = [].slice.call(note.childNodes);
-    var at = note.scrollTop;
+    if (!chapter || note.querySelector('.opening')) return;
     var head = tome.querySelector('.head b');
     var title = head.textContent;
-    var back = document.createElement('button');
-    back.type = 'button';
-    back.className = 'back';
-    back.textContent = 'All chapters';
-    head.textContent = title + ' ' + chapter.textContent;
-    note.replaceChildren(back, chapter.nextElementSibling.content.cloneNode(true));
-    note.scrollTop = 0;
-    back.focus({ preventScroll: true });
-    back.addEventListener('click', function () {
-      head.textContent = title;
-      note.replaceChildren.apply(note, whole);
-      note.scrollTop = at;
-      chapter.focus({ preventScroll: true });
-    });
+    chapter.classList.add('opening');
+    setTimeout(function () {
+      if (!chapter.isConnected || !box.open) return;   // closed in the meantime
+      var number = chapter.querySelector('.door').textContent;
+      var whole = [].slice.call(note.childNodes);
+      var at = note.scrollTop;
+      var from = place(chapter);
+      var back = document.createElement('button');
+      back.type = 'button';
+      back.className = 'back';
+      back.textContent = 'All chapters';
+      head.textContent = (title === 'Psalms' ? 'Psalm' : title) + ' ' + number;
+      note.replaceChildren(back, chapter.nextElementSibling.content.cloneNode(true));
+      note.scrollTop = 0;
+      back.focus({ preventScroll: true });
+      if (!still()) note.animate([{ clipPath: from, backgroundColor: '#fff' }, { clipPath: 'inset(0 round 3px)', backgroundColor: 'rgb(255 255 255 / 0)' }], { duration: 520, easing: 'cubic-bezier(.3, .7, .2, 1)' });
+      seen.add(title + number);
+      back.addEventListener('click', function () {
+        function home() {
+          head.textContent = title;
+          note.replaceChildren.apply(note, whole);
+          note.scrollTop = at;
+          chapter.focus({ preventScroll: true });
+          chapter.classList.add('seen');
+          chapter.offsetWidth;   // the door starts from wide open
+          chapter.classList.remove('opening');
+        }
+        if (still()) return home();
+        back.disabled = true;
+        note.animate([{ clipPath: 'inset(0 round 3px)' }, { clipPath: from }], { duration: 300, easing: 'cubic-bezier(.5, 0, .8, .4)' }).onfinish = function () { if (back.isConnected) home(); };
+      });
+    }, still() ? 0 : 430);
   });
 
   document.querySelectorAll('.shelf .noted').forEach(function (li) {
@@ -101,5 +126,5 @@
   });
 
   // closes from the cross, or from anywhere outside the card
-  box.addEventListener('click', function (e) { if (!e.target.closest('.loan')) box.close(); });
+  box.addEventListener('click', function (e) { if (e.composedPath().indexOf(loan) < 0) box.close(); });
 })();

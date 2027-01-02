@@ -104,16 +104,18 @@ header .menu nav { position: static; display: grid; grid-template-columns: auto 
 /* Prelims: a wall of sticky notes, in one section for each of the exam's categories, each category on its own colour of paper.
    A card has the question above a line and the answer under it, in red pen */
 .flags[hidden], .topic[hidden], .board [hidden] { display: none !important; }
-/* page flags at the top, one for each section in the colour of its notes; the chosen one is pulled out further */
-section .flags { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px 18px; }
+/* the sections at the top, like paints tried out on a palette: a thick stroke of oil paint for each, near the colour of its notes, with its name below. One with nothing in it yet is faint */
+section .flags { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 20px; }
 section .flags li { margin: 0; }
-.flags button { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: calc(100% - 12px); height: 100%; min-height: 34px; padding: 6px 12px; border: 0; border-radius: 0 3px 3px 0; background: linear-gradient(90deg, rgb(0 0 0 / .07), transparent 16px), var(--paper); color: #24262c; font: inherit; font-size: 13.5px; line-height: 1.3; text-align: left; box-shadow: 0 4px 5px -3px rgb(0 0 0 / .26); cursor: pointer; transition: width .25s ease, opacity .25s ease; }
-.flags small { flex: none; font-size: 12px; color: #55585f; }
-.flags .bare span { color: #5b5e66; }
-.flags button[aria-pressed=true] { width: 100%; font-weight: 600; }
-.flags:has([aria-pressed=true]) button[aria-pressed=false] { opacity: .65; }
-.flags button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
-@media (hover: hover) { .flags button:hover { width: 100%; opacity: 1 !important; } }
+.flags button { display: flex; flex-direction: column; justify-content: flex-start; width: 100%; height: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: 12.5px; line-height: 1.35; text-align: left; cursor: pointer; transition: opacity .25s ease; }
+.flags i { display: block; width: 100%; max-width: 104px; aspect-ratio: 360 / 116; margin: 0 0 4px -3px; background: url(strokes.webp) calc(var(--x) * 100% / 3) calc(var(--y) * 100% / 3) / 400% 400%; }
+.flags small { margin-left: 2px; font-weight: 400; font-size: 11px; color: var(--quiet); }
+.flags .bare i { opacity: .32; }
+.flags .bare span { color: var(--quiet); }
+.flags button[aria-pressed=true] span { font-weight: 600; }
+.flags:has([aria-pressed=true]) button[aria-pressed=false] { opacity: .4; }
+.flags button:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
+@media (hover: hover) { .flags:has(button:hover) button:not(:hover, [aria-pressed=true]) { opacity: .4; } .flags button:hover { opacity: 1 !important; } }
 .topic h2 { padding-right: 16px; }
 /* lettered in Dawn's own handwriting: a font drawn from photos of the paper notes */
 @font-face { font-family: "Sticky Note Hand"; src: url(fonts/sticky-note-hand.woff2) format("woff2"); font-display: swap; }
@@ -123,11 +125,11 @@ section .flags li { margin: 0; }
 .board mark { display: inline-block; padding: 1px 7px 0; border: 1.3px solid currentColor; background: none; color: inherit; }
 section .board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 section .board li + li { margin-top: 0; }
-.topic:nth-of-type(5n + 2), .flags li:nth-child(5n + 1) { --paper: #f4ecc8; }
-.topic:nth-of-type(5n + 3), .flags li:nth-child(5n + 2) { --paper: #f2d9cf; }
-.topic:nth-of-type(5n + 4), .flags li:nth-child(5n + 3) { --paper: #d5e3d3; }
-.topic:nth-of-type(5n), .flags li:nth-child(5n + 4) { --paper: #d3e0ec; }
-.topic:nth-of-type(5n + 1), .flags li:nth-child(5n) { --paper: #e2d8ea; }
+.topic:nth-of-type(5n + 2) { --paper: #f4ecc8; }
+.topic:nth-of-type(5n + 3) { --paper: #f2d9cf; }
+.topic:nth-of-type(5n + 4) { --paper: #d5e3d3; }
+.topic:nth-of-type(5n) { --paper: #d3e0ec; }
+.topic:nth-of-type(5n + 1) { --paper: #e2d8ea; }
 /* square, or as tall as the longest card in its row, with a darker strip where the glue is */
 .board .single { position: relative; display: flex; flex-direction: column; min-height: 198px; padding: 18px 16px; background: linear-gradient(rgb(0 0 0 / .05), transparent 22px), var(--paper); color: var(--pen); font: 400 calc(21px * var(--size, 1))/1.24 var(--hand); box-shadow: 0 9px 11px -6px rgb(0 0 0 / .28); }
 section .board .single p { margin: 0; color: inherit; font-size: inherit; white-space: pre-line; overflow-wrap: break-word; }
@@ -203,8 +205,8 @@ section .board .kind.subjects { margin: auto 0 0; padding-top: 12px; }
 @media (max-width: 900px) and (min-width: 601px) { section .board { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } .board .single { min-height: 200px; } }
 @media (max-width: 760px) { .stages { grid-template-columns: minmax(0, 1fr); } .concept dl div { grid-template-columns: minmax(0, 1fr); gap: 8px; } }
 @media (max-width: 600px) {
-  section .flags { gap: 7px 8px; }
-  .flags button { width: calc(100% - 6px); padding: 6px 9px; font-size: 12.5px; gap: 6px; }
+  section .flags { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 12px; }
+  .flags button { font-size: 12px; }
   section .board { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   .board .single { min-height: 164px; padding: 14px 12px; font-size: calc(18.5px * var(--size, 1)); line-height: 1.2; }
   .board .concept { padding: 16px 16px 18px; }
@@ -526,10 +528,23 @@ ul + h3, .music + h3, .stream + h3 { margin-top: 56px; }
 /* a book of the Bible: a small number for each chapter, filled in once it has been studied. One with a reflection is a button that opens it */
 .chapters h5 { margin: 0 0 8px; font: 700 12px/1.4 var(--typed); }
 .chapters ol { display: grid; grid-template-columns: repeat(auto-fill, minmax(27px, 1fr)); gap: 4px; margin: 0; padding: 0 0 12px; list-style: none; }
-.chapters :is(span, button) { display: block; box-sizing: border-box; width: 100%; height: 25px; padding: 0; border: 1px solid #c9ccd3; border-radius: 3px; background: #fff; color: #666b76; font: 11.5px/23px var(--typed); text-align: center; }
-.chapters .read { border-color: #15171c; background: #15171c; color: #fff; }
-.chapters button { cursor: pointer; }
-.chapters button:hover { background: #3c404a; }
+.chapters li > :is(span, button) { display: block; box-sizing: border-box; width: 100%; height: 25px; padding: 0; border: 1px solid #c9ccd3; border-radius: 3px; background: #fff; color: #666b76; font: 11.5px/23px var(--typed); text-align: center; }
+.chapters li > .read { border-color: #15171c; background: #15171c; color: #fff; }
+/* the button is a window of an advent calendar, with a black door on it that swings open on its left edge, and stays ajar once its reflection has been read */
+.chapters li > button { position: relative; background: #fff; perspective: 110px; cursor: pointer; }
+.chapters .behind { position: absolute; inset: 0; background: #fff; display: grid; place-items: center; box-shadow: inset 2px 2px 3px rgb(0 0 0 / .22); color: #15171c; }
+.tome .chapters .drawn { width: 19px; height: 19px; margin: 0; stroke-width: 5; }
+.chapters .door { position: absolute; inset: -1px; border-radius: 2px; background: #15171c; color: #fff; line-height: 25px; transform-origin: 0 50%; backface-visibility: visible; transition: transform .5s cubic-bezier(.4, 0, .2, 1); }
+.chapters .seen .door { transform: rotateY(-52deg); }
+.chapters .opening { z-index: 1; }
+.chapters .opening .door { background: #3c404a; color: transparent; transform: rotateY(-118deg); transition: transform .5s cubic-bezier(.4, 0, .2, 1), background 0s .22s, color 0s .22s; }   /* the back of the door has no number */
+@media (hover: hover) { .chapters button:not(.opening):hover .door { transform: rotateY(-38deg); } .chapters button.seen:not(.opening):hover .door { transform: rotateY(-70deg); } }
+.tome .note .drawn path { stroke: currentColor; stroke-width: inherit; }
+.tome .chapters .drawn path { animation: none; }
+/* what was behind the door: the drawing, then the reflection */
+.tome .note > .drawn { display: block; color: #15171c; flex: none; width: 92px; height: 92px; margin: 2px auto 10px; stroke-width: 1.8; }
+.tome .note > .drawn path { animation: pen 1.3s .25s cubic-bezier(.45, 0, .3, 1) backwards; }
+@media (prefers-reduced-motion: reduce) { .chapters .door { transition: none; } }
 .loan .note button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 .loan .note .back { display: block; margin: 0 0 12px; padding: 0; border: 0; background: none; color: #15171c; font: 12px/1.5 var(--typed); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .loan p { margin: 0; font: 13px/var(--line) var(--typed); white-space: pre-line; }
@@ -974,6 +989,10 @@ section .post li + li { margin-top: 0; }
   font: 11px/16px var(--typed); text-align: left; color: #15171c; transform: rotate(-1.6deg);
 }
 :is(.loan, .side-b, .print, .card, .label-back) div:nth-of-type(even) > time { transform: rotate(1.2deg); }
+/* in a book the date is stamped on the library card with a date chop instead, in violet ink that did not take evenly */
+.loan div > time { margin: 6px 0 11px -2px; padding: 2px 9px 1px; border: 1.6px solid currentColor; border-radius: 2px; background: none; clip-path: none; color: #4a3796; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; transform: rotate(-2.4deg);
+  -webkit-mask: url(stamp-ink.webp) 0 0 / 180px 60px; mask: url(stamp-ink.webp) 0 0 / 180px 60px; }
+.loan div:nth-of-type(even) > time { transform: rotate(1.7deg); -webkit-mask-position: 90px 30px; mask-position: 90px 30px; }
 #chatting:has(.won) .chat { top: 24%; }   /* clear of the winner's line */
 #chatting .chat time { flex: none; order: 0; margin: 2px 0 1px; }
 .hand, .label-back div { display: flex; flex-direction: column; }

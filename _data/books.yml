@@ -575,9 +575,10 @@
 
 # Books of the Bible, in the order of the Protestant Bible: add each new one in its place.
 # chapters: how many it has, each a small number inside the book, under the reflections on the whole book (notes).
-# studied: the chapters read more deeply, which are filled in. Each has its chapter and, if there are any, its own notes, which open when it is clicked:
+# studied: the chapters read more deeply, which are filled in. Each has its chapter and, if there are any, its own notes, which open when it is clicked, like the door of an advent calendar:
 #      studied:
 #        - chapter: 8
+#          picture: romans-8     # optional: a line drawing in _includes/chapters, behind its door
 #          notes:
 #            - date: "1 January 2027, 5:04 pm"
 #              text: "..."
@@ -587,6 +588,7 @@
   books:
     - title: Genesis
       number: 1
+      chapters: 50
       drawing: genesis
       author: Old Testament
       height: 21
@@ -595,6 +597,7 @@
 
     - title: Exodus
       number: 2
+      chapters: 40
       drawing: exodus
       author: Old Testament
       height: 21
@@ -604,6 +607,7 @@
 
     - title: Leviticus
       number: 3
+      chapters: 27
       drawing: leviticus
       author: Old Testament
       height: 21
@@ -613,6 +617,7 @@
 
     - title: Numbers
       number: 4
+      chapters: 36
       drawing: numbers
       author: Old Testament
       height: 21
@@ -622,6 +627,7 @@
 
     - title: Deuteronomy
       number: 5
+      chapters: 34
       drawing: deuteronomy
       author: Old Testament
       height: 21
@@ -631,6 +637,7 @@
 
     - title: Joshua
       number: 6
+      chapters: 24
       drawing: joshua
       author: Old Testament
       height: 21
@@ -640,6 +647,7 @@
 
     - title: Judges
       number: 7
+      chapters: 21
       drawing: judges
       author: Old Testament
       height: 21
@@ -649,6 +657,7 @@
 
     - title: Ruth
       number: 8
+      chapters: 4
       drawing: ruth
       author: Old Testament
       height: 21
@@ -657,14 +666,19 @@
 
     - title: 1 Samuel
       number: 9
+      chapters: 31
       drawing: 1-samuel
       author: Old Testament
       height: 21
       width: 14
       thickness: 2
+      notes:
+        - date: "2 January 2027, 3:44 pm"
+          text: "1 Samuel with Ps PL was one of the best Bible studies I've ever done. We used the book by Tim Chester."
 
     - title: 2 Samuel
       number: 10
+      chapters: 24
       drawing: 2-samuel
       author: Old Testament
       height: 21
@@ -674,6 +688,7 @@
 
     - title: 1 Kings
       number: 11
+      chapters: 22
       drawing: 1-kings
       author: Old Testament
       height: 21
@@ -683,6 +698,7 @@
 
     - title: 2 Kings
       number: 12
+      chapters: 25
       drawing: 2-kings
       author: Old Testament
       height: 21
@@ -692,6 +708,7 @@
 
     - title: 1 Chronicles
       number: 13
+      chapters: 29
       drawing: 1-chronicles
       author: Old Testament
       height: 21
@@ -701,6 +718,7 @@
 
     - title: 2 Chronicles
       number: 14
+      chapters: 36
       drawing: 2-chronicles
       author: Old Testament
       height: 21
@@ -710,6 +728,7 @@
 
     - title: Ezra
       number: 15
+      chapters: 10
       drawing: ezra
       author: Old Testament
       height: 21
@@ -719,6 +738,7 @@
 
     - title: Nehemiah
       number: 16
+      chapters: 13
       drawing: nehemiah
       author: Old Testament
       height: 21
@@ -728,6 +748,7 @@
 
     - title: Esther
       number: 17
+      chapters: 10
       drawing: esther
       author: Old Testament
       height: 21
@@ -736,6 +757,7 @@
 
     - title: Job
       number: 18
+      chapters: 42
       drawing: job
       author: Old Testament
       height: 21
@@ -745,14 +767,27 @@
 
     - title: Psalms
       number: 19
+      chapters: 150
       drawing: psalms
       author: Old Testament
       height: 21
       width: 14
       thickness: 2.6
+      studied:
+        - chapter: 1
+          picture: psalm-1
+          notes:
+            - date: "2 January 2027, 3:43 pm"
+              text: "The theme of the RCK retreat 2027. I joined one month into joining RCK."
+        - chapter: 2
+          picture: psalm-2
+          notes:
+            - date: "2 January 2027, 3:43 pm"
+              text: "The theme of the RCK retreat 2027. I joined one month into joining RCK."
 
     - title: Proverbs
       number: 20
+      chapters: 31
       drawing: proverbs
       author: Old Testament
       height: 21
@@ -762,6 +797,7 @@
 
     - title: Ecclesiastes
       number: 21
+      chapters: 12
       drawing: ecclesiastes
       author: Old Testament
       height: 21
@@ -771,6 +807,7 @@
 
     - title: Song of Songs
       number: 22
+      chapters: 8
       drawing: song-of-songs
       author: Old Testament
       height: 21
@@ -780,6 +817,7 @@
 
     - title: Isaiah
       number: 23
+      chapters: 66
       drawing: isaiah
       author: Old Testament
       height: 21
@@ -789,6 +827,7 @@
 
     - title: Jeremiah
       number: 24
+      chapters: 52
       drawing: jeremiah
       author: Old Testament
       height: 21
@@ -798,6 +837,7 @@
 
     - title: Lamentations
       number: 25
+      chapters: 5
       drawing: lamentations
       author: Old Testament
       height: 21
@@ -807,6 +847,7 @@
 
     - title: Ezekiel
       number: 26
+      chapters: 48
       drawing: ezekiel
       author: Old Testament
       height: 21
@@ -816,6 +857,7 @@
 
     - title: Daniel
       number: 27
+      chapters: 12
       drawing: daniel
       author: Old Testament
       height: 21
@@ -825,6 +867,7 @@
 
     - title: Hosea
       number: 28
+      chapters: 14
       drawing: hosea
       author: Old Testament
       height: 21
@@ -833,6 +876,7 @@
 
     - title: Joel
       number: 29
+      chapters: 3
       drawing: joel
       author: Old Testament
       height: 21
@@ -842,6 +886,7 @@
 
     - title: Amos
       number: 30
+      chapters: 9
       drawing: amos
       author: Old Testament
       height: 21
@@ -851,6 +896,7 @@
 
     - title: Obadiah
       number: 31
+      chapters: 1
       drawing: obadiah
       author: Old Testament
       height: 21
@@ -860,6 +906,7 @@
 
     - title: Jonah
       number: 32
+      chapters: 4
       drawing: jonah
       author: Old Testament
       height: 21
@@ -869,6 +916,7 @@
 
     - title: Micah
       number: 33
+      chapters: 7
       drawing: micah
       author: Old Testament
       height: 21
@@ -877,6 +925,7 @@
 
     - title: Nahum
       number: 34
+      chapters: 3
       drawing: nahum
       author: Old Testament
       height: 21
@@ -886,6 +935,7 @@
 
     - title: Habakkuk
       number: 35
+      chapters: 3
       drawing: habakkuk
       author: Old Testament
       height: 21
@@ -895,6 +945,7 @@
 
     - title: Zephaniah
       number: 36
+      chapters: 3
       drawing: zephaniah
       author: Old Testament
       height: 21
@@ -904,6 +955,7 @@
 
     - title: Haggai
       number: 37
+      chapters: 2
       drawing: haggai
       author: Old Testament
       height: 21
@@ -913,6 +965,7 @@
 
     - title: Zechariah
       number: 38
+      chapters: 14
       drawing: zechariah
       author: Old Testament
       height: 21
@@ -922,6 +975,7 @@
 
     - title: Malachi
       number: 39
+      chapters: 4
       drawing: malachi
       author: Old Testament
       height: 21
@@ -931,6 +985,7 @@
 
     - title: Matthew
       number: 40
+      chapters: 28
       drawing: matthew
       author: New Testament
       height: 21
@@ -940,6 +995,7 @@
 
     - title: Mark
       number: 41
+      chapters: 16
       drawing: mark
       author: New Testament
       height: 21
@@ -948,6 +1004,7 @@
 
     - title: Luke
       number: 42
+      chapters: 24
       drawing: luke
       author: New Testament
       height: 21
@@ -957,6 +1014,7 @@
 
     - title: John
       number: 43
+      chapters: 21
       drawing: john
       author: New Testament
       height: 21
@@ -966,6 +1024,7 @@
 
     - title: Acts
       number: 44
+      chapters: 28
       drawing: acts
       author: New Testament
       height: 21
@@ -975,6 +1034,7 @@
 
     - title: Romans
       number: 45
+      chapters: 16
       drawing: romans
       author: New Testament
       height: 21
@@ -984,6 +1044,7 @@
 
     - title: 1 Corinthians
       number: 46
+      chapters: 16
       drawing: 1-corinthians
       author: New Testament
       height: 21
@@ -993,6 +1054,7 @@
 
     - title: 2 Corinthians
       number: 47
+      chapters: 13
       drawing: 2-corinthians
       author: New Testament
       height: 21
@@ -1002,6 +1064,7 @@
 
     - title: Galatians
       number: 48
+      chapters: 6
       drawing: galatians
       author: New Testament
       height: 21
@@ -1011,6 +1074,7 @@
 
     - title: Ephesians
       number: 49
+      chapters: 6
       drawing: ephesians
       author: New Testament
       height: 21
@@ -1020,6 +1084,7 @@
 
     - title: Philippians
       number: 50
+      chapters: 4
       drawing: philippians
       author: New Testament
       height: 21
@@ -1028,6 +1093,7 @@
 
     - title: Colossians
       number: 51
+      chapters: 4
       drawing: colossians
       author: New Testament
       height: 21
@@ -1037,6 +1103,7 @@
 
     - title: 1 Thessalonians
       number: 52
+      chapters: 5
       drawing: 1-thessalonians
       author: New Testament
       height: 21
@@ -1046,6 +1113,7 @@
 
     - title: 2 Thessalonians
       number: 53
+      chapters: 3
       drawing: 2-thessalonians
       author: New Testament
       height: 21
@@ -1055,6 +1123,7 @@
 
     - title: 1 Timothy
       number: 54
+      chapters: 6
       drawing: 1-timothy
       author: New Testament
       height: 21
@@ -1064,6 +1133,7 @@
 
     - title: 2 Timothy
       number: 55
+      chapters: 4
       drawing: 2-timothy
       author: New Testament
       height: 21
@@ -1073,6 +1143,7 @@
 
     - title: Titus
       number: 56
+      chapters: 3
       drawing: titus
       author: New Testament
       height: 21
@@ -1082,6 +1153,7 @@
 
     - title: Philemon
       number: 57
+      chapters: 1
       drawing: philemon
       author: New Testament
       height: 21
@@ -1091,6 +1163,7 @@
 
     - title: Hebrews
       number: 58
+      chapters: 13
       drawing: hebrews
       author: New Testament
       height: 21
@@ -1100,6 +1173,7 @@
 
     - title: James
       number: 59
+      chapters: 5
       drawing: james
       author: New Testament
       height: 21
@@ -1109,6 +1183,7 @@
 
     - title: 1 Peter
       number: 60
+      chapters: 5
       drawing: 1-peter
       author: New Testament
       height: 21
@@ -1118,6 +1193,7 @@
 
     - title: 2 Peter
       number: 61
+      chapters: 3
       drawing: 2-peter
       author: New Testament
       height: 21
@@ -1127,6 +1203,7 @@
 
     - title: 1 John
       number: 62
+      chapters: 5
       drawing: 1-john
       author: New Testament
       height: 21
@@ -1136,6 +1213,7 @@
 
     - title: 2 John
       number: 63
+      chapters: 1
       drawing: 2-john
       author: New Testament
       height: 21
@@ -1145,6 +1223,7 @@
 
     - title: 3 John
       number: 64
+      chapters: 1
       drawing: 3-john
       author: New Testament
       height: 21
@@ -1154,6 +1233,7 @@
 
     - title: Jude
       number: 65
+      chapters: 1
       drawing: jude
       author: New Testament
       height: 21
@@ -1163,6 +1243,7 @@
 
     - title: Revelation
       number: 66
+      chapters: 22
       drawing: revelation
       author: New Testament
       height: 21

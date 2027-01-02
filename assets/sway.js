@@ -55,4 +55,15 @@
       if (paper) push(paper, by);
     }
   }, { capture: true, passive: true });
+
+  // a book's card sways too when everything on it fits, or nearly, so that there is next to nothing to scroll: a short list of chapters, or a short reflection
+  function nudge(target, by) {
+    var words = target.closest && target.closest('.loan .note');
+    if (!words || !by || words.scrollHeight > words.clientHeight + 60 || window.calm && window.calm()) return;
+    push(words.closest('.loan'), Math.max(-30, Math.min(30, by)));
+  }
+  var finger = 0;
+  addEventListener('wheel', function (e) { nudge(e.target, e.deltaY); }, { passive: true });
+  addEventListener('touchstart', function (e) { finger = e.touches[0].clientY; }, { passive: true });
+  addEventListener('touchmove', function (e) { nudge(e.target, finger - e.touches[0].clientY); finger = e.touches[0].clientY; }, { passive: true });
 })();
