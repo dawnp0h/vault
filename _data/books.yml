@@ -582,6 +582,7 @@
 #          notes:
 #            - date: "1 January 2027, 5:04 pm"
 #              text: "..."
+# hebrew, beside text: a Hebrew word that is in the text, so that it is set from right to left in a Hebrew font
 # They have no single author or first edition, so the part of the Bible stands in for the author and the sizes only set how they look.
 - heading: Bible
   in_order: true
@@ -594,6 +595,13 @@
       height: 21
       width: 14
       thickness: 2.2
+      studied:
+        - chapter: 1
+          picture: genesis-1
+          notes:
+            - date: "2 January 2027, 5:13 pm"
+              hebrew: "זֶרַע"
+              text: "Genesis 1:11–12: zeraʿ (זֶרַע) covers both seed and offspring."
 
     - title: Exodus
       number: 2

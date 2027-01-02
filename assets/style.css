@@ -555,6 +555,7 @@ ul + h3, .music + h3, .stream + h3 { margin-top: 56px; }
 .loan .note button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 .loan .note .back { display: block; margin: 0 0 12px; padding: 0; border: 0; background: none; color: #15171c; font: 12px/1.5 var(--typed); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .loan p { margin: 0; font: 13px/var(--line) var(--typed); white-space: pre-line; }
+.loan [lang=he] { font: 1.35em/1 "SBL Hebrew", "Arial Hebrew", "Times New Roman", "Noto Serif Hebrew", "Noto Sans Hebrew", "FreeSerif", serif; }   /* fonts that place the vowel marks well */
 .tome .pocket { position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--page) * .2); display: flex; flex-direction: column; align-items: center; justify-content: center; filter: drop-shadow(0 -2px 3px rgb(0 0 0 / .2)); }
 .tome .pocket::before { content: ""; position: absolute; inset: 0; background: #e4e5e8; clip-path: polygon(0 0, 30% 0, 36% 20%, 64% 20%, 70% 0, 100% 0, 100% 100%, 0 100%); }
 .tome .pocket em { position: relative; margin-top: 12px; font: italic 600 20px/1 "Cormorant Garamond", serif; color: #33363e; }
