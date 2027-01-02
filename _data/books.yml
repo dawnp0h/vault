@@ -460,6 +460,15 @@
       thickness: 2.3    # wide enough for the title on two lines
       want: true
 
+    - title: The Christian in Complete Armour
+      drawing: the-christian-in-complete-armour
+      author: William Gurnall
+      year: 1655        # the first of three parts; the others are 1658 and 1662
+      height: 19        # size of a small quarto of the time, estimated
+      width: 14
+      thickness: 3
+      want: true
+
 # Books of the Bible, in the order of the Protestant Bible: add each new one in its place.
 # They have no single author or first edition, so the part of the Bible stands in for the author and the sizes only set how they look.
 - heading: Bible
