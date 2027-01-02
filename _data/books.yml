@@ -554,7 +554,9 @@
       height: 20.3      # Crossway hardcover, 2020
       width: 13.3
       thickness: 2.2
-      want: true
+      notes:
+        - date: "2 January 2027, 9:59 pm"
+          text: "Gentle and Lowly focuses heavily on the emotional side of Christ's person. Ortlund wants readers to see not only what Christ has done, but how he feels towards sinners and sufferers. While this is often moving, he sometimes seems to infer Jesus' inner emotional life with more confidence than the biblical text allows. The book is also somewhat long-winded: its central point, that Christ's heart is naturally drawn towards the weak and sinful, is clear early on, and later chapters often restate it rather than develop it."
 
     - title: The Pursuit of Holiness
       drawing: the-pursuit-of-holiness
