@@ -1,6 +1,6 @@
 // A book with reflections opens when it is clicked: the cover swings back and a library card slides up
 // from a pocket on the first page, with them on it, newest first.
-// A book of the Bible has its chapters under the reflections on the whole book; one with a reflection of its own opens it in their place.
+// A book of the Bible has its chapters above the reflections on the whole book; one with a reflection of its own opens it in their place.
 // A book named on a word's card in Vocabulary opens from there too, with the word on its library card
 (function () {
   var box = document.getElementById('opened');
