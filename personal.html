@@ -108,7 +108,7 @@ permalink: /personal/
 <div>
 <p class="seek" hidden><input type="search" placeholder="I’m looking for..." aria-label="I’m looking for a quote, a word or a phrase" autocomplete="off" spellcheck="false"><span role="status"></span></p>
 </div>
-{% if site.data.quotes.size > 0 %}<div class="part">
+{% if site.data.quotes.size > 0 %}<div class="part" data-all="{{ site.data.quotes.size }} quotes">
 <h3>Quotes <span class="n">({{ site.data.quotes.size }})</span></h3>
 <div>
 {% for quote in site.data.quotes %}<figure class="said">
@@ -121,10 +121,11 @@ permalink: /personal/
 </div>{% endif %}
 {% assign phrases = "" | split: "" %}{% assign single = phrases %}{% for card in words %}{% if card.kind contains "phrase" %}{% assign phrases = phrases | push: card %}{% else %}{% assign single = single | push: card %}{% endif %}{% endfor %}
 {% for part in (1..2) %}{% if part == 1 %}{% assign cards = single %}{% assign called = "Vocabulary" %}{% else %}{% assign cards = phrases %}{% assign called = "Phrases" %}{% endif %}{% if cards.size > 0 %}
-<div class="part">
+<div class="part" data-all="{{ cards.size }} {% if part == 1 %}words{% else %}phrases{% endif %}">
 <div>
 <h3>{{ called }} <span class="n">({{ cards.size }})</span></h3>
 {% if part == 1 %}<div class="find" hidden>
+<input type="search" placeholder="Find in Vocabulary" aria-label="Find in Vocabulary" autocomplete="off" spellcheck="false">
 <p id="find-word">Find by book</p>
 <div class="tags" role="group" aria-labelledby="find-word">{% assign sources = words | map: "book" | uniq | sort_natural %}{% for source in sources %}<button class="tag" type="button" aria-pressed="false">{{ source | escape }}</button>{% endfor %}</div>
 <p><span role="status"></span> <button class="all" type="button" hidden>Show all</button></p>

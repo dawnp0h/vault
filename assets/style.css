@@ -972,10 +972,11 @@ section .post li + li { margin-top: 0; }
 /* Quotes, Vocabulary and Phrases: a bar to find one, then each quote in the hand of the site's name, with who said it below */
 .seek { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; margin: 0 0 52px; }
 .seek[hidden] { display: none; }
-.seek input { flex: 1 1 240px; min-width: 0; max-width: 420px; height: 44px; padding: 0 2px; border: 0; border-bottom: 1px solid var(--ink); border-radius: 0; background: none; color: var(--ink); font: italic 600 22px/1.2 "Cormorant Garamond", serif; appearance: none; }
-.seek input::placeholder { color: var(--quiet); opacity: 1; }
-.seek input::-webkit-search-cancel-button { filter: grayscale(1); cursor: pointer; }
-.seek input:focus-visible { outline: 0; box-shadow: 0 1px 0 var(--ink); }
+:is(.seek, .part .find) input { flex: 1 1 240px; min-width: 0; max-width: 420px; height: 44px; padding: 0 2px; border: 0; border-bottom: 1px solid var(--ink); border-radius: 0; background: none; color: var(--ink); font: italic 600 22px/1.2 "Cormorant Garamond", serif; appearance: none; }
+:is(.seek, .part .find) input::placeholder { color: var(--quiet); opacity: 1; }
+:is(.seek, .part .find) input::-webkit-search-cancel-button { filter: grayscale(1); cursor: pointer; }
+:is(.seek, .part .find) input:focus-visible { outline: 0; box-shadow: 0 1px 0 var(--ink); }
+.part .find input { box-sizing: border-box; width: 100%; height: 38px; margin: 12px 0 2px; font-size: 19px; }
 .seek span { color: var(--quiet); font-size: 14px; }
 .said { max-width: 560px; margin: 0; }
 .said:not([hidden]) ~ .said { margin-top: 40px; }
@@ -994,6 +995,10 @@ section .post li + li { margin-top: 0; }
 section .part h3 { margin: 0; font: italic 600 27px/1.2 "Cormorant Garamond", serif; color: var(--ink); }
 .part h3 .n { font: 400 15px/1 "Schibsted Grotesk", system-ui, sans-serif; }
 #vocabulary { padding-bottom: 0; }
+.part > .more { grid-column: -2 / -1; justify-self: center; }
+/* folded: the first quote with the next one fading, and the top of each drawer */
+.folded .said:nth-of-type(2) { max-height: 84px; overflow: hidden; opacity: .6; mask: linear-gradient(#000 25%, transparent); }
+.folded .said:nth-of-type(n + 3) { display: none; }
 .part[hidden], .said[hidden], .drawer[hidden], .words > [hidden], .words i[hidden] { display: none; }
 .drawer { position: relative; display: grid; grid-template-columns: 250px; justify-content: end; min-height: calc(var(--tall, 212px) + 50px); align-content: end; padding-top: 22px; }
 /* the edges of more cards, behind the first */
@@ -1001,6 +1006,12 @@ section .part h3 { margin: 0; font: italic 600 27px/1.2 "Cormorant Garamond", se
 .drawer:has(.words) { align-content: start; }
 .words { max-height: 346px; margin: 0; padding: 14px 8px 0 !important; overflow: auto; scrollbar-width: none; }
 section .words > li + li { margin-top: 0; }
+.slide { position: absolute; right: 250px; width: 24px; cursor: grab; touch-action: none; }
+.slide:active { cursor: grabbing; }
+.slide[hidden], .folded .slide { display: none; }
+.slide::before, .slide i { content: ""; position: absolute; left: 10px; top: 0; width: 4px; height: 100%; border-radius: 2px; background: var(--line); }
+.slide i { background: var(--quiet); }
+.slide:is(:hover, :active) i { background: var(--ink); }
 .words > li > button { position: relative; display: block; width: 100%; height: 38px; padding: 0 14px; border: 1px solid #b9bdc7; border-bottom: 0; border-radius: 3px 3px 0 0; background: #fff; color: #15171c; font: 14px/36px var(--typed); text-align: left; cursor: pointer; }
 .words > li > button i { position: absolute; right: 14px; bottom: 100%; width: 34px; height: 15px; border: 1px solid #b9bdc7; border-bottom: 0; border-radius: 4px 4px 0 0; background: #fff; font: 700 11px/15px var(--typed); text-align: center; }
 .words > li > .long { font-size: 11.5px; letter-spacing: -.02em; }
@@ -1028,12 +1039,17 @@ section .words > li + li { margin-top: 0; }
 .entry dl { margin: 14px 0 12px; border-top: 1px solid #d5d8de; font-size: 12.5px; line-height: 1.4; }
 .entry dl div { display: grid; grid-template-columns: 92px 1fr; padding: 4px 0; border-bottom: 1px solid #d5d8de; }
 .entry dt { color: #666b76; }
+@media (min-width: 761px) and (max-width: 940px) { .entry dl div { grid-template-columns: minmax(0, 1fr); gap: 0; } }
 .entry dd { margin: 0; }
 .entry .is, .entry .is dt { font-weight: 700; color: #15171c; }
 .entry .class { margin: 10px 0 16px; font-size: 12.5px; font-weight: 700; }
 .entry .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .entry p { margin: 12px 0 8px; font-size: 14.5px; line-height: 1.5; color: #15171c; }
 .entry cite { margin-top: auto; font-size: 12.5px; line-height: 1.4; font-style: normal; color: #4b505b; }
+.folded .drawer { height: 236px; min-height: 0; box-sizing: border-box; margin: 0 -16px; padding: 22px 16px 0; overflow: clip; mask: linear-gradient(#000 52%, transparent); }   /* wider, so that the tilted card keeps its edges */
+.folded .entry { left: 16px; right: 298px; }
+.folded .words { overflow: hidden; }
+.folded .entry cite { visibility: hidden; }
 /* on a phone the card stands above the drawer */
 @media (max-width: 760px) {
   .part { grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 26px 0 48px; }
@@ -1041,6 +1057,12 @@ section .words > li + li { margin-top: 0; }
   .drawer { grid-template-columns: minmax(0, 290px); justify-content: start; padding-top: calc(var(--tall, 206px) + 56px); }
   .drawer::before { left: 20px; right: auto; bottom: auto; top: calc(var(--tall, 206px) + 44px); width: min(250px, 100% - 40px); }
   .entry { top: 4px; left: 4px; right: auto; width: min(282px, 100%); min-height: var(--tall, 206px); }
+  .slide { right: auto; left: -20px; }
+  .folded .drawer { height: 250px; }
+  .folded .entry { left: 20px; width: min(282px, 100% - 32px); }
+  .folded :is(.words, .pull) { visibility: hidden; }
+  .folded .drawer::before { display: none; }
+  .part .find input { display: block; max-width: 290px; }
 }
 @media (scripting: none) { .entry { visibility: visible; position: static; rotate: none; margin: 4px 0 14px; } .words { max-height: none; } }
 
