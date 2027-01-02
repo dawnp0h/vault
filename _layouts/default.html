@@ -12,11 +12,11 @@
 <body>
 <header>
 <a class="name" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
-<nav>
-<button class="note-link" type="button" aria-haspopup="dialog">Note</button>
-{% unless page.landing %}<a href="{{ '/professional/' | relative_url }}"{% if page.url == '/professional/' %} aria-current="page"{% endif %}>Professional</a>
-<a href="{{ '/personal/' | relative_url }}"{% if page.url == '/personal/' %} aria-current="page"{% endif %}>Personal</a>{% endunless %}
-</nav>
+{% unless page.landing %}<nav>
+{% if page.url == '/personal/' %}<button class="note-link" type="button" aria-haspopup="dialog">Note</button>
+{% endif %}<a href="{{ '/professional/' | relative_url }}"{% if page.url == '/professional/' %} aria-current="page"{% endif %}>Professional</a>
+<a href="{{ '/personal/' | relative_url }}"{% if page.url == '/personal/' %} aria-current="page"{% endif %}>Personal</a>
+</nav>{% endunless %}
 </header>
 <main>
 {{ content }}
@@ -24,8 +24,8 @@
 {% if site.data.contact.size > 0 %}<footer>
 <a class="name" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
 <div>
-{% for contact in site.data.contact %}<a href="{{ contact.link | escape }}"{% unless contact.link contains 'mailto:' %} target="_blank" rel="noopener me"{% endunless %}>{{ contact.name | escape }}</a>
+{% for contact in site.data.contact %}<a href="{{ contact.link | escape }}"{% unless contact.link contains 'mailto:' %} target="_blank" rel="noopener me"{% endunless %}>{{ contact.name | escape }}{% if contact.handle %} {{ contact.handle | escape }}{% endif %}</a>
 {% endfor %}</div>
 </footer>{% endif %}
-{% include note.html %}</body>
+{% if page.url == '/personal/' %}{% include note.html %}{% endif %}</body>
 </html>

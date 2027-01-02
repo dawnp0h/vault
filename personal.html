@@ -7,12 +7,9 @@ permalink: /personal/
 {% assign marks = "snippets|Snippets,filmography|Filmography,books|Books,music|Music,board-games|Board Games,mobile-games|Mobile Games,cultures-and-festivals|Cultures and Festivals,skincare|Skincare" | split: "," %}
 <section id="contents">
 <h2>Contents</h2>
-<div>
 <ol>
-{% for one in marks %}{% assign part = one | split: "|" %}{% assign mark = part[0] %}<li><a href="#{{ mark }}">{% include marks/{{ mark }}.html %}<b>{{ part[1] }}</b></a><button type="button" hidden><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3.5 16C6.8 10.3 11 7.5 16 7.5S25.2 10.3 28.5 16C25.2 21.7 21 24.5 16 24.5S6.8 21.7 3.5 16Z"/><path d="M16 12a4 4 0 1 0 .01 0Z"/><path class="shut-eye" d="M6.5 25.5 25.5 6.5"/></svg></button></li>
+{% for one in marks %}{% assign part = one | split: "|" %}{% assign mark = part[0] %}<li><button type="button" aria-controls="{{ mark }}" aria-expanded="false">{% include marks/{{ mark }}.html %}<b>{{ part[1] }}</b></button></li>
 {% endfor %}</ol>
-<button class="every" type="button" hidden><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3.5 16C6.8 10.3 11 7.5 16 7.5S25.2 10.3 28.5 16C25.2 21.7 21 24.5 16 24.5S6.8 21.7 3.5 16Z"/><path d="M16 12a4 4 0 1 0 .01 0Z"/><path class="shut-eye" d="M6.5 25.5 25.5 6.5"/></svg><b>Hide all</b></button>
-</div>
 </section>
 
 <section id="snippets">
