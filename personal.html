@@ -4,7 +4,7 @@ title: Personal
 permalink: /personal/
 ---
 {% comment %} each one: the id of a section below, which is also its drawing in _includes/marks, and its name {% endcomment %}
-{% assign marks = "snippets|Snippets,filmography|Filmography,books|Books,music|Music,board-games|Board Games,mobile-games|Mobile Games,cultures-and-festivals|Cultures and Festivals,skincare|Skincare" | split: "," %}
+{% assign marks = "snippets|Snippets,filmography|Filmography,books|Books,music|Music,board-games|Board Games,mobile-games|Mobile Games,cultures-and-festivals|Cultures and Festivals,skincare|Skincare Routine" | split: "," %}
 <section id="contents">
 <h2>Contents</h2>
 <ol>
@@ -176,7 +176,7 @@ permalink: /personal/
 
 <section id="skincare" class="review">
 <div>
-<h2>Reviews <small>Skincare</small></h2>
+<h2>Reviews <small>Skincare Routine</small></h2>
 <div class="find" hidden>
 <p id="care-find">Find by tag</p>
 <div class="tags" role="group" aria-labelledby="care-find">{% assign care_tags = site.data.skincare | map: "products" | flatten | map: "brand" | uniq | sort_natural %}{% for tag in care_tags %}<button class="tag" type="button" aria-pressed="false">{{ tag | escape }}</button>{% endfor %}</div>

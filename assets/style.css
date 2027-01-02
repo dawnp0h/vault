@@ -76,6 +76,7 @@ section li + li { margin-top: 14px; }
 #contents .pip { stroke-width: 2.7; }
 #contents b { position: absolute; z-index: 1; top: 100%; left: 50%; translate: -50% 0; font: italic 600 19px/1.2 "Cormorant Garamond", serif; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .2s ease; }
 #contents button:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
+#contents li:last-child b { left: auto; right: 0; translate: none; }   /* its name is long, so it ends where the row does */
 #contents button:focus-visible b { opacity: 1; }
 #contents ol:has([aria-expanded=true]) li:not(:has([aria-expanded=true])) { opacity: .35; }
 @media (min-width: 720px) { #contents ol { margin: -8px -18px 0 -22px; } }
