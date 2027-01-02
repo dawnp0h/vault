@@ -248,6 +248,9 @@
       height: 20.3      # Crossway hardcover, 2023
       width: 13.3
       thickness: 1.9
+      notes:
+        - date: "2 January 2027, 12:04 pm"
+          text: "The women’s Bible study at LCC was doing this book for the year. I heard DEJ talk about this book a lot over house dinners."
 
     - title: The Meaning of Marriage
       drawing: the-meaning-of-marriage
