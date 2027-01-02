@@ -21,10 +21,20 @@ permalink: /prelims/
 {% if own.size > 0 %}<div class="tags parts" role="group" aria-label="Show only, in {{ topic.name | escape }}" hidden>{% for part in own %}<button class="tag" type="button" aria-pressed="false">{{ part }}</button>{% endfor %}</div>{% endif %}
 </div>
 {% if topic.notes.size > 0 %}<ul class="board">
-{% for note in topic.notes %}{% if note.points %}<li class="concept" data-kind="Concept" data-parts="{{ note.tags | join: "," }}"><div class="kind"><span>Concept</span><span>{{ note.tags | join: ", " }}</span></div><h3>{{ note.title }}</h3>
+{% for note in topic.notes %}{% if note.points or note.stages %}<li class="concept" data-kind="Concept" data-parts="{{ note.tags | join: "," }}"><div class="kind"><span>Concept</span><span>{{ note.tags | join: ", " }}</span></div><h3>{{ note.title }}</h3>
 {% if note.about %}<p>{{ note.about }}</p>{% endif %}
-<dl{% unless note.points[0].hours %} class="plain"{% endunless %}>{% assign end = note.points | last %}{% for point in note.points %}<div{% if point.hours %} style="--from:{{ point.hours[0] | times: 100.0 | divided_by: end.hours[1] }}%;--to:{{ point.hours[1] | times: 100.0 | divided_by: end.hours[1] }}%"{% endif %}><dt><b>{{ point.name }}</b>{% if point.hours %}<span>{{ point.hours | join: "–" }} hours</span><i aria-hidden="true"></i>{% endif %}</dt>{% if point.text %}<dd>{{ point.text }}</dd>{% endif %}</div>
-{% endfor %}</dl>{% if note.source %}<a href="{{ note.source | escape }}" target="_blank" rel="noopener">Source</a>{% endif %}</li>
+{% if note.graph %}{% assign at = note.graph.at %}<div class="graph" role="img" aria-label="Graph of {{ note.title | escape }}. {{ note.graph.label | escape }}: {% for point in note.points %}{{ point.name | escape }}, {{ point.hours | join: " to " }}{% unless forloop.last %}; {% endunless %}{% endfor %}.">
+{% for hour in at %}<i style="left:{{ note.graph.place[forloop.index0] }}%"></i>{% endfor %}
+{% for point in note.points %}{% for hour in at %}{% if hour == point.hours[0] %}{% assign from = note.graph.place[forloop.index0] %}{% endif %}{% if hour == point.hours[1] %}{% assign to = note.graph.place[forloop.index0] %}{% endif %}{% endfor %}<div{% if from > 60 %} class="late"{% endif %} style="--from:{{ from }}%;--long:{{ to | minus: from }}%;--rest:{{ 100 | minus: to }}%"><span>{{ point.short | default: point.name }}</span><b></b></div>
+{% endfor %}<p>{% for hour in at %}<span style="left:{{ note.graph.place[forloop.index0] }}%">{{ hour }}</span>{% endfor %}</p>
+<em>{{ note.graph.label }}</em>
+</div>{% endif %}
+{% if note.stages %}{% assign ways = "motor,social,verbal" | split: "," %}<p class="key"><span><i class="motor" aria-hidden="true">M</i> Motor</span> <span><i class="social" aria-hidden="true">S</i> Social</span> <span><i class="verbal" aria-hidden="true">V</i> Verbal and cognitive</span></p>
+<div class="stages">{% for stage in note.stages %}<div><h4>{{ stage.name }} <small>{{ stage.age }}</small></h4>
+<dl>{% for step in stage.steps %}<div><dt>{{ step.at }}</dt><dd>{% for way in ways %}{% if step[way] %}<span><i class="{{ way }}" role="img" aria-label="{{ way | capitalize }}:">{{ way | slice: 0 | upcase }}</i>{{ step[way] }}</span>{% endif %}{% endfor %}</dd></div>
+{% endfor %}</dl></div>{% endfor %}</div>{% else %}
+<dl{% unless note.points[0].hours %} class="plain"{% endunless %}>{% for point in note.points %}<div><dt><b>{{ point.name }}</b>{% if point.hours %}<span>{{ point.hours | join: "–" }} hours</span>{% endif %}</dt>{% if point.text %}<dd>{{ point.text }}</dd>{% endif %}</div>
+{% endfor %}</dl>{% endif %}{% if note.source %}<a href="{{ note.source | escape }}" target="_blank" rel="noopener">Source</a>{% endif %}</li>
 {% else %}<li class="single" data-kind="Card" data-parts="{{ note.tags | join: "," }}"><div class="kind">Card</div><p>{{ note.q }}</p><p class="answer">{{ note.a }}</p><div class="kind subjects">{{ note.tags | join: ", " }}</div>{% if note.source %}<a href="{{ note.source | escape }}" target="_blank" rel="noopener">Source</a>{% endif %}</li>
 {% endif %}{% endfor %}</ul>{% else %}<p class="empty">Nothing here yet.</p>{% endif %}
 </section>

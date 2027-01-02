@@ -1,7 +1,9 @@
 # The Prelims wall: one section for each chapter of First Aid for the USMLE Step 1 (2024), in its order, as Dawn asked on 2 January 2027.
 # A section with no notes says "Nothing here yet". notes holds two kinds, and the site adds the tag Card or Concept. All of them are Dawn's own notes:
 # - Card, for something straightforward: q is the question, a the answer under the line
-# - Concept, for something with more to it: title, about, and points, each with a name and text. hours draws a bar for when it comes
+# - Concept, for something with more to it: title, about, and points, each with a name and text. hours draws it as a bar on a graph above the points, from one of the graph's hours to another.
+#   graph: the hours marked along the bottom (at), how far along each one stands out of 100 (place), and the words under them (label). short is what a bar says, if not its name
+#   stages, in place of points: columns side by side, each with a name, an age and steps. Each step has its age (at) and what comes then, as motor, social or verbal
 # parts: the subsections of the chapter. Those in use show as tags under the section's name, and leave only their notes in that section.
 # tags: one or more, shown on the note: the section's own parts, and any of the overarching ones, which show at the top of the page and work across every section:
 #   Embryology, Anatomy, Physiology, Pathology, Pharmacology
@@ -245,20 +247,57 @@
   notes:
     - title: Alcohol withdrawal
       tags: [Pathology]
-      about: Hours since the last drink
+      graph:
+        at: [0, 3, 6, 12, 24, 36, 48, 96]
+        place: [0, 7, 14, 24, 40, 56, 72, 96]      # the early hours are spread out, so that they can be read
+        label: Hours since the last drink
       points:
         - name: Mild withdrawal
-          hours: [6, 24]
+          hours: [3, 36]
+          short: Tremors, insomnia, diaphoresis, agitation, GI upset
           text: Anxious, shaky, sweaty and unable to sleep, with palpitations and an upset stomach. Still oriented.
-        - name: Seizures
-          hours: [12, 48]
+        - name: Withdrawal seizures
+          hours: [6, 48]
           text: Generalized tonic-clonic, one or several.
         - name: Alcoholic hallucinosis
           hours: [12, 48]
-          text: Sees, hears or feels things that are not there. Still oriented, with stable vital signs.
+          short: Alcoholic hallucinosis (usually visual)
+          text: Sees, hears or feels things that are not there, most often seeing them. Still oriented, with stable vital signs.
         - name: Delirium tremens
           hours: [48, 96]
           text: Confused and agitated, with hallucinations, fever, sweating, a fast heart rate and high blood pressure.
+    - title: Normal infant and child development
+      tags: [Psychology]
+      about: The age by which most children can do each thing. Ages are approximate, and a child who is late may need checking.
+      stages:
+        - name: Infant
+          age: 0–12 months
+          steps:
+            - { at: 1 mo, motor: Lifts head when on tummy }
+            - { at: 2 mo, social: Social smile }
+            - { at: 4 mo, verbal: Turns to a voice }
+            - { at: 6 mo, motor: "Rolls, sits, moves a toy from hand to hand", social: Stranger anxiety }
+            - { at: 8 mo, motor: Crawls }
+            - { at: 9 mo, social: Separation anxiety, verbal: "Knows own name and gestures; object permanence" }
+            - { at: 10 mo, motor: "Stands; pincer grasp", verbal: "“Mama”, “dada”" }
+            - { at: 12 mo, motor: Points at things }
+            - { at: 1st year, motor: "Moro, rooting, palmar and Babinski reflexes fade" }
+        - name: Toddler
+          age: 12–36 months
+          steps:
+            - { at: 12 mo, motor: "Walks holding on, then first steps (walks by 12–18 mo)" }
+            - { at: 18 mo, motor: Goes up stairs }
+            - { at: 20 mo, motor: Eats with fork and spoon }
+            - { at: 2 yr, motor: Kicks a ball, social: "Wanders off, then comes back to parent (rapprochement)", verbal: Says 50–200 words }
+            - { at: 2–3 yr, social: "Plays beside others, not with them (parallel play)" }
+            - { at: 3 yr, social: Core gender identity, verbal: Says 300+ words }
+            - { at: Any age, motor: "Tower of cubes = 3 × age in years" }
+        - name: Preschool
+          age: 3–5 years
+          steps:
+            - { at: 3 yr, motor: Rides a tricycle, social: "Fine without parent for part of the day", verbal: Understands 1000 words }
+            - { at: 4 yr, motor: "Hops on one foot; copies a line or circle; draws a stick figure", social: "Plays with others; imaginary friends", verbal: "Full sentences, with prepositions; tells stories in detail" }
+            - { at: 5 yr, motor: "Buttons, zips and grooming" }
 - id: renal
   name: "Renal"
   parts: [Embryology, Anatomy, Physiology, Pathology, Pharmacology]
