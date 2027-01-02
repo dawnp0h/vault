@@ -1,59 +1,74 @@
 # Notable figures, each sketched in one unbroken line, gone over three times. The words show when the cursor is on a drawing.
 # drawing: a file in _includes/figures (without .html), holding the three passes.
+# tags: one or more of Entertainment, Theology, Sciences and Politics. They show with the words, and Find by tag uses them.
 # data-eyes and data-mouth in that file say where the face blinks and smiles: x, y, half the width and half the height of each.
 - name: Taylor Swift
+  tags: [Entertainment]
   years: 1989–present
   known: Writing songs that tell stories, and the record-breaking Eras Tour
   drawing: taylor-swift
 - name: John Lennox
+  tags: [Theology, Sciences]
   years: 1943–present
   known: Teaching mathematics at Oxford and writing on science and faith, including God’s Undertaker
   drawing: john-lennox
 - name: Ayaan Hirsi Ali
+  tags: [Politics]
   years: 1969–present
   known: Writing Infidel, serving in the Dutch parliament, campaigning for women’s rights, and being an early voice in New Atheism
   drawing: ayaan-hirsi-ali
 - name: Barack Obama
+  tags: [Politics]
   years: 1961–present
   known: Serving as the first Black president of the United States, and winning the 2009 Nobel Peace Prize
   drawing: barack-obama
 - name: Marie Curie
+  tags: [Sciences]
   years: 1867–1934
   known: Discovering polonium and radium, and winning Nobel Prizes in two sciences
   drawing: marie-curie
 - name: Isaac Newton
+  tags: [Theology, Sciences]
   years: 1643–1727
   known: Setting out the laws of motion and universal gravitation in the Principia
   drawing: isaac-newton
 - name: John Calvin
+  tags: [Theology]
   years: 1509–1564
   known: Leading the Reformation in Geneva and writing the Institutes of the Christian Religion
   drawing: john-calvin
 - name: Charles Spurgeon
+  tags: [Theology]
   years: 1834–1892
   known: Preaching at London’s Metropolitan Tabernacle, and writing The Treasury of David
   drawing: charles-spurgeon
 - name: Paul Farmer
+  tags: [Sciences]
   years: 1959–2022
   known: Co-founding Partners In Health to bring health care to the world’s poorest
   drawing: paul-farmer
 - name: Angela Davis
+  tags: [Politics]
   years: 1944–present
   known: Writing Women, Race and Class, and campaigning for civil rights and prison abolition
   drawing: angela-davis
 - name: Lee Kuan Yew
+  tags: [Politics]
   years: 1923–2015
   known: Being Singapore’s first prime minister and building the modern nation
   drawing: lee-kuan-yew
 - name: Dietrich Bonhoeffer
+  tags: [Theology, Politics]
   years: 1906–1945
   known: Resisting the Nazis as a pastor and writing The Cost of Discipleship
   drawing: dietrich-bonhoeffer
 - name: C. S. Lewis
+  tags: [Entertainment, Theology]
   years: 1898–1963
   known: Writing The Chronicles of Narnia and Mere Christianity
   drawing: cs-lewis
 - name: William Anders, Jim Lovell & Frank Borman
+  tags: [Sciences]
   years: Apollo 8, 1968
   known: Reading Genesis live on television while orbiting the Moon on Christmas Eve
   drawing: apollo-8

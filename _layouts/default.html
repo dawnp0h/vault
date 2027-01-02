@@ -7,17 +7,29 @@
 {% if page.excerpt or site.intro != "" %}<meta name="description" content="{{ page.excerpt | default: site.intro | strip_html | strip | truncate: 160 | escape }}">{% endif %}
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600&display=swap">
 <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<script src="{{ '/assets/view.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <link rel="alternate" type="application/atom+xml" title="{{ site.title | escape }}" href="{{ '/feed.xml' | relative_url }}">
 </head>
 <body>
 <header>
-<a class="name" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
+<div class="home"><a class="name" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
+<div class="menu"><nav aria-label="Sections">
+{% for part in site.data.menu %}<div><a href="{{ part.link | relative_url }}">{{ part.page | escape }}</a>
+<ul>{% for one in part.sections %}{% if one.id == 'vocabulary' and site.data.vocabulary.size == 0 %}{% continue %}{% endif %}<li><a href="{{ part.link | relative_url }}#{{ one.id }}">{{ one.name | escape }}</a></li>{% endfor %}</ul></div>
+{% endfor %}</nav></div></div>
 {% unless page.landing %}<nav>
 {% if page.url == '/personal/' %}<button class="note-link" type="button" aria-haspopup="dialog">Note for Personal</button>
 {% endif %}<a href="{{ '/professional/' | relative_url }}"{% if page.url == '/professional/' %} aria-current="page"{% endif %}>Professional</a>
 <a href="{{ '/personal/' | relative_url }}"{% if page.url == '/personal/' %} aria-current="page"{% endif %}>Personal</a>
+<a href="{{ '/prelims/' | relative_url }}"{% if page.url == '/prelims/' %} aria-current="page"{% endif %}>Prelims</a>
 </nav>{% endunless %}
+<div class="modes" role="group" aria-label="How this site looks">
+<button type="button" data-mode="calm" aria-pressed="false" aria-label="Reduce motion"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M6.4 17.600L17.600 6.400"/></svg></button>
+<button type="button" data-mode="night" aria-pressed="false" aria-label="Night mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.500 4.500A8 8 0 1 0 19.800 14.600A8.200 8.200 0 0 1 9.500 4.500Z"/></svg></button>
+<button type="button" data-mode="mono" aria-pressed="false" aria-label="Black and white"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="half" d="M12 4A8 8 0 0 1 12 20Z"/></svg></button>
+</div>
 </header>
+<button class="up" type="button" aria-label="Back to top" hidden><svg viewBox="0 0 60 60" aria-hidden="true"><circle class="track" cx="30" cy="30" r="27"/><circle class="far" cx="30" cy="30" r="27" pathLength="1"/><path d="M19.500 23H40.500M21.500 37.500L30 29L38.500 37.500"/></svg></button>
 <main>
 {{ content }}
 </main>

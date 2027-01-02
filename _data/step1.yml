@@ -1,0 +1,282 @@
+# The Prelims wall: one section for each chapter of First Aid for the USMLE Step 1 (2024), in its order, as Dawn asked on 2 January 2027.
+# A section with no notes says "Nothing here yet". notes holds two kinds, and the site adds the tag Card or Concept. All of them are Dawn's own notes:
+# - Card, for something straightforward: q is the question, a the answer under the line
+# - Concept, for something with more to it: title, about, and points, each with a name and text. hours draws a bar for when it comes
+# parts: the subsections of the chapter. Those in use show as tags under the section's name, and leave only their notes in that section.
+# tags: one or more, shown on the note: the section's own parts, and any of the overarching ones, which show at the top of the page and work across every section:
+#   Embryology, Anatomy, Physiology, Pathology, Pharmacology
+# \n starts a new line. <b> is bold, <u> a double underline and <mark> a box, as on the paper notes. Write &lt; for a plain <
+# source is optional: a link to where the facts were checked
+- id: biochemistry
+  name: "Biochemistry"
+  parts: [Molecular, Cellular, Laboratory Techniques, Genetics, Nutrition, Metabolism]
+  notes:
+    - q: "<b>M</b>ethylation\n(histone / DNA)"
+      tags: [Molecular, Genetics]
+      a: "Makes DNA <b>m</b>ute"
+    - q: "Ribosomal subunits for EUKARYOTES"
+      tags: [Molecular]
+      a: "40S + 60S = 80S"
+    - q: "Function of DNA polymerase I"
+      tags: [Molecular]
+      a: "Degrades <u>RNA</u> primers, replaces it with <u>DNA</u>"
+    - q: "α-amanitin @ Amanita phalloides inhibits"
+      tags: [Molecular]
+      a: "RNA polymerase II"
+    - q: "UV rays cause…"
+      tags: [Molecular]
+      a: "ENDONUCLEASE nicking of damaged DNA strand"
+    - title: "Base excision repair"
+      tags: [Molecular]
+      about: "<b>GEL</b> <b>Pl</b>ease"
+      points:
+        - name: "<b>G</b>lycosylase"
+          text: "removes altered base, creates AP site"
+        - name: "AP-<b>E</b>ndonuclease"
+          text: "cleaves 5' end"
+        - name: "AP-<b>L</b>yase"
+          text: "cleaves 3' end"
+        - name: "DNA <b>P</b>olymerase β"
+          text: "fills gap"
+        - name: "DNA <b>L</b>igase"
+          text: "seals gap"
+    - title: "tRNA arms"
+      tags: [Molecular]
+      points:
+        - name: "<b>D</b>-arm"
+          text: "allows <b>D</b>etection of tRNA by <u>aminoacyl-tRNA synthetase</u>"
+        - name: "3'-ACC-5'"
+          text: "functions as <b>ACC</b>eptor site"
+        - name: "<b>T</b>-arm"
+          text: "contains TΨC (thymidine, pseudouridine, cytidine); functions to <u><b>T</b>ETHER</u>"
+    - q: "MENKES DISEASE"
+      tags: [Cellular, Genetics, Pathology]
+      a: "↓ lysyl oxidase activity"
+    - q: "Vitamin required for TRANSAMINATION"
+      tags: [Nutrition, Metabolism]
+      a: "B₆ (pyridoxine)"
+    - q: "Alkaptonuria\nenzyme deficiency"
+      tags: [Genetics, Metabolism, Pathology]
+      a: "Homogentisate oxidase"
+    - q: "Pyruvate carboxylase\nco-factor"
+      tags: [Nutrition, Metabolism]
+      a: "<u><b>BIOTIN</b></u> (B₇)"
+    - q: "Pyruvate dehydrogenase deficiency\nTx"
+      tags: [Nutrition, Metabolism, Pathology]
+      a: "↑ intake of ketogenic nutrients\n(HIGH FAT CONTENT, ↑ lysine, ↑ leucine)"
+    - q: "ORNITHINE TRANSCARBAMYLASE DEFICIENCY (OTCD)"
+      tags: [Genetics, Metabolism, Pathology]
+      a: "→ NO MEGALOBLASTIC ANAEMIA"
+    - q: "FRUCTOSE-6-PHOSPHATE ↔ RIBOSE-5-PHOSPHATE"
+      tags: [Metabolism]
+      a: "TRANSKETOLASE"
+    - title: "NADPH"
+      tags: [Metabolism]
+      about: "Used in"
+      points:
+        - name: "Anabolic"
+          text: "fatty acid synthesis, steroid synthesis"
+        - name: "CYP450 reactions"
+        - name: "Glutathione reductase"
+        - name: "Respiratory burst"
+          text: "NADPH oxidase"
+    - q: "Hyper<u>chylomicron</u>&shy;emia\nenzyme deficiency"
+      tags: [Genetics, Metabolism, Pathology]
+      a: "Lipoprotein lipase"
+    - q: "Receptor @ hepatocyte that binds HDL"
+      tags: [Metabolism, Physiology]
+      a: "SR-B1"
+- id: immunology
+  name: "Immunology"
+  parts: [Lymphoid Structures, Cellular Components, Immune Responses, Immunosuppressants]
+  notes:
+    - q: "T-cell surface protein for signal transduction"
+      tags: [Cellular Components]
+      a: "CD3"
+    - q: "CD-cell surface protein found on macrophages"
+      tags: [Cellular Components]
+      a: "CD14\nCD40"
+    - q: "<u>IPEX</u> (Immune dysregulation, Polyendocrinopathy, Enteropathy, X-linked) syndrome"
+      tags: [Cellular Components, Immune Responses, Pathology]
+      a: "FOXP3\nautoimmunity"
+    - title: "T-cells"
+      tags: [Cellular Components]
+      about: "Surface proteins"
+      points:
+        - name: "All T-cells"
+          text: "CD3: signal transduction\nCD28: binds B7 on APC"
+        - name: "T-helper cells"
+          text: "CD4, CD40L, CXCR4 / CCR5 (HIV)"
+        - name: "T-cytotoxic"
+          text: "CD8"
+        - name: "T-reg"
+          text: "CD4, CD25"
+    - q: "Job syndrome\n(AD hyper IgE)"
+      tags: [Immune Responses, Pathology]
+      a: "Th17 cells deficiency due to STAT3 mutation"
+    - q: "Hyper-IgM syndrome\nGenetic inheritance"
+      tags: [Immune Responses, Pathology]
+      a: "X-linked recessive"
+    - q: "Abnormal cytometry test in CHRONIC GRANULOMATOUS DISEASE"
+      tags: [Immune Responses, Pathology]
+      a: "ABNORMAL DIHYDRO&shy;RHODAMINE TEST"
+    - q: "Results nitroblue tetrazolium (NBT) @ CGD"
+      tags: [Immune Responses, Pathology]
+      a: "NEGATIVE"
+    - q: "Late separation (30 d) of umbilical cord"
+      tags: [Immune Responses, Pathology]
+      a: "Leukocyte adhesion deficiency (type 1)"
+    - title: "SCID"
+      tags: [Cellular Components, Immune Responses, Pathology]
+      about: "3 types of defect"
+      points:
+        - name: "IL2R γ chain"
+          text: "XLR"
+        - name: "Adenosine deaminase (ADA)"
+          text: "AR"
+        - name: "RAG mutation"
+          text: "→ VDJ recombination"
+- id: microbiology
+  name: "Microbiology"
+  parts: [Basic Bacteriology, Clinical Bacteriology, Mycology, Parasitology, Virology, Systems, Antimicrobials]
+  notes: []
+- id: pathology
+  name: "Pathology"
+  parts: [Cellular Injury, Inflammation, Neoplasia, Aging]
+  notes:
+    - title: "Intrinsic (mitochondrial) pathway"
+      tags: [Cellular Injury, Pathology]
+      about: "Apoptosis"
+      points:
+        - name: "Bax and Bad"
+          text: "proapoptotic"
+        - name: "Bcl-2 and Bcl-xL"
+          text: "antiapoptotic"
+    - q: "<b>N</b>-myc"
+      tags: [Neoplasia, Pathology]
+      a: "<b>N</b>euroblastoma"
+    - q: "c-myc"
+      tags: [Neoplasia, Pathology]
+      a: "Burkitt lymphoma"
+    - title: "p53"
+      tags: [Neoplasia, Pathology]
+      about: "Blocks G₁ → S phase. SBLA syndrome:"
+      points:
+        - name: "<b>S</b>arcoma"
+        - name: "<b>B</b>reast / <b>B</b>rain"
+        - name: "<b>L</b>ung / <b>L</b>eukaemia"
+        - name: "<b>A</b>drenal gland"
+- id: pharmacology
+  name: "Pharmacology"
+  parts: [Pharmacokinetics and Pharmacodynamics, Autonomic Drugs, Toxicities and Adverse Effects, Miscellaneous]
+  notes:
+    - q: "α₂ agonist"
+      tags: [Autonomic Drugs, Pharmacology]
+      a: "clonidine\nguanfacine"
+    - q: "Mercury poisoning Tx"
+      tags: [Toxicities and Adverse Effects, Pharmacology]
+      a: "Dimercaprol, succimer"
+- id: public-health
+  name: "Public Health Sciences"
+  parts: [Epidemiology and Biostatistics, Ethics, Communication Skills, Healthcare Delivery]
+  notes: []
+- id: cardiovascular
+  name: "Cardiovascular"
+  parts: [Embryology, Anatomy, Physiology, Pathology, Pharmacology]
+  notes: []
+- id: endocrine
+  name: "Endocrine"
+  parts: [Embryology, Anatomy, Physiology, Pathology, Pharmacology]
+  notes:
+    - q: "• Anti-glutamic acid decarboxylase\n• Islet cell cytoplasmic Ab"
+      tags: [Pathology]
+      a: "TYPE 1 DIABETES MELLITUS"
+- id: gastrointestinal
+  name: "Gastrointestinal"
+  parts: [Embryology, Anatomy, Physiology, Pathology, Pharmacology]
+  notes:
+    - q: "LN drainage <u>below</u> pectinate line"
+      tags: [Anatomy]
+      a: "SUPERFICIAL INGUINAL"
+    - q: "AutoAb celiac dis."
+      tags: [Pathology]
+      a: "• IgA anti-endomysial\n• IgA anti-tissue transglutaminase\n• IgA + IgG deamidated gliadin peptide"
+- id: hematology-oncology
+  name: "Hematology and Oncology"
+  parts: [Embryology, Anatomy, Physiology, Pathology, Pharmacology]
+  notes:
+    - q: "Sickle cell disease\nAA substitution"
+      tags: [Pathology]
+      a: "MISSENSE MUTATION\nglutamic acid → valine"
+    - q: "PNH"
+      tags: [Pathology]
+      a: "Glycosyl&shy;phosphatidyl&shy;inositol (GPI) anchors\n• DAF / CD55\n• MIRL / CD59"
+- id: musculoskeletal
+  name: "Musculoskeletal, Skin, and Connective Tissue"
+  parts: [Anatomy and Physiology, Pathology, Dermatology, Pharmacology]
+  notes:
+    - q: "Drug-induced lupus"
+      tags: [Pathology, Pharmacology]
+      a: "Anti-histones"
+    - title: "HLA-B27"
+      tags: [Pathology]
+      about: "<u>PAIR</u>"
+      points:
+        - name: "Psoriatic arthritis"
+        - name: "Ankylosing spondylitis"
+        - name: "IBD"
+        - name: "Reactive arthritis"
+    - q: "MOA leflunomide"
+      tags: [Pharmacology]
+      a: "Inhibits dihydroorotate dehydrogenase"
+- id: neurology
+  name: "Neurology and Special Senses"
+  parts: [Embryology, Anatomy and Physiology, Pathology, Otology, Ophthalmology, Pharmacology]
+  notes: []
+- id: psychiatry
+  name: "Psychiatry"
+  parts: [Psychology, Pathology, Pharmacology]
+  notes:
+    - title: Alcohol withdrawal
+      tags: [Pathology]
+      about: Hours since the last drink
+      points:
+        - name: Mild withdrawal
+          hours: [6, 24]
+          text: Anxious, shaky, sweaty and unable to sleep, with palpitations and an upset stomach. Still oriented.
+        - name: Seizures
+          hours: [12, 48]
+          text: Generalized tonic-clonic, one or several.
+        - name: Alcoholic hallucinosis
+          hours: [12, 48]
+          text: Sees, hears or feels things that are not there. Still oriented, with stable vital signs.
+        - name: Delirium tremens
+          hours: [48, 96]
+          text: Confused and agitated, with hallucinations, fever, sweating, a fast heart rate and high blood pressure.
+- id: renal
+  name: "Renal"
+  parts: [Embryology, Anatomy, Physiology, Pathology, Pharmacology]
+  notes:
+    - q: "ANION GAP"
+      tags: [Physiology]
+      a: "Sodium – (chloride + bicarb)\n[ normal: 10–14 mEq/L ]"
+- id: reproductive
+  name: "Reproductive"
+  parts: [Embryology, Anatomy, Physiology, Pathology, Pharmacology]
+  notes: []
+- id: respiratory
+  name: "Respiratory"
+  parts: [Embryology, Anatomy, Physiology, Pathology, Pharmacology]
+  notes:
+    - q: "Bronchial carcinoid histology"
+      tags: [Pathology]
+      a: "Chromogranin A\n⊕"
+    - q: "Small cell carcinoma\n@ histology"
+      tags: [Pathology]
+      a: "<mark>Kulchitsky cells</mark>\ngene → MYC"
+    - q: "↓ nasal NO\n(screening test)"
+      tags: [Pathology]
+      a: "→ Primary ciliary dyskinesia"
+    - q: "Primary pulmonary hypertension\ngene mutation"
+      tags: [Pathology]
+      a: "BMPR2\n(group 1 PAH)"

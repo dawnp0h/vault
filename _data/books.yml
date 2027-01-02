@@ -9,6 +9,33 @@
 # height and width: the first printed edition, in cm. thickness and short (a shorter author line) are kept but not shown.
 - heading: Non-Fiction
   books:
+    - title: Source Code
+      drawing: source-code
+      subtitle: My Beginnings
+      author: Bill Gates
+      year: 2025
+      height: 24        # Knopf hardcover, 2025; size estimated
+      width: 16.3
+      thickness: 2.4
+
+    - title: "Anne Frank: The Diary of a Young Girl"
+      drawing: the-diary-of-a-young-girl
+      author: Anne Frank
+      year: 1947        # first published in Dutch as Het Achterhuis; in English in 1952
+      height: 20        # Contact, Amsterdam, 1947; size estimated
+      width: 13.5
+      thickness: 2.4
+
+    - title: The Color of Law
+      drawing: the-color-of-law
+      subtitle: A Forgotten History of How Our Government Segregated America
+      author: Richard Rothstein
+      year: 2017
+      height: 24        # Liveright hardcover, 2017; size estimated
+      width: 16.3
+      thickness: 2.4
+      want: true
+
     - title: Quotations from Chairman Mao Tse‑tung   # with a hyphen that does not break over two lines
       drawing: quotations-from-chairman-mao-tse-tung
       author: Mao Tse‑tung
@@ -126,6 +153,22 @@
 
 - heading: Fiction
   books:
+    - title: Jane Eyre
+      drawing: jane-eyre
+      author: Charlotte Brontë
+      year: 1847
+      height: 20        # Smith, Elder & Co., three octavo volumes, 1847; size estimated
+      width: 12.5
+      thickness: 2.4
+
+    - title: Pride and Prejudice
+      drawing: pride-and-prejudice
+      author: Jane Austen
+      year: 1813
+      height: 18        # T. Egerton, three duodecimo volumes, 1813; size estimated
+      width: 11
+      thickness: 2.4
+
     - title: The Kite Runner
       drawing: the-kite-runner
       author: Khaled Hosseini
@@ -240,6 +283,39 @@
 
 - heading: Christian Books
   books:
+    - title: Heaven and Hell
+      drawing: heaven-and-hell
+      author: Edward Donnelly
+      year: 2001
+      height: 21.5      # Banner of Truth paperback, 2001
+      width: 13.6
+      thickness: 2.4
+
+    - title: You Can Change
+      drawing: you-can-change
+      author: Tim Chester
+      year: 2008
+      height: 21.5      # IVP paperback, 2008
+      width: 13.9
+      thickness: 2.4
+
+    - title: God's Big Picture
+      drawing: gods-big-picture
+      author: Vaughan Roberts
+      year: 2003
+      height: 21.7      # IVP paperback; size of the 2009 edition
+      width: 13.7
+      thickness: 2.4
+
+    - title: Forgiveness after Trauma
+      drawing: forgiveness-after-trauma
+      subtitle: A Path to Find Healing and Empowerment
+      author: Susannah Griffith
+      year: 2024
+      height: 21.5      # Brazos Press paperback, 2024
+      width: 14
+      thickness: 2.4
+
     - title: The Lord of Psalm 23
       drawing: the-lord-of-psalm-23
       subtitle: Jesus Our Shepherd, Companion, and Host

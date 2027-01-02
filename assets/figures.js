@@ -1,8 +1,6 @@
 // Notable figures: while the cursor is on a portrait it smiles, and blinks now and then. data-eyes and data-mouth on each
 // drawing say where they are, as "x y half-width half-height"; the line itself is bent there, so it stays one line
 (function () {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
   function boxes(text) {
     return (text || '').split(',').map(function (b) { return b.trim().split(/\s+/).map(Number); });
   }
@@ -70,6 +68,7 @@
       frame = requestAnimationFrame(step);
     }
     function begin() {
+      if (calm()) return;   // view.js: the visitor asked for less motion
       if (frame && smile) return;   // still smiling from a moment ago
       start = last = performance.now();
       if (!frame) frame = requestAnimationFrame(step);

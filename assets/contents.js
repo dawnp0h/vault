@@ -5,8 +5,11 @@
   var buttons = [].slice.call(document.querySelectorAll('#contents ol button'));
   var all = document.querySelector('#contents .all');
 
+  var away = null;   // puts a section that was moved back where it was
+
   // id is the section to show; 'all' shows every one, and '' none
   function choose(id) {
+    if (away) away();
     buttons.forEach(function (button) {
       var mine = button.getAttribute('aria-controls');
       var on = id === 'all' || mine === id;
@@ -22,6 +25,29 @@
     });
   });
   all.addEventListener('click', function () { choose(all.getAttribute('aria-expanded') === 'true' ? '' : 'all'); });
-  var asked = location.hash.slice(1);
-  if (buttons.some(function (button) { return button.getAttribute('aria-controls') === asked; })) choose(asked);
+
+  // another script can open a section below the one being read, as a word's book does: it sends 'below' to the section to open
+  document.addEventListener('below', function (e) {
+    var section = e.target;
+    if (away) away();
+    var next = section.nextElementSibling;
+    e.detail.after(section);
+    away = function () { next.before(section); away = null; };
+    section.classList.add('chosen');
+    buttons.forEach(function (b) { if (b.getAttribute('aria-controls') === section.id) b.setAttribute('aria-expanded', 'true'); });
+  });
+
+  // a link to a section here, from the menu or from another page
+  function visit(id, go) {
+    var button = buttons.filter(function (b) { return b.getAttribute('aria-controls') === id; })[0];
+    if (!button) return;
+    if (button.getAttribute('aria-expanded') !== 'true') choose(id);
+    if (go) document.getElementById(id).scrollIntoView();
+  }
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest('.menu a[href*="#"]');
+    if (link) visit(link.hash.slice(1));
+  });
+  addEventListener('hashchange', function () { visit(location.hash.slice(1), true); });
+  visit(location.hash.slice(1), true);
 })();

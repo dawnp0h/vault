@@ -61,6 +61,31 @@
       chorus: 4-35
       picture: sugar-plum.webp
       pale: true
+    - title: "Nocturne No. 2 in E-Flat Major"
+      artist: Frédéric Chopin
+      album: Played by Daniel Barenboim   # from Chopin: Nocturnes, Deutsche Grammophon, 1982
+      released: 1832             # first published, as Op. 9 No. 2; month not found
+      video: EMbblaF8jNY
+      chorus: 0-32
+      picture: nocturne.webp
+    - title: "Swan Lake: Act II, No. 10, Scene"
+      artist: Pyotr Ilyich Tchaikovsky
+      album: "André Previn, London Symphony"   # recorded for EMI, 1976
+      released: March 1877       # first performance of the ballet, Op. 20, in Moscow
+      video: 9PdAsAXsIbs
+      chorus: 0-32
+      picture: swan-lake.webp
+      pale: true
+
+- heading: "Classical: Classical Era"
+  tapes:
+    - title: "Piano Sonata No. 16: Allegro"
+      artist: Wolfgang Amadeus Mozart
+      album: Played by Lang Lang
+      released: June 1788        # the day he listed it, 26 June; first published in 1805. K. 545, "Sonata facile"
+      video: 5O9XIvkC-rk
+      chorus: 0-30
+      picture: sonata-facile.webp
 
 - heading: "Classical: Baroque"
   tapes:
@@ -160,6 +185,15 @@
       video: SyZeOVJ5_Do   # the album recording, on Emu Music's channel
       chorus: 75-112
       picture: undivided.webp
+    - title: He Shall Reign Forevermore
+      artist: Chris Tomlin
+      singer: "Chris Tomlin"
+      album: "Adore"
+      released: October 2015     # the live album Adore: Christmas Songs of Worship; written by Matt Maher and Chris Tomlin
+      video: R-P8pUCV5MI
+      chorus: 39-72
+      picture: he-shall-reign.webp
+      pale: true
 
 - heading: Pop Music
   tapes:

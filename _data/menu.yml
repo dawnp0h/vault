@@ -1,0 +1,27 @@
+# The sections of each page, in page order. They make the menu that opens from the site name.
+# id: the section's id on its page. review: true marks the ones behind the drawings under Reviews, and id is then also the drawing in _includes/marks
+- page: Personal
+  link: /personal/
+  sections:
+    - { id: snippets, name: Snippets }
+    - { id: filmography, name: Filmography, review: true }
+    - { id: books, name: Books, review: true }
+    - { id: vocabulary, name: Vocabulary, review: true }   # left out while _data/vocabulary.yml has no words
+    - { id: music, name: Music, review: true }
+    - { id: board-games, name: Board Games, review: true }
+    - { id: mobile-games, name: Mobile Games, review: true }
+    - { id: cultures-and-festivals, name: Cultures and Festivals, review: true }
+    - { id: skincare, name: Skincare Routine, review: true }
+- page: Professional
+  link: /professional/
+  sections:
+    - { id: projects, name: Projects }
+    - { id: publications, name: Publications }
+    - { id: presentations, name: Presentations }
+    - { id: awards, name: Awards }
+    - { id: skills, name: Skills }
+    - { id: notable-figures, name: Notable Figures }
+- page: Prelims
+  link: /prelims/
+  sections:
+    - { id: flashcards, name: Flashcards }

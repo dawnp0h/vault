@@ -1,0 +1,32 @@
+---
+layout: default
+title: Prelims
+permalink: /prelims/
+---
+<section id="flashcards">
+<h2>Flashcards <small>USMLE Step 1</small></h2>
+<div>
+<ul class="flags" aria-label="Choose a section" hidden>
+{% for topic in site.data.step1 %}<li><button type="button" data-topic="{{ topic.id }}" aria-pressed="false"{% if topic.notes.size == 0 or topic.notes == nil %} class="bare"{% endif %}><span>{{ topic.name | escape | replace: "/", "/<wbr>" }}</span>{% if topic.notes.size > 0 %}<small>{{ topic.notes.size }}</small>{% endif %}</button></li>
+{% endfor %}</ul>
+<div class="tags kinds" role="group" aria-label="Show only" hidden><button class="tag" type="button" aria-pressed="false">Concept</button><button class="tag" type="button" aria-pressed="false">Card</button></div>
+{% assign usual = "Embryology,Anatomy,Physiology,Pathology,Pharmacology" | split: "," %}{% assign used = site.data.step1 | map: "notes" | flatten | map: "tags" | flatten | uniq %}<div class="tags wide" role="group" aria-label="Show only, in every section" hidden>{% for tag in usual %}{% if used contains tag %}<button class="tag" type="button" aria-pressed="false">{{ tag }}</button>{% endif %}{% endfor %}</div>
+</div>
+</section>
+{% for topic in site.data.step1 %}
+<section id="{{ topic.id }}" class="topic">
+<div>
+<h2>{{ topic.name | escape | replace: "/", "/<wbr>" }}{% if topic.also %} <small>{{ topic.also | escape }}</small>{% endif %}</h2>
+{% assign used = "," %}{% for note in topic.notes %}{% for tag in note.tags %}{% assign used = used | append: tag | append: "," %}{% endfor %}{% endfor %}{% assign own = "" | split: "" %}{% for part in topic.parts %}{% assign look = "," | append: part | append: "," %}{% unless usual contains part %}{% if used contains look %}{% assign own = own | push: part %}{% endif %}{% endunless %}{% endfor %}
+{% if own.size > 0 %}<div class="tags parts" role="group" aria-label="Show only, in {{ topic.name | escape }}" hidden>{% for part in own %}<button class="tag" type="button" aria-pressed="false">{{ part }}</button>{% endfor %}</div>{% endif %}
+</div>
+{% if topic.notes.size > 0 %}<ul class="board">
+{% for note in topic.notes %}{% if note.points %}<li class="concept" data-kind="Concept" data-parts="{{ note.tags | join: "," }}"><div class="kind"><span>Concept</span><span>{{ note.tags | join: ", " }}</span></div><h3>{{ note.title }}</h3>
+{% if note.about %}<p>{{ note.about }}</p>{% endif %}
+<dl{% unless note.points[0].hours %} class="plain"{% endunless %}>{% assign end = note.points | last %}{% for point in note.points %}<div{% if point.hours %} style="--from:{{ point.hours[0] | times: 100.0 | divided_by: end.hours[1] }}%;--to:{{ point.hours[1] | times: 100.0 | divided_by: end.hours[1] }}%"{% endif %}><dt><b>{{ point.name }}</b>{% if point.hours %}<span>{{ point.hours | join: "–" }} hours</span><i aria-hidden="true"></i>{% endif %}</dt>{% if point.text %}<dd>{{ point.text }}</dd>{% endif %}</div>
+{% endfor %}</dl>{% if note.source %}<a href="{{ note.source | escape }}" target="_blank" rel="noopener">Source</a>{% endif %}</li>
+{% else %}<li class="single" data-kind="Card" data-parts="{{ note.tags | join: "," }}"><div class="kind">Card</div><p>{{ note.q }}</p><p class="answer">{{ note.a }}</p><div class="kind subjects">{{ note.tags | join: ", " }}</div>{% if note.source %}<a href="{{ note.source | escape }}" target="_blank" rel="noopener">Source</a>{% endif %}</li>
+{% endif %}{% endfor %}</ul>{% else %}<p class="empty">Nothing here yet.</p>{% endif %}
+</section>
+{% endfor %}
+<script src="{{ '/assets/prelims.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

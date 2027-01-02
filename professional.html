@@ -32,11 +32,12 @@ permalink: /professional/
 </div>
 </div>
 <div>
-<ul class="papers{% if site.data.publications.size > 1 %} folded{% endif %}" id="paper-list" data-all='{{ site.data.publications.size }} publications' data-shown="1">
+<ul class="papers{% if site.data.publications.size > 1 %} folded{% endif %}" id="paper-list" data-one="publication" data-all='{{ site.data.publications.size }} publications' data-shown="1">
 {% for paper in site.data.publications %}
 <li{% if forloop.index > 1 %} inert{% endif %}><b>{{ paper.title | escape }}</b>
 <p>{{ paper.authors | escape | replace: "Dawn Celine Siaw Chern Poh", "<strong>Dawn Celine Siaw Chern Poh</strong>" }}</p>
 <p><i>{{ paper.journal | escape }}</i>, {{ paper.details | escape }}</p>
+{% if paper.tags contains "Peer-reviewed journal" and paper.link contains "doi.org/" %}<p class="doi">DOI: <a href="{{ paper.link | escape }}" target="_blank" rel="noopener">{{ paper.link | split: "doi.org/" | last | escape }}</a></p>{% endif %}
 <a href="{{ paper.link | escape }}" target="_blank" rel="noopener" aria-label="View full-text: {{ paper.title | escape }}">View full-text <span aria-hidden="true">→</span></a>
 {% if paper.note %}<p class="note">Note: {{ paper.note.text | escape }} <a href="{{ paper.note.url | escape }}" target="_blank" rel="noopener">{{ paper.note.title | escape }}</a></p>{% endif %}
 <div class="tags">{% for tag in paper.tags %}<button class="tag" type="button" aria-pressed="false">{{ tag | escape }}</button>{% endfor %}</div></li>
@@ -50,13 +51,21 @@ permalink: /professional/
 
 {% if site.data.presentations.size > 0 %}
 <section id="presentations">
-<h2>Presentations</h2>
 <div>
-{% assign n = 0 %}<ul class="papers folded" id="talk-list" data-all='{{ site.data.presentations | map: "items" | map: "title" | size }} presentations' data-shown="2">
+<h2>Presentations</h2>
+<div class="find" hidden>
+<p id="find-role">Find by role</p>
+<div class="tags" role="group" aria-labelledby="find-role">{% assign names = "Presenter,Facilitator,Contributor" | split: "," %}{% for tag in names %}<button class="tag" type="button" aria-pressed="false">{{ tag }}</button>{% endfor %}</div>
+<p><span role="status"></span> <button class="all" type="button" hidden>Show all</button></p>
+</div>
+</div>
+<div>
+{% assign n = 0 %}<ul class="papers folded" id="talk-list" data-one="presentation" data-all='{{ site.data.presentations | map: "items" | map: "title" | size }} presentations' data-shown="2">
 {% for group in site.data.presentations %}{% for talk in group.items %}{% assign n = n | plus: 1 %}
 <li{% if forloop.first %} class="first"{% endif %}{% if n > 2 %} inert{% endif %}>{% if forloop.first %}<h3>{{ group.group | escape }}</h3>{% endif %}<b>{{ talk.title | escape }}</b>
 <p>{{ talk.people | escape | replace: "Dawn Celine Siaw Chern Poh", "<strong>Dawn Celine Siaw Chern Poh</strong>" }}</p>
-<p>{{ talk.kind | escape }}. {% if talk.event %}<i>{{ talk.event | escape }}</i>, {% endif %}{{ talk.details | escape }}</p></li>
+<p>{{ talk.kind | escape }}. {% if talk.event %}<i>{{ talk.event | escape }}</i>, {% endif %}{{ talk.details | escape }}</p>{% assign role = talk.people | split: "Dawn Celine Siaw Chern Poh (" | last | split: ")" | first | capitalize %}
+<div class="tags"><button class="tag" type="button" aria-pressed="false">{{ role | escape }}</button></div></li>
 {% endfor %}{% endfor %}
 </ul>
 <button class="more" type="button" aria-expanded="false" aria-controls="talk-list">See all {{ site.data.presentations | map: "items" | map: "title" | size }} presentations</button>
@@ -67,13 +76,21 @@ permalink: /professional/
 
 {% if site.data.awards.size > 0 %}
 <section id="awards">
-<h2>Awards</h2>
 <div>
-<ul class="papers{% if site.data.awards.size > 2 %} folded{% endif %}" id="award-list" data-all='{{ site.data.awards.size }} awards' data-shown="2">
+<h2>Awards</h2>
+<div class="find" hidden>
+<p id="find-stage">Find by education or role</p>
+<div class="tags" role="group" aria-labelledby="find-stage">{% assign names = "NHS FY1,MRes,Medical student" | split: "," %}{% for tag in names %}<button class="tag" type="button" aria-pressed="false">{{ tag }}</button>{% endfor %}</div>
+<p><span role="status"></span> <button class="all" type="button" hidden>Show all</button></p>
+</div>
+</div>
+<div>
+<ul class="papers{% if site.data.awards.size > 2 %} folded{% endif %}" id="award-list" data-one="award" data-all='{{ site.data.awards.size }} awards' data-shown="2">
 {% for award in site.data.awards %}
 <li{% if forloop.index > 2 %} inert{% endif %}><b>{{ award.title | escape }}</b>
 <p>{{ award.kind | escape }}, {{ award.date | escape }}</p>
-<p>{{ award.from | escape }}</p></li>
+<p>{{ award.from | escape }}</p>
+<div class="tags"><button class="tag" type="button" aria-pressed="false">{{ award.stage | escape }}</button></div></li>
 {% endfor %}
 </ul>
 {% if site.data.awards.size > 2 %}<button class="more" type="button" aria-expanded="false" aria-controls="award-list">See all {{ site.data.awards.size }} awards</button>
@@ -101,12 +118,19 @@ permalink: /professional/
 
 {% if site.data.figures.size > 0 %}
 <section id="notable-figures">
-<h2>Notable Figures</h2>
 <div>
-<ul class="figures" data-all="{{ site.data.figures.size }} notable figures" data-rows="1">
+<h2>Notable Figures</h2>
+<div class="find" hidden>
+<p id="find-figure">Find by tag</p>
+<div class="tags" role="group" aria-labelledby="find-figure">{% assign names = "Entertainment,Theology,Sciences,Politics" | split: "," %}{% for tag in names %}<button class="tag" type="button" aria-pressed="false">{{ tag }}</button>{% endfor %}</div>
+<p><span role="status"></span> <button class="all" type="button" hidden>Show all</button></p>
+</div>
+</div>
+<div>
+<ul class="figures" data-one="figure" data-all="{{ site.data.figures.size }} notable figures" data-rows="1">
 {% for person in site.data.figures %}
-<li tabindex="0">{% include figures/{{ person.drawing }}.html %}
-<div><b>{{ person.name | escape }}</b><span>{{ person.years | escape }}</span><span>{{ person.known | escape }}</span></div></li>
+<li tabindex="0" data-tags="{{ person.tags | join: "," }}">{% include figures/{{ person.drawing }}.html %}
+<div><b>{{ person.name | escape }}</b><span>{{ person.years | escape }}</span><span>{{ person.known | escape }}</span><p>{% for tag in person.tags %}<i>{{ tag | escape }}</i>{% endfor %}</p></div></li>
 {% endfor %}
 </ul>
 </div>

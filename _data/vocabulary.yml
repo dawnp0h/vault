@@ -1,0 +1,706 @@
+# Words learned from books, one card each in the library drawer, shown from A to Z, with the phrases in a drawer of their own. The section, its drawing and its line in the menu appear once there is a word here.
+# word, kind, meaning and book are needed.
+# kind: noun, verb, adjective, adverb, pronoun, preposition, conjunction or interjection. Two can stand together, as in [noun, verb]
+# british: how it is said in British English
+# dictionary and link: where the meaning and the pronunciation come from. Put the meaning in your own words (the card says "adapted from"), and a recording plays at the link
+# key: for a phrase (kind: [phrase]), or a word the dictionary does not have, the word that the pronunciation and the forms are for
+# forms: the same word as a noun, verb, adjective and adverb; leave out the ones it does not have
+- word: parsimoniously
+  kind: [adverb]
+  british: ˌpɑː.sɪˈməʊ.ni.əs.li
+  meaning: In a very sparing way, giving or using as little as possible.
+  dictionary: Cambridge Dictionary
+  link: https://dictionary.cambridge.org/dictionary/english/parsimoniously
+  forms:
+    noun: parsimony
+    adjective: parsimonious
+    adverb: parsimoniously
+  book: Gentle and Lowly
+- word: coyness
+  kind: [noun]
+  british: ˈkɔɪnəs
+  meaning: "Being shy, or acting shy, often about love. Also holding back from giving a clear answer."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/coyness
+  forms:
+    noun: coyness
+    adjective: coy
+    adverb: coyly
+  book: The Art of Loving
+- word: domesticity
+  kind: [noun]
+  british: ˌdəʊmeˈstɪsəti
+  meaning: "Home and family life, and the care of a house."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/domesticity
+  forms:
+    noun: domesticity
+    verb: domesticate
+    adjective: domestic
+    adverb: domestically
+  book: The Art of Loving
+- word: camaraderie
+  kind: [noun]
+  british: ˌkæməˈrɑːdəri
+  meaning: "The warmth and trust between people who spend a lot of time together."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/camaraderie
+  forms:
+    noun: camaraderie
+  book: Source Code
+- word: a moment of private elation
+  kind: [phrase]
+  key: elation
+  british: ɪˈleɪʃn
+  meaning: "A short burst of great joy that is kept to oneself."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/elation
+  forms:
+    noun: elation
+    adjective: elated
+  book: Source Code
+- word: pinochle
+  kind: [noun]
+  british: ˈpiːnʌkl
+  meaning: "A card game for two or more, played with its own pack of 48 cards."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/pinochle
+  forms:
+    noun: pinochle
+  book: Source Code
+- word: intuit
+  kind: [verb]
+  british: ɪnˈtjuːɪt
+  meaning: "To sense that something is true without being told or shown."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/intuit
+  forms:
+    noun: intuition
+    verb: intuit
+    adjective: intuitive
+    adverb: intuitively
+  book: Source Code
+- word: fanfare
+  kind: [noun]
+  british: ˈfænfeə(r)
+  meaning: "A lot of public excitement about something. Also a short, loud tune played to welcome someone."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/fanfare
+  forms:
+    noun: fanfare
+  book: Source Code
+- word: contrarian
+  kind: [noun]
+  british: kənˈtreəriən
+  meaning: "Someone who goes against what most people think."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/contrarian
+  forms:
+    noun: contrarian
+  book: Source Code
+- word: tempestuous
+  kind: [adjective]
+  british: temˈpestʃuəs
+  meaning: "Full of strong, stormy feelings."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/tempestuous
+  forms:
+    noun: tempest
+    adjective: tempestuous
+  book: Source Code
+- word: sorority
+  kind: [noun]
+  british: səˈrɒrəti
+  meaning: "A society for women students at an American college."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/sorority
+  forms:
+    noun: sorority
+  book: Source Code
+- word: golly
+  kind: [interjection]
+  british: ˈɡɒli
+  meaning: "Said when something surprises you."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/golly
+  book: Source Code
+- word: sobriety
+  kind: [noun]
+  british: səˈbraɪəti
+  meaning: "Being sober, and staying away from alcohol."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/sobriety
+  forms:
+    noun: sobriety
+    adjective: sober
+    adverb: soberly
+  book: Source Code
+- word: brick and stucco
+  kind: [phrase]
+  key: stucco
+  british: ˈstʌkəʊ
+  meaning: "Built of brick, with walls covered in stucco, a kind of plaster."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/stucco
+  forms:
+    noun: stucco
+  book: Source Code
+- word: a book of dizzying contrasts
+  kind: [phrase]
+  key: dizzying
+  british: ˈdɪziɪŋ
+  meaning: "A book whose parts differ so sharply that it makes your head spin."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/dizzying
+  forms:
+    noun: dizziness
+    adjective: dizzying
+  book: Source Code
+- word: chiseled
+  kind: [adjective]
+  british: ˈtʃɪzld
+  meaning: "Of a face, with clear, strong lines. Spelled chiselled in British English."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/chiselled
+  forms:
+    noun: chisel
+    verb: chisel
+    adjective: chiseled
+  book: Source Code
+- word: conflagration
+  kind: [noun]
+  british: ˌkɒnfləˈɡreɪʃn
+  meaning: "A huge, destructive fire."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/conflagration
+  forms:
+    noun: conflagration
+  book: Source Code
+- word: trepidation
+  kind: [noun]
+  british: ˌtrepɪˈdeɪʃn
+  meaning: "Deep worry about something that may be coming."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/trepidation
+  forms:
+    noun: trepidation
+  book: Forgiveness after Trauma
+- word: rendition
+  kind: [noun]
+  british: renˈdɪʃn
+  meaning: "A particular way of performing a song or a piece."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/rendition
+  forms:
+    noun: rendition
+    verb: render
+  book: Forgiveness after Trauma
+- word: menace
+  kind: [noun]
+  british: ˈmenəs
+  meaning: "A danger or threat, or the feeling of being threatened."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/menace
+  forms:
+    noun: menace
+    verb: menace
+    adverb: menacingly
+  book: Forgiveness after Trauma
+- word: male chauvinism
+  kind: [noun]
+  british: ˌmeɪl ˈʃəʊvɪnɪzəm
+  meaning: "A man’s belief that men are better or matter more than women."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/male-chauvinism
+  forms:
+    noun: male chauvinism
+    adjective: male chauvinist
+  book: The Road Less Traveled
+- word: vivacious
+  kind: [adjective]
+  british: vɪˈveɪʃəs
+  meaning: "Lively and full of charm."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/vivacious
+  forms:
+    noun: vivacity
+    adjective: vivacious
+    adverb: vivaciously
+  book: The Road Less Traveled
+- word: belligerent
+  kind: [adjective]
+  british: bəˈlɪdʒərənt
+  meaning: "Hostile, and ready for a fight."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/belligerent
+  forms:
+    noun: belligerence
+    adjective: belligerent
+    adverb: belligerently
+  book: The Road Less Traveled
+- word: stultifying
+  kind: [adjective]
+  british: ˈstʌltɪfaɪɪŋ
+  meaning: "So dull that it dries up your ideas."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/stultifying
+  forms:
+    verb: stultify
+    adjective: stultifying
+  book: The Road Less Traveled
+- word: coiffured
+  kind: [adjective]
+  key: coiffure
+  british: kwɑːˈfjʊə(r)
+  meaning: "With hair that has been carefully styled."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/coiffure
+  forms:
+    noun: coiffure
+    adjective: coiffured
+  book: The Road Less Traveled
+- word: undulation
+  kind: [noun]
+  british: ˌʌndʒəˈleɪʃn
+  meaning: "A gentle rise and fall, or a curve, like waves."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/undulation
+  forms:
+    noun: undulation
+    verb: undulate
+    adjective: undulating
+  book: The Screwtape Letters
+- word: innocuous merriment
+  kind: [phrase]
+  key: innocuous
+  british: ɪˈnɒkjuəs
+  meaning: "Laughter and fun that do no harm and offend nobody."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/innocuous
+  forms:
+    noun: innocuousness
+    adjective: innocuous
+    adverb: innocuously
+  book: The Screwtape Letters
+- word: drab
+  kind: [adjective]
+  british: dræb
+  meaning: "Dull, with no colour or interest."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/drab
+  forms:
+    noun: drabness
+    adjective: drab
+    adverb: drably
+  book: The Screwtape Letters
+- word: anodyne
+  kind: [adjective]
+  british: ˈænədaɪn
+  meaning: "Too mild to upset anyone, and with no strong opinion in it."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/anodyne
+  forms:
+    noun: anodyne
+    adjective: anodyne
+  book: The Screwtape Letters
+- word: concomitants
+  kind: [noun]
+  key: concomitant
+  british: kənˈkɒmɪtənt
+  meaning: "Things that come along with something else."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/concomitant_2
+  forms:
+    noun: concomitant
+    adjective: concomitant
+    adverb: concomitantly
+  book: The Screwtape Letters
+- word: redolent
+  kind: [adjective]
+  british: ˈredələnt
+  meaning: "Bringing something to mind, or smelling strongly of it."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/redolent
+  forms:
+    noun: redolence
+    adjective: redolent
+  book: The Screwtape Letters
+- word: despondent
+  kind: [adjective]
+  british: dɪˈspɒndənt
+  meaning: "Low in spirits, with little hope left."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/despondent
+  forms:
+    noun: despondency
+    adjective: despondent
+    adverb: despondently
+  book: The Screwtape Letters
+- word: ardour
+  kind: [noun]
+  british: ˈɑːdə(r)
+  meaning: "Very warm and strong love or enthusiasm."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/ardour
+  forms:
+    noun: ardour
+    adjective: ardent
+    adverb: ardently
+  book: The Screwtape Letters
+- word: acquiesce
+  kind: [verb]
+  british: ˌækwiˈes
+  meaning: "To go along with something without arguing, even when not quite agreeing."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/acquiesce
+  forms:
+    noun: acquiescence
+    verb: acquiesce
+    adjective: acquiescent
+  book: The Screwtape Letters
+- word: chastity
+  kind: [noun]
+  british: ˈtʃæstəti
+  meaning: "Keeping from sex altogether, or keeping it within marriage."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/chastity
+  forms:
+    noun: chastity
+    adjective: chaste
+    adverb: chastely
+  book: The Screwtape Letters
+- word: sobriety
+  kind: [noun]
+  british: səˈbraɪəti
+  meaning: "Of life, being serious and sensible. Also, not being drunk."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/sobriety
+  forms:
+    noun: sobriety
+    verb: sober
+    adjective: sober
+    adverb: soberly
+  book: The Screwtape Letters
+- word: treacherous
+  kind: [adjective]
+  british: ˈtretʃərəs
+  meaning: "Not to be trusted, and meaning harm. Also dangerous while looking safe."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/treacherous
+  forms:
+    noun: treachery
+    adjective: treacherous
+    adverb: treacherously
+  book: The Screwtape Letters
+- word: bawdy
+  kind: [adjective]
+  british: ˈbɔːdi
+  meaning: "Joking about sex in a slightly rude way."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/bawdy
+  forms:
+    noun: bawdiness
+    adjective: bawdy
+    adverb: bawdily
+  book: The Screwtape Letters
+- word: incongruity
+  kind: [noun]
+  british: ˌɪnkənˈɡruːəti
+  meaning: "Being odd and out of place where it is."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/incongruity
+  forms:
+    noun: incongruity
+    adjective: incongruous
+    adverb: incongruously
+  book: The Screwtape Letters
+- word: lasciviousness
+  kind: [noun]
+  british: ləˈsɪviəsnəs
+  meaning: "Strong sexual desire, felt or shown."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/lasciviousness
+  forms:
+    noun: lasciviousness
+    adjective: lascivious
+    adverb: lasciviously
+  book: The Screwtape Letters
+- word: wanton
+  kind: [adjective]
+  british: ˈwɒntən
+  meaning: "Doing harm on purpose and for no good reason. Also, of behaviour, thought to be sexually immoral."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/wanton
+  forms:
+    noun: wantonness
+    adjective: wanton
+    adverb: wantonly
+  book: The Screwtape Letters
+- word: jocular
+  kind: [adjective]
+  british: ˈdʒɒkjələ(r)
+  meaning: "Joking, and fond of making people laugh."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/jocular
+  forms:
+    noun: jocularity
+    adjective: jocular
+    adverb: jocularly
+  book: The Screwtape Letters
+- word: flippancy
+  kind: [noun]
+  british: ˈflɪpənsi
+  meaning: "Treating something less seriously than others feel it deserves."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/flippancy
+  forms:
+    noun: flippancy
+    adjective: flippant
+    adverb: flippantly
+  book: The Screwtape Letters
+- word: roistering
+  kind: [adjective]
+  british: ˈrɔɪstərɪŋ
+  meaning: "Enjoying oneself loudly and cheerfully."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/roistering
+  forms:
+    noun: roisterer
+    verb: roister
+    adjective: roistering
+  book: The Screwtape Letters
+- word: reverie
+  kind: [noun]
+  british: ˈrevəri
+  meaning: "Pleasant thoughts that feel almost like a dream, as in being lost in reverie."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/reverie
+  forms:
+    noun: reverie
+  book: The Screwtape Letters
+- word: stratagem
+  kind: [noun]
+  british: ˈstrætədʒəm
+  meaning: "A clever plan or trick for getting the better of an opponent."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/stratagem
+  forms:
+    noun: stratagem
+  book: The Screwtape Letters
+- word: tedium
+  kind: [noun]
+  british: ˈtiːdiəm
+  meaning: "The dullness of something boring."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/tedium
+  forms:
+    noun: tedium
+    adjective: tedious
+    adverb: tediously
+  book: The Screwtape Letters
+- word: brute
+  kind: [noun]
+  british: bruːt
+  meaning: "Someone cruel and unkind. Also an animal, as distinct from a human."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/brute_1
+  forms:
+    noun: brute
+    verb: brutalize
+    adjective: brutish
+    adverb: brutishly
+  book: The Screwtape Letters
+- word: abjection
+  kind: [noun]
+  key: abject
+  british: ˈæbdʒekt
+  meaning: "Being brought as low as one can be, without hope or self-respect."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/abject
+  forms:
+    noun: abjection
+    adjective: abject
+    adverb: abjectly
+  book: The Screwtape Letters
+- word: coterie
+  kind: [noun]
+  british: ˈkəʊtəri
+  meaning: "A small, close group with shared interests that does not welcome others."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/coterie
+  forms:
+    noun: coterie
+  book: The Screwtape Letters
+- word: grovelling
+  kind: [adjective]
+  british: ˈɡrɒvlɪŋ
+  meaning: "Far too humble towards someone powerful, often to get something from them."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/grovelling
+  forms:
+    noun: groveller
+    verb: grovel
+    adjective: grovelling
+  book: The Screwtape Letters
+- word: panacea
+  kind: [noun]
+  british: ˌpænəˈsiːə
+  meaning: "One cure for every problem."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/panacea
+  forms:
+    noun: panacea
+  book: The Screwtape Letters
+- word: nuptials
+  kind: [noun]
+  british: ˈnʌpʃlz
+  meaning: "A wedding."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/nuptials
+  forms:
+    noun: nuptials
+    adjective: nuptial
+  book: The Screwtape Letters
+- word: copulate
+  kind: [verb]
+  british: ˈkɒpjuleɪt
+  meaning: "To have sex."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/copulate
+  forms:
+    noun: copulation
+    verb: copulate
+  book: The Screwtape Letters
+- word: eulogies
+  kind: [noun]
+  key: eulogy
+  british: ˈjuːlədʒi
+  meaning: "Speeches or writing full of praise, often for someone who has died."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/eulogy
+  forms:
+    noun: eulogy
+    verb: eulogize
+    adjective: eulogistic
+    adverb: eulogistically
+  book: The Screwtape Letters
+- word: peevish
+  kind: [adjective]
+  british: ˈpiːvɪʃ
+  meaning: "Quick to be annoyed, often over little things."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/peevish
+  forms:
+    noun: peevishness
+    adjective: peevish
+    adverb: peevishly
+  book: The Screwtape Letters
+- word: tête-à-tête
+  kind: [noun]
+  british: ˌteɪt ɑː ˈteɪt
+  meaning: "A private talk between two people."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/tete-a-tete
+  forms:
+    noun: tête-à-tête
+  book: The Screwtape Letters
+- word: dossier
+  kind: [noun]
+  british: ˈdɒsieɪ
+  meaning: "A set of papers about one person, event or subject."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/dossier
+  forms:
+    noun: dossier
+  book: The Screwtape Letters
+- word: vile
+  kind: [adjective]
+  british: vaɪl
+  meaning: "Very nasty, or morally very wrong."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/vile
+  forms:
+    noun: vileness
+    verb: vilify
+    adjective: vile
+    adverb: vilely
+  book: The Screwtape Letters
+- word: satirical wit
+  kind: [phrase]
+  key: satirical
+  british: səˈtɪrɪkl
+  meaning: "Clever humour that criticises people or ideas by making fun of them."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/satirical
+  forms:
+    noun: satire
+    verb: satirize
+    adjective: satirical
+    adverb: satirically
+  book: The Screwtape Letters
+- word: insipid
+  kind: [adjective]
+  british: ɪnˈsɪpɪd
+  meaning: "With hardly any taste. Also, dull."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/insipid
+  forms:
+    noun: insipidity
+    adjective: insipid
+    adverb: insipidly
+  book: The Screwtape Letters
+- word: prude
+  kind: [noun]
+  british: pruːd
+  meaning: "Someone thought to be too easily shocked by anything about sex."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/prude
+  forms:
+    noun: prude
+    adjective: prudish
+    adverb: prudishly
+  book: The Screwtape Letters
+- word: bourgeois
+  kind: [adjective]
+  british: ˈbʊəʒwɑː
+  meaning: "Middle class. Also, caring mostly about belongings, status and tradition."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/bourgeois_2
+  forms:
+    noun: bourgeois
+    adjective: bourgeois
+  book: The Screwtape Letters
+- word: pretence
+  kind: [noun]
+  british: prɪˈtens
+  meaning: "Acting in a way meant to make others believe what is not true."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/pretence
+  forms:
+    noun: pretence
+    verb: pretend
+    adjective: pretend
+  book: The Screwtape Letters
+- word: promulgated
+  kind: [verb]
+  key: promulgate
+  british: ˈprɒmlɡeɪt
+  meaning: "Spread widely among people, as an idea or belief. Also, of a law, announced officially."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/promulgate
+  forms:
+    noun: promulgation
+    verb: promulgate
+    adjective: promulgated
+  book: The Screwtape Letters
+- word: pedantic
+  kind: [adjective]
+  british: pɪˈdæntɪk
+  meaning: "Too fussy about small details or rules."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/pedantic
+  forms:
+    noun: pedantry
+    adjective: pedantic
+    adverb: pedantically
+  book: The Screwtape Letters

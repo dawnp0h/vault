@@ -42,11 +42,56 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-i
 /* sections bring their own space below; other pages need it here */
 main:not(:has(> section)) + footer { margin-top: 72px; }
 
-/* Landing page: two square paintings side by side, each with its name and sections below */
-.doors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+/* The menu of sections under the site name: on pointing at the name, with the Tab key, or on a tap (view.js) */
+header { position: relative; }
+.home { position: relative; }
+.menu { display: none; position: absolute; z-index: 30; top: 100%; left: -20px; width: max-content; padding-top: 12px; }
+.home.open .menu { display: block; }
+@media (hover: hover) { .home:hover .menu { display: block; } }
+.home.shut.shut.shut .menu { display: none; }
+header .menu nav { position: static; display: grid; grid-template-columns: auto auto; gap: 0 44px; padding: 18px 20px 20px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); box-shadow: 0 8px 28px rgb(0 0 0 / .1); font-size: 15px; line-height: 1.4; }
+.menu nav > :first-child { grid-row: span 2; }
+.menu nav > :last-child { margin-top: 12px; }
+.menu ul { list-style: none; margin: 4px 0 0; padding: 0; }
+.menu nav a { display: block; padding: 4px 0; }
+.menu nav div > a { color: var(--ink); font-weight: 600; }
+
+/* The round buttons: one column at the right side, with back to top at its foot. On a narrower window the page makes room for them; on a phone they are smaller, at the very edge */
+:root { --round: 40px; --top: 52px; --side: 24px; --foot: 32px; }
+@media (min-width: 1060px) { :root { --round: 44px; --top: 60px; --side: 32px; --foot: 40px; } }
+@media (max-width: 600px) { :root { --round: 36px; --top: 44px; --side: 12px; --foot: 28px; } }
+@media (min-width: 601px) { body { padding-right: clamp(24px, 92px - max(0px, (100vw - 880px) / 2), 92px); } }
+:root:has(#player:not([hidden])) { --foot: 276px; }   /* above the song that is playing */
+.modes { position: fixed; z-index: 5; right: calc(var(--side) + (var(--top) - var(--round)) / 2); bottom: calc(var(--foot) + var(--top) + 12px); display: flex; flex-direction: column; gap: 10px; }
+:is(.modes button, .up) { display: grid; place-items: center; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--bg); color: var(--ink); box-shadow: 0 3px 14px rgb(0 0 0 / .07); cursor: pointer; }
+.modes button { position: relative; width: var(--round); height: var(--round); }
+:is(.modes, .up) svg { display: block; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.modes svg { width: 22px; height: 22px; }
+.modes .half { fill: currentColor; }
+.modes [aria-pressed=true] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+:is(.modes button, .up):focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.up { position: fixed; z-index: 5; right: var(--side); bottom: var(--foot); width: var(--top); height: var(--top); }
+.up[hidden] { display: none; }
+.up svg { width: 100%; height: 100%; stroke-width: 2; }
+.up circle { stroke-width: 2.6; transform: rotate(-90deg); transform-origin: 50% 50%; }
+.up .track { stroke: var(--line); }
+.up .far { stroke-dasharray: var(--far, 0) 2; stroke-linecap: butt; }
+.up.resting path { opacity: .4; }
+/* each button's name, beside it */
+@media (hover: hover) {
+  :is(.modes button, .up):hover { border-color: currentColor; }
+  :is(.modes button, .up):hover::after { content: attr(aria-label); position: absolute; right: calc(100% + 10px); padding: 3px 10px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); color: var(--ink); font: 14px/1.5 "Schibsted Grotesk", system-ui, sans-serif; white-space: nowrap; pointer-events: none; }
+}
+@media (scripting: none) { .modes { display: none; } }
+
+/* Black and white. Whatever opens over the page is not part of it, so it is named too */
+.mono, .mono dialog, .mono dialog::backdrop { filter: grayscale(1); }
+
+/* Landing page: three square paintings side by side, each with its name and sections below. On a phone they stand in a column, with the words beside them */
+.doors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
 .doors a { display: block; text-align: center; text-wrap: balance; text-decoration: none; transition: opacity .3s ease; }
 .doors img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; margin-bottom: 20px; transition: transform .3s ease; }
-.doors b { display: block; margin-bottom: 6px; font-size: 36px; line-height: 1.1; font-weight: 600; }
+.doors b { display: block; margin-bottom: 6px; font-size: clamp(24px, 3.4vw, 34px); line-height: 1.1; font-weight: 600; }
 .doors span { color: var(--quiet); }
 .doors a:hover { color: inherit; }
 .doors a:focus-visible img { transform: translateY(-4px); }
@@ -55,6 +100,88 @@ main:not(:has(> section)) + footer { margin-top: 72px; }
   .doors:has(a:hover) a:not(:hover) { opacity: .4; }
 }
 @media (prefers-reduced-motion: reduce) { .doors a, .doors img { transition: none; } }
+
+/* Prelims: a wall of sticky notes, in one section for each of the exam's categories, each category on its own colour of paper.
+   A card has the question above a line and the answer under it, in red pen */
+.flags[hidden], .topic[hidden], .board [hidden] { display: none !important; }
+/* page flags at the top, one for each section in the colour of its notes; the chosen one is pulled out further */
+section .flags { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px 18px; }
+section .flags li { margin: 0; }
+.flags button { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: calc(100% - 12px); height: 100%; min-height: 34px; padding: 6px 12px; border: 0; border-radius: 0 3px 3px 0; background: linear-gradient(90deg, rgb(0 0 0 / .07), transparent 16px), var(--paper); color: #24262c; font: inherit; font-size: 13.5px; line-height: 1.3; text-align: left; box-shadow: 0 4px 5px -3px rgb(0 0 0 / .26); cursor: pointer; transition: width .25s ease, opacity .25s ease; }
+.flags small { flex: none; font-size: 12px; color: #55585f; }
+.flags .bare span { color: #5b5e66; }
+.flags button[aria-pressed=true] { width: 100%; font-weight: 600; }
+.flags:has([aria-pressed=true]) button[aria-pressed=false] { opacity: .65; }
+.flags button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+@media (hover: hover) { .flags button:hover { width: 100%; opacity: 1 !important; } }
+.topic h2 { padding-right: 16px; }
+/* lettered in Dawn's own handwriting: a font drawn from photos of the paper notes */
+@font-face { font-family: "Sticky Note Hand"; src: url(fonts/sticky-note-hand.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Sticky Note Hand"; font-weight: 700; src: url(fonts/sticky-note-hand-bold.woff2) format("woff2"); font-display: swap; }
+.board { --hand: "Sticky Note Hand", "Segoe Print", "Bradley Hand", cursive; --pen: #1c2340; --red: #b0281f; }
+.board u { text-decoration: underline double 1px; text-underline-offset: 3px; text-decoration-skip-ink: none; }
+.board mark { display: inline-block; padding: 1px 7px 0; border: 1.3px solid currentColor; background: none; color: inherit; }
+section .board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+section .board li + li { margin-top: 0; }
+.topic:nth-of-type(5n + 2), .flags li:nth-child(5n + 1) { --paper: #f4ecc8; }
+.topic:nth-of-type(5n + 3), .flags li:nth-child(5n + 2) { --paper: #f2d9cf; }
+.topic:nth-of-type(5n + 4), .flags li:nth-child(5n + 3) { --paper: #d5e3d3; }
+.topic:nth-of-type(5n), .flags li:nth-child(5n + 4) { --paper: #d3e0ec; }
+.topic:nth-of-type(5n + 1), .flags li:nth-child(5n) { --paper: #e2d8ea; }
+/* square, or as tall as the longest card in its row, with a darker strip where the glue is */
+.board .single { position: relative; display: flex; flex-direction: column; min-height: 198px; padding: 18px 16px; background: linear-gradient(rgb(0 0 0 / .05), transparent 22px), var(--paper); color: var(--pen); font: 400 calc(21px * var(--size, 1))/1.24 var(--hand); box-shadow: 0 9px 11px -6px rgb(0 0 0 / .28); }
+section .board .single p { margin: 0; color: inherit; font-size: inherit; white-space: pre-line; overflow-wrap: break-word; }
+section .board .single .answer { margin-top: 10px; padding-top: 10px; border-top: 1px solid rgb(0 0 0 / .28); color: var(--red); transform-origin: 0 0; }
+.board .single a { margin-top: auto; padding-top: 8px; font-size: 11.5px; line-height: 1.4; color: #4b505b; }
+section .board .kind { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1px 8px; margin: 0 0 9px; rotate: none; font: 400 11.5px/1.3 "Schibsted Grotesk", sans-serif; color: #55585f; }
+/* as on the paper notes, no two are written quite alike: the size, the slope, the spacing and the pen change from note to note.
+   The font does the same within a note, with several ways of writing each letter */
+.board li:nth-child(5n + 2) { --size: 1.09; letter-spacing: .01em; }
+.board li:nth-child(5n + 3) { --size: .95; letter-spacing: .025em; }
+.board li:nth-child(5n + 4) { --size: 1.04; letter-spacing: -.008em; }
+.board li:nth-child(5n) { --size: .98; word-spacing: .08em; }
+.board li:nth-child(4n + 2) { --pen: #1b3c86; }
+.board li:nth-child(4n + 3) { --pen: #17181b; -webkit-text-stroke: .35px; }
+.board li:nth-child(3n + 2) { --red: #1b3c86; }
+.board li:nth-child(4n + 2):nth-child(3n + 2) { --red: #b0281f; }
+.board li:nth-child(7n + 5) { --red: #8f3a0c; }
+.board li:nth-child(6n + 5) .answer, .board li:nth-child(7n + 2) .answer { font-size: 1.14em; -webkit-text-stroke: .3px; }
+.board li:nth-child(3n + 1) p { rotate: -.7deg; }
+.board li:nth-child(5n + 3) p { rotate: .6deg; }
+.board li:nth-child(4n + 1) .answer { rotate: -1deg; }
+.board li:nth-child(6n + 4) .answer { padding-left: 14px; }
+.kind { -webkit-text-stroke: 0; letter-spacing: 0; word-spacing: 0; }
+/* a concept: one wide note, left open, with a bar for when each stage comes */
+.board .concept { position: relative; grid-column: 1 / -1; padding: 18px 20px 20px; background: linear-gradient(rgb(0 0 0 / .05), transparent 22px), var(--paper); color: var(--pen); font: 400 calc(21px * var(--size, 1))/1.25 var(--hand); box-shadow: 0 9px 11px -6px rgb(0 0 0 / .28); }
+.board .concept h3 + dl { margin-top: 12px; }
+.board .concept h3 { margin: 0; font: 700 26px/1.2 var(--hand); color: inherit; }
+section .board .concept p { margin: 2px 0 12px; font-size: inherit; color: inherit; }
+.concept dl { margin: 0; }
+.concept dl div { display: grid; grid-template-columns: 244px minmax(0, 1fr); gap: 4px 24px; padding: 12px 0; border-top: 1px solid rgb(0 0 0 / .16); }
+.concept dt { display: flex; flex-wrap: wrap; justify-content: space-between; align-content: start; gap: 0 10px; }
+.concept dt > b { font-weight: 400; color: var(--red); }
+.concept dl.plain div { grid-template-columns: 210px minmax(0, 1fr); padding: 7px 0; }
+.concept dt span { color: inherit; }
+.concept dt i { flex: 0 0 100%; height: 5px; margin-top: 7px; background: linear-gradient(90deg, rgb(0 0 0 / .1) var(--from), #24262c var(--from) var(--to), rgb(0 0 0 / .1) var(--to)); }
+.concept dd { margin: 0; white-space: pre-line; }
+.concept a { display: inline-block; font-size: 11.5px; line-height: 1.4; color: #4b505b; }
+.kinds { margin-top: 30px; gap: 10px; }
+.kinds .tag { padding: 8px 20px; font-size: 17px; }
+.wide { margin-top: 24px; }
+section .board .kind.subjects { margin: auto 0 0; padding-top: 12px; }
+.parts { margin: 12px 0 0; padding-right: 20px; }
+@media (max-width: 600px) { .parts { margin: 10px 0 4px; } }
+:is(.kinds, .wide, .parts)[hidden], .parts [hidden] { display: none; }
+@media (max-width: 900px) and (min-width: 601px) { section .board { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } .board .single { min-height: 200px; } }
+@media (max-width: 760px) { .concept dl div { grid-template-columns: minmax(0, 1fr); gap: 8px; } }
+@media (max-width: 600px) {
+  section .flags { gap: 7px 8px; }
+  .flags button { width: calc(100% - 6px); padding: 6px 9px; font-size: 12.5px; gap: 6px; }
+  section .board { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .board .single { min-height: 164px; padding: 14px 12px; font-size: calc(18.5px * var(--size, 1)); line-height: 1.2; }
+  .board .concept { padding: 16px 16px 18px; }
+  .concept dl.plain div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}
 
 /* Section names sit in the margin, content beside them */
 section { display: grid; grid-template-columns: 200px 1fr; padding: 28px 0 72px; border-top: 1px solid var(--line); }
@@ -312,8 +439,9 @@ ul + h3, .music + h3, .stream + h3 { margin-top: 56px; }
 .note-link { padding: 0; border: 0; background: none; color: var(--quiet); font: 15px/1 var(--typed); cursor: pointer; }
 .note-link:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
 @media (hover: hover) { .note-link:hover { color: var(--ink); } }
+/* the whole sheet moves up the screen as it is read, torn side and all, and bends a little with each scroll (note.js) */
 .leaflet { width: min(880px, 90vw); rotate: -.7deg; filter: drop-shadow(0 16px 26px rgb(0 0 0 / .5)); animation: leaflet .4s cubic-bezier(.2, .8, .3, 1); }
-.ripped { max-height: calc(100dvh - 120px); overflow: auto; overscroll-behavior: contain; outline: none; background: var(--dotted) local, #fff; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='168'%3E%3Cpath d='M34 0L7 0L6.4 3L7.2 6L7.6 9L7.0 11.5L13.5 12.4A5.2 5.2 0 1 1 13.5 17.5L7.6 18.3L2.2 20L5.3 23L8.6 26L6.5 31L8.3 34L2.8 37L5.0 39.5L13.5 40.0A5.2 5.2 0 1 1 13.5 45.5L5.7 44.9L6.0 48L2.1 51L3.5 54L4.0 59L8.4 62L7.4 65L7.2 67.5L13.5 67.7A5.2 5.2 0 1 1 13.5 73.5L3.7 72.0L6.3 76L2.9 79L2.0 82L8.1 87L3.5 90L3.5 93L7.5 95.5L13.5 96.4A5.2 5.2 0 1 1 13.5 101.5L4.4 102.4L8.7 104L5.8 107L6.7 110L3.4 115L8.6 118L6.8 121L7.6 123.5L13.5 124.4A5.2 5.2 0 1 1 13.5 129.5L4.5 130.4L4.5 132L3.2 135L3.0 138L2.5 143L4.1 146L6.2 149L6.7 151.5L13.5 151.6A5.2 5.2 0 1 1 13.5 157.5L4.7 155.5L4.2 160L7.7 163L5.4 166L7 168L34 168z'/%3E%3C/svg%3E") 0 0 / 34px 168px repeat-y, linear-gradient(#000 0 0) 33px 0 / 100% 100% no-repeat; }
+.ripped { max-height: calc(100dvh - 120px); overflow: auto; overscroll-behavior: contain; outline: none; background: var(--dotted) local, linear-gradient(100deg, rgb(150 105 45 / .13), transparent 16% 86%, rgb(150 105 45 / .11)), #f3e8cb; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='168'%3E%3Cpath d='M34 0L7 0L6.4 3L7.2 6L7.6 9L7.0 11.5L13.5 12.4A5.2 5.2 0 1 1 13.5 17.5L7.6 18.3L2.2 20L5.3 23L8.6 26L6.5 31L8.3 34L2.8 37L5.0 39.5L13.5 40.0A5.2 5.2 0 1 1 13.5 45.5L5.7 44.9L6.0 48L2.1 51L3.5 54L4.0 59L8.4 62L7.4 65L7.2 67.5L13.5 67.7A5.2 5.2 0 1 1 13.5 73.5L3.7 72.0L6.3 76L2.9 79L2.0 82L8.1 87L3.5 90L3.5 93L7.5 95.5L13.5 96.4A5.2 5.2 0 1 1 13.5 101.5L4.4 102.4L8.7 104L5.8 107L6.7 110L3.4 115L8.6 118L6.8 121L7.6 123.5L13.5 124.4A5.2 5.2 0 1 1 13.5 129.5L4.5 130.4L4.5 132L3.2 135L3.0 138L2.5 143L4.1 146L6.2 149L6.7 151.5L13.5 151.6A5.2 5.2 0 1 1 13.5 157.5L4.7 155.5L4.2 160L7.7 163L5.4 166L7 168L34 168z'/%3E%3C/svg%3E") 0 0 / 34px 168px repeat-y, linear-gradient(#000 0 0) 33px 0 / 100% 100% no-repeat; }
 @keyframes leaflet { from { opacity: 0; translate: 0 70px; rotate: -7deg; } }
 .letter { padding: 24px clamp(20px, 6vw, 44px) 20px clamp(46px, 9vw, 70px); color: #15171c; font: 15px/1.5 var(--typed); }
 .letter p { margin: 0; white-space: pre-line; }
@@ -328,7 +456,7 @@ ul + h3, .music + h3, .stream + h3 { margin-top: 56px; }
 @media (min-width: 720px) { .letter svg { float: right; width: 240px; margin: -4px 0 0 24px; } }
 @media (prefers-reduced-motion: reduce) { .leaflet { animation: none; } }
 @media (max-width: 480px) { .letter { font-size: 14px; line-height: 1.6; } .note-link { font-size: 14px; } }
-@media (max-width: 540px) { .note-link { position: absolute; top: calc(100% + 14px); right: 0; } }   /* under the links, where there is no room beside them */
+@media (max-width: 700px) { .note-link { position: absolute; top: calc(100% + 14px); right: 0; } }   /* under the links, where there is no room beside them */
 
 /* The open book. The first page lies still on the right; the cover and three blank leaves turn over to the left, on their left edge */
 .opener { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgb(0 0 0 / .96); overflow: hidden; }
@@ -364,6 +492,9 @@ ul + h3, .music + h3, .stream + h3 { margin-top: 56px; }
 .loan .head span { color: #666b76; }
 .loan .note { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 0 14px 0 16px; }
 .loan .note div + div { padding-top: 14px; }
+.found-word b { font: 700 15px/var(--line) var(--typed); }
+.found-word em { margin-left: 8px; font: 12px/var(--line) var(--typed); color: #666b76; }
+.loan .found-word p { margin-top: 6px; }
 .loan p { margin: 0; font: 13px/var(--line) var(--typed); white-space: pre-line; }
 .tome .pocket { position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--page) * .2); display: flex; flex-direction: column; align-items: center; justify-content: center; filter: drop-shadow(0 -2px 3px rgb(0 0 0 / .2)); }
 .tome .pocket::before { content: ""; position: absolute; inset: 0; background: #e4e5e8; clip-path: polygon(0 0, 30% 0, 36% 20%, 64% 20%, 70% 0, 100% 0, 100% 100%, 0 100%); }
@@ -570,11 +701,16 @@ section .figures li + li { margin-top: 0; }
 .figures li:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
 .figures b { font-size: 19px; font-weight: 600; line-height: 1.25; }
 .figures span + span { margin-top: 4px; }
+.figures li[hidden] { display: none; }
+/* its tags, seen only with the words */
+section .figures p { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin-top: 8px; }
+.figures p i { padding: 2px 8px; border: 1px solid var(--line); border-radius: 999px; font-size: 12px; font-style: normal; line-height: 1.35; }
 @media (max-width: 700px) {
   .figures { gap: 16px 10px; }
   .figures .peek { max-height: 84px; }
   .figures div { font-size: 11.5px; line-height: 1.3; }
   .figures b { font-size: 13.5px; line-height: 1.2; }
+  .figures p i { padding: 1px 6px; font-size: 10.5px; }
 }
 @media (prefers-reduced-motion: reduce) { .figures :is(li, div) { transition: none; } .figures li :is(svg, path) { animation: none !important; } }
 
@@ -805,6 +941,62 @@ section .post li + li { margin-top: 0; }
 #chatting .chat time { flex: none; order: 0; margin: 2px 0 1px; }
 .hand, .label-back div { display: flex; flex-direction: column; }
 
+/* Vocabulary: a drawer from a library catalogue. The words stand in it from A to Z, with a tab at each new letter, and the card of the one pointed at is lifted out beside it */
+.drawer ~ h4 { margin-top: 44px; }
+#vocabulary h4[hidden] + .drawer, .words > [hidden], .words i[hidden] { display: none; }
+#vocabulary h4[hidden] ~ h4 { margin-top: 0; }
+#vocabulary h4 + .drawer { margin-top: 18px; }
+.drawer { position: relative; display: grid; grid-template-columns: 250px; min-height: calc(var(--tall, 212px) + 50px); align-content: end; padding-top: 22px; }
+/* the edges of more cards, behind the first */
+.drawer::before { content: ""; position: absolute; z-index: -1; left: 20px; width: 210px; height: 30px; bottom: calc(100% - 52px); background: repeating-linear-gradient(var(--line) 0 1px, transparent 1px 6px); }
+.drawer:has(.words) { align-content: start; }
+.words { max-height: 346px; margin: 0; padding: 14px 8px 0 !important; overflow: auto; scrollbar-width: none; }
+section .words > li + li { margin-top: 0; }
+.words > li > button { position: relative; display: block; width: 100%; height: 38px; padding: 0 14px; border: 1px solid #b9bdc7; border-bottom: 0; border-radius: 3px 3px 0 0; background: #fff; color: #15171c; font: 14px/36px var(--typed); text-align: left; cursor: pointer; }
+.words > li > button i { position: absolute; right: 14px; bottom: 100%; width: 34px; height: 15px; border: 1px solid #b9bdc7; border-bottom: 0; border-radius: 4px 4px 0 0; background: #fff; font: 700 11px/15px var(--typed); text-align: center; }
+.words > li > .long { font-size: 11.5px; letter-spacing: -.02em; }
+.words > .on > button { font-weight: 700; }
+.words > li > button:focus-visible { outline: 2px solid var(--link); outline-offset: -3px; }
+.pull { position: relative; display: grid; justify-items: center; gap: 9px; padding: 14px 0 16px; border: 1.5px solid var(--ink); border-radius: 3px; background: var(--bg); }
+.pull span { padding: 3px 18px; border: 1px solid var(--ink); font: 12px/1.4 var(--typed); }
+.pull i { width: 34px; height: 13px; border: 2px solid var(--ink); border-top: 0; border-radius: 0 0 17px 17px; }
+/* the card: plain, typed, with the hole for the drawer's rod at its foot */
+.entry { display: flex; visibility: hidden; position: absolute; top: 22px; left: 282px; right: 0; max-width: 340px; min-height: var(--tall, 212px); flex-direction: column; padding: 20px 22px 44px; border: 1px solid #b9bdc7; border-radius: 3px; background: radial-gradient(circle at 50% calc(100% - 20px), #c9ccd3 6px, transparent 6.7px), #fff; color: #15171c; box-shadow: 0 10px 26px rgb(0 0 0 / .12); font-family: var(--typed); rotate: 1.2deg; }
+.on .entry { visibility: visible; }
+.entry cite button { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.entry cite button:hover { color: #15171c; }
+.entry cite button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.entry b { font-size: 19px; line-height: 1.3; }
+.entry em { font-size: 13px; color: #666b76; }
+.entry .say { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; margin-top: 8px; font-size: 13px; line-height: 1.4; color: #15171c; text-decoration: none; }
+.entry .say svg { flex: none; width: 20px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.entry .say path:first-child { fill: currentColor; }
+.entry .say:hover span { text-decoration: underline; text-underline-offset: 3px; }
+.entry a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.entry small { font-size: 11px; line-height: 1.5; color: #4b505b; }
+.entry small a { color: inherit; }
+/* its forms, and the other word classes as boxes to tick */
+.entry dl { margin: 14px 0 0; border-top: 1px solid #d5d8de; font-size: 12.5px; line-height: 1.4; }
+.entry dl div { display: grid; grid-template-columns: 92px 1fr; padding: 4px 0; border-bottom: 1px solid #d5d8de; }
+.entry dt { color: #666b76; }
+.entry dd { margin: 0; }
+.entry .is, .entry .is dt { font-weight: 700; color: #15171c; }
+.entry ul { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; margin: 10px 0 16px; padding: 0; list-style: none; font-size: 12px; line-height: 1.4; color: #666b76; }
+section .entry li + li { margin: 0; }
+.entry li { display: flex; align-items: center; gap: 7px; margin: 0; }
+.entry li i { flex: none; width: 10px; height: 10px; border: 1px solid #666b76; }
+.entry .is i { border-color: #15171c; background: #15171c; box-shadow: inset 0 0 0 2px #fff; }
+.entry .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.entry p { margin: 12px 0 8px; font-size: 14.5px; line-height: 1.5; color: #15171c; }
+.entry cite { margin-top: auto; font-size: 12.5px; line-height: 1.4; font-style: normal; color: #4b505b; }
+/* on a phone the card stands above the drawer */
+@media (max-width: 760px) {
+  .drawer { grid-template-columns: minmax(0, 290px); padding-top: calc(var(--tall, 206px) + 56px); }
+  .drawer::before { bottom: auto; top: calc(var(--tall, 206px) + 44px); width: min(250px, 100% - 40px); }
+  .entry { top: 4px; left: 4px; right: auto; width: min(282px, 100%); min-height: var(--tall, 206px); }
+}
+@media (scripting: none) { .entry { visibility: visible; position: static; rotate: none; margin: 4px 0 14px; } .words { max-height: none; } }
+
 /* Skincare: each product in line. Pointed at, it is drawn again, then opens and is used once, quickly */
 .care { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(128px, 40%), 1fr)); gap: 32px 16px; }
 section .care li + li { margin-top: 0; }
@@ -949,9 +1141,10 @@ section .skills li + li { margin-top: 0; }
 .papers.skills .stacked :is(a, i) + :is(a, i) { margin-top: 10px; }
 /* a piece with no link reads like the linked ones, without the underline */
 .papers.skills .stacked i { display: block; font-size: 15px; font-style: normal; line-height: 1.6; color: var(--quiet); }
+.papers .doi { margin-top: 2px; overflow-wrap: anywhere; }
 .papers .note { margin-top: 18px; }
 .papers .note + .tags { margin-top: 16px; }
-.papers .note a { display: inline; margin: 0; padding: 0; border: 0; line-height: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.papers :is(.note, .doi) a { display: inline; margin: 0; padding: 0; border: 0; line-height: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .papers a:hover { color: var(--link); }
 
 /* Tags: under each article, and all of them in Find by tag below the heading. One look for every tag; the chosen one gets a dark outline */
@@ -964,9 +1157,10 @@ section .skills li + li { margin-top: 0; }
 section .find p { margin: 16px 0 8px; color: var(--quiet); font-size: 14px; }
 .find .all { padding: 0; border: 0; background: none; color: var(--ink); font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .find .all[hidden] { display: none; }
-:is(#publications, #skincare) > div:first-child { padding-right: 24px; }
-section .papers.found li { margin-top: 0; }
-section .papers.found li:not([hidden]) ~ li:not([hidden]) { margin-top: 36px; }
+:is(#publications, #presentations, #awards, #notable-figures, #skincare, #vocabulary) > div:first-child { padding-right: 24px; }
+section .papers.found li { margin-top: 0 !important; }
+section .papers.found li:not([hidden]) ~ li:not([hidden]) { margin-top: 36px !important; }
+.papers.found h3 { display: none; }   /* a group's name sits with its first item, which may be hidden */
 
 /* Posts */
 article { max-width: 640px; }
@@ -983,16 +1177,19 @@ article table { display: block; overflow-x: auto; }
 
 @media (max-width: 600px) {
   header { padding: 28px 0 64px; }
+  .menu { left: -12px; }
+  header .menu nav { gap: 0 24px; padding: 14px 12px 16px; font-size: 14px; }
   section { grid-template-columns: 1fr; gap: 12px; padding: 20px 0 48px; }
   .row li { width: 232px; min-height: 143px; font-size: 18px; }
   header { gap: 16px; }
-  header nav { top: -5px; gap: 18px; }
+  header nav { top: -5px; gap: 12px; font-size: 15px; }
   footer { column-gap: 16px; padding-top: 28px; }
   footer .name { font-size: 28px; }
-  footer div { top: -4px; gap: 14px; font-size: 15px; }
+  footer div { top: -4px; flex-wrap: wrap; gap: 4px 10px; padding-right: 32px; font-size: 14px; }   /* clear of the round buttons */
   .name { font-size: 32px; }
-  .doors { gap: 16px; }
-  .doors img { margin-bottom: 14px; }
+  .doors { grid-template-columns: 1fr; gap: 24px; }
+  .doors a { display: grid; grid-template-columns: 128px 1fr; grid-template-rows: auto 1fr; column-gap: 18px; text-align: left; }
+  .doors img { grid-row: 1 / 3; margin: 0; }
   .doors b { font-size: 22px; }
   .doors span { display: block; font-size: 14px; line-height: 1.45; }
   .intro { font-size: 24px; margin-bottom: 56px; }

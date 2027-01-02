@@ -1,45 +1,55 @@
 # Awards on the Professional page. The first two stay in view and the rest open with See more.
+# stage: what Dawn was at the time: NHS FY1, MRes or Medical student. It is the tag under the award, and in Find by tag.
 - title: GREATix Award
   kind: Staff recognition award
   from: "National Health Service (NHS), Ysbyty Gwynedd, Bangor, UK"
   date: July 2024
+  stage: NHS FY1
 
 - title: Chairperson of Student-Staff Council (SSC)
   kind: Leadership role
   from: "Newcastle upon Tyne, UK"
   date: September 2021
+  stage: MRes
 
 - title: Newcastle NIHR Biomedical Research Centre (BRC) Bursary
   kind: Bursary
   from: "National Institute for Health Research (NIHR) Newcastle Biomedical Research Centre, Newcastle upon Tyne, UK"
   date: September 2021
+  stage: MRes
 
 - title: "Graduate School Bursary – Intercalation 2021-22"
   kind: Bursary
   from: "School of Medical Education, Newcastle University, Newcastle upon Tyne, UK"
   date: September 2021
+  stage: MRes
 
 - title: "Asian Medical Students’ Association (AMSA) Anatomy Quiz Bee, 1st Runner-Up"
   kind: Quiz competition
   from: "AMSA and Newcastle University Medicine Malaysia (NUMED) Anatomy Working Group, virtual"
   date: April 2021
+  stage: Medical student
 
 - title: "3rd NUMED Anatomy Quiz Bee, 1st Runner-Up"
   kind: Quiz competition
   from: "NUMED Anatomy Working Group, Iskandar Puteri, Malaysia"
   date: March 2019
+  stage: Medical student
 
 - title: "NUMED Anatomy Model Competition, 2nd Runner-Up"
   kind: Model/poster competition
   from: "NUMED Anatomy Working Group, Iskandar Puteri, Malaysia"
   date: March 2019
+  stage: Medical student
 
 - title: "NUMED Infographic Poster Competition, 2nd Runner-Up"
   kind: Poster presentation
   from: "NUMED Anatomy Working Group, Iskandar Puteri, Malaysia"
   date: March 2019
+  stage: Medical student
 
 - title: "2nd NUMED Anatomy Quiz Bee, Champion"
   kind: Quiz competition
   from: "NUMED Anatomy Working Group, Iskandar Puteri, Malaysia"
   date: 2018
+  stage: Medical student
