@@ -1,7 +1,7 @@
-// Paper sways a little as it is scrolled, and comes to rest: the sticky notes and the word cards as the page goes by,
-// and an opened paper (the note, a reflection in a book, a ticket, a postcard...) as its words are scrolled. The paper stays in its place and only tilts
+// Paper sways a little as it is scrolled, and comes to rest: the word cards as the page goes by,
+// and an opened paper (the note, a reflection in a book, a ticket, a postcard...) as its words are scrolled. The paper stays in its place and only tilts. The flashcards are left still
 (function () {
-  var onPage = '.board > li, .on > .entry';
+  var onPage = '.on > .entry';
   var opened = '.leaflet, .loan, .ticket, .card, .label-back, .mail .back, .deck';
   var swaying = new Map();   // each paper that is moving: how far it is tilted, and how fast
   var seen = new Set();
@@ -12,7 +12,7 @@
   var watch = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) { seen[e.isIntersecting ? 'add' : 'delete'](e.target); });
   });
-  document.querySelectorAll('.board > li, .entry').forEach(function (paper, i) {
+  document.querySelectorAll('.entry').forEach(function (paper, i) {
     paper.lean = (i % 2 ? -1 : 1) * (1 + i % 3 * .2);   // neighbours do not move as one
     watch.observe(paper);
   });

@@ -348,6 +348,36 @@
       picture: married-life.webp
       pale: true
 
+- heading: K-Pop
+  tapes:
+    - title: Miracles in December (Korean)
+      artist: EXO
+      singer: "Baekhyun, Chen and D.O."
+      album: "Miracles in December"
+      released: December 2013
+      video: yVLxRXoLaas
+      chorus: 48-82
+      picture: miracles-in-december.webp
+
+    - title: Miracles in December (Chinese)
+      artist: EXO
+      singer: "Luhan, Baekhyun and Chen"
+      album: "Miracles in December"
+      released: December 2013
+      video: jZjoebuUM_w
+      chorus: 48-82
+      picture: miracles-in-december-chinese.webp
+      pale: true
+
+    - title: Soda Pop
+      artist: Saja Boys
+      singer: "Andrew Choi, Neckwav, Danny Chung, Kevin Woo and samUIL Lee"
+      album: "KPop Demon Hunters"
+      released: June 2025        # from KPop Demon Hunters
+      video: 9cZ7Nl3Ynxo
+      chorus: 60-86
+      picture: soda-pop.webp
+
 - heading: Mandopop
   tapes:
     - title: 你，好不好？

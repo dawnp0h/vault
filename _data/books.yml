@@ -356,6 +356,15 @@
         - date: "31 December 2026, 3:58 pm"
           text: "Ps BK lent me this book. It served as a great reminder to me, in learning to preach the gospel to myself every day."
 
+    - title: The Case for Christ
+      drawing: the-case-for-christ
+      subtitle: A Journalist's Personal Investigation of the Evidence for Jesus
+      author: Lee Strobel
+      year: 1998
+      height: 21.5      # Zondervan, 1998; size estimated
+      width: 14
+      thickness: 2.3
+
     - title: Mere Christianity
       drawing: mere-christianity
       author: C. S. Lewis
