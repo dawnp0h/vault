@@ -18,6 +18,15 @@
       width: 16.3
       thickness: 2.4
 
+    - title: This Is Going to Hurt
+      drawing: this-is-going-to-hurt
+      subtitle: Secret Diaries of a Junior Doctor
+      author: Adam Kay
+      year: 2017
+      height: 22.3      # Picador hardback, 2017
+      width: 14.3
+      thickness: 2.7
+
     - title: "Anne Frank: The Diary of a Young Girl"
       drawing: the-diary-of-a-young-girl
       author: Anne Frank
@@ -628,7 +637,6 @@
       height: 21
       width: 14
       thickness: 2
-      want: true
 
     - title: 2 Samuel
       number: 10
