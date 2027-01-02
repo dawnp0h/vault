@@ -378,6 +378,27 @@
       chorus: 60-86
       picture: soda-pop.webp
 
+    - title: Bad Girl Good Girl
+      artist: miss A
+      singer: "miss A"
+      album: "A Class"
+      released: July 2011        # first out in July 2010, on the single Bad But Good
+      video: 8TeeJvcBdLA
+      chorus: 66-95
+      picture: bad-girl-good-girl.webp
+      pale: true
+
+- heading: J-Pop
+  tapes:
+    - title: trust you
+      artist: Yuna Ito
+      singer: "Yuna Ito"
+      album: "Dream"
+      released: May 2009        # first out as a single in March 2009; an ending song of Mobile Suit Gundam 00
+      video: KBn0mNHeU-M
+      chorus: 78-115
+      picture: trust-you.webp
+
 - heading: Mandopop
   tapes:
     - title: 你，好不好？
