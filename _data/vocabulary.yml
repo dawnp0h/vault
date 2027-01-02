@@ -1,5 +1,6 @@
 # Words learned from books, one card each in the library drawer, shown from A to Z, with the phrases in a drawer of their own. The section, its drawing and its line in the menu appear once there is a word here.
-# word, kind, meaning and book are needed.
+# word, kind and meaning are needed. book: the book it is from, if it is from one
+# fact: a fun fact about the word, shown under it
 # kind: noun, verb, adjective, adverb, pronoun, preposition, conjunction or interjection. Two can stand together, as in [noun, verb]
 # british: how it is said in British English
 # dictionary and link: where the meaning and the pronunciation come from. Put the meaning in your own words (the card says "adapted from"), and a recording plays at the link
@@ -704,3 +705,41 @@
     adjective: pedantic
     adverb: pedantically
   book: The Screwtape Letters
+- word: opalite
+  kind: [noun]
+  british: ˈəʊ.pəl.aɪt
+  meaning: "A man-made glass or stone that looks like opal."
+  dictionary: Wiktionary
+  link: https://en.wiktionary.org/wiki/opalite
+  forms:
+    noun: opalite
+  fact: "“Opalite” is a song by Taylor Swift, from her album The Life of a Showgirl (2025)."
+- word: onyx
+  kind: [noun]
+  british: ˈɒnɪks
+  meaning: "A stone with layers of different colours, used for ornaments and jewellery. Also, a deep black."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/onyx
+  forms:
+    noun: onyx
+  fact: "Taylor Swift sings of an “onyx night” in “Opalite”, from her album The Life of a Showgirl (2025)."
+- word: revelry
+  kind: [noun]
+  british: ˈrevlri
+  meaning: "Loud, lively fun, often with plenty to eat and drink."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/revelry
+  forms:
+    noun: revelry
+    verb: revel
+  fact: "Taylor Swift sings this word in “But Daddy I Love Him”, from her album The Tortured Poets Department (2024)."
+- word: chivalry
+  kind: [noun]
+  british: ˈʃɪvəlri
+  meaning: "Polite, kind and honourable behaviour, especially by men towards women. In the Middle Ages, the code that a perfect knight lived by."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/chivalry
+  forms:
+    noun: chivalry
+    adjective: chivalrous
+    adverb: chivalrously

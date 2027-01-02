@@ -108,6 +108,7 @@
   // The book named on a word's card is a link: Books opens below Vocabulary, the page moves to the book, and the book opens
   document.querySelectorAll('.entry').forEach(function (entry) {
     var from = entry.querySelector('cite span');
+    if (!from) return;   // not from a book
     var li = [].filter.call(document.querySelectorAll('.shelf li'), function (li) { return name(li) === from.textContent.trim(); })[0];
     if (!li) return;
     var link = document.createElement('button');

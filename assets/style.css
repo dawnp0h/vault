@@ -1073,6 +1073,8 @@ section .words > li + li { margin-top: 0; }
 .entry dd { margin: 0; }
 .entry .is, .entry .is dt { font-weight: 700; color: #15171c; }
 .entry .class { margin: 10px 0 16px; font-size: 12.5px; font-weight: 700; }
+.entry .fact { margin: 12px 0 0; padding-top: 10px; border-top: 1px dashed #b9bdc7; font-size: 12px; line-height: 1.55; }
+.entry .fact b { font-size: inherit; line-height: inherit; }
 .entry .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .entry p { margin: 12px 0 8px; font-size: 14.5px; line-height: 1.5; color: #15171c; }
 .entry cite { margin-top: auto; font-size: 12.5px; line-height: 1.4; font-style: normal; color: #4b505b; }

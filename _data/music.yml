@@ -145,7 +145,57 @@
       picture: the-lion-king.webp
       pale: true
 
-- heading: Christian Music
+- heading: Christian Pop Music
+  tapes:
+    - title: O Come, All You Unfaithful
+      artist: Sovereign Grace Music
+      singer: "Lisa Clow"
+      album: "Heaven Has Come"
+      released: October 2020
+      video: C-QHbpYjuIg
+      chorus: 43-67
+      picture: o-come-all-you-unfaithful.webp
+      pale: true
+
+    - title: He Will Be
+      artist: CityAlight
+      singer: "CityAlight"
+      album: "Hear the Hallelujahs Roar"
+      released: February 2025    # live, on Hear the Hallelujahs Roar
+      video: wRf25AoMxvY
+      chorus: 53-80
+      picture: he-will-be.webp
+
+    - title: Jerusalem
+      artist: CityAlight
+      singer: "CityAlight"
+      album: "Yours Alone"
+      released: April 2014
+      video: wX4ZCHRksBA
+      chorus: 212-246
+      picture: jerusalem.webp
+
+    - title: Undivided
+      artist: Emu Music
+      singer: "Emu Music"
+      album: "Undivided"
+      released: November 2010    # album Undivided; words and music by Rob Smith
+      video: SyZeOVJ5_Do   # the album recording, on Emu Music's channel
+      chorus: 75-112
+      picture: undivided.webp
+
+    - title: He Shall Reign Forevermore
+      artist: Chris Tomlin
+      singer: "Chris Tomlin"
+      album: "Adore"
+      released: October 2015     # the live album Adore: Christmas Songs of Worship; written by Matt Maher and Chris Tomlin
+      video: R-P8pUCV5MI
+      chorus: 39-72
+      picture: he-shall-reign.webp
+      pale: true
+
+# traditional hymns, and the modern ones and psalms from Getty Music
+- heading: Hymns
   tapes:
     - title: The Lord Is My Shepherd (Psalm 23)
       artist: Keith & Kristyn Getty
@@ -175,25 +225,6 @@
       chorus: 38-65
       picture: psalm-27.webp
 
-    - title: O Come, All You Unfaithful
-      artist: Sovereign Grace Music
-      singer: "Lisa Clow"
-      album: "Heaven Has Come"
-      released: October 2020
-      video: C-QHbpYjuIg
-      chorus: 43-67
-      picture: o-come-all-you-unfaithful.webp
-      pale: true
-
-    - title: He Will Be
-      artist: CityAlight
-      singer: "CityAlight"
-      album: "Hear the Hallelujahs Roar"
-      released: February 2025    # live, on Hear the Hallelujahs Roar
-      video: wRf25AoMxvY
-      chorus: 53-80
-      picture: he-will-be.webp
-
     - title: I Surrender All
       artist: Van DeVenter & Weeden
       released: 1896             # first printed in Gospel Songs of Grace and Glory; words by Judson W. Van DeVenter, music by Winfield S. Weeden
@@ -202,14 +233,6 @@
       picture: i-surrender-all.webp
       pale: true
 
-    - title: Jerusalem
-      artist: CityAlight
-      singer: "CityAlight"
-      album: "Yours Alone"
-      released: April 2014
-      video: wX4ZCHRksBA
-      chorus: 212-246
-      picture: jerusalem.webp
     - title: To God Be the Glory
       artist: Lou Fellingham
       album: "Ultimate Collection"
@@ -217,23 +240,6 @@
       video: -sKfhHsc7k4   # on Integrity Worship, her label
       chorus: 50-88
       picture: to-god-be-the-glory.webp
-      pale: true
-    - title: Undivided
-      artist: Emu Music
-      singer: "Emu Music"
-      album: "Undivided"
-      released: November 2010    # album Undivided; words and music by Rob Smith
-      video: SyZeOVJ5_Do   # the album recording, on Emu Music's channel
-      chorus: 75-112
-      picture: undivided.webp
-    - title: He Shall Reign Forevermore
-      artist: Chris Tomlin
-      singer: "Chris Tomlin"
-      album: "Adore"
-      released: October 2015     # the live album Adore: Christmas Songs of Worship; written by Matt Maher and Chris Tomlin
-      video: R-P8pUCV5MI
-      chorus: 39-72
-      picture: he-shall-reign.webp
       pale: true
 
 - heading: Pop Music
@@ -489,6 +495,15 @@
       chorus: 105-149
       picture: aoi-shiori.webp
       pale: true
+
+    - title: Reason
+      artist: Nami Tamaki
+      singer: "Nami Tamaki"
+      album: "Make Progress"
+      released: November 2004        # first out as a single; the first ending song of Mobile Suit Gundam SEED Destiny
+      video: mRM9pTiiHnY
+      chorus: 77-111
+      picture: reason.webp
 
 - heading: Mandopop
   tapes:
