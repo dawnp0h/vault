@@ -32,7 +32,7 @@ permalink: /professional/
 </div>
 </div>
 <div>
-<ul class="papers{% if site.data.publications.size > 1 %} folded{% endif %}" id="paper-list" data-shown="1">
+<ul class="papers{% if site.data.publications.size > 1 %} folded{% endif %}" id="paper-list" data-all='{{ site.data.publications.size }} publications' data-shown="1">
 {% for paper in site.data.publications %}
 <li{% if forloop.index > 1 %} inert{% endif %}><b>{{ paper.title | escape }}</b>
 <p>{{ paper.authors | escape | replace: "Dawn Celine Siaw Chern Poh", "<strong>Dawn Celine Siaw Chern Poh</strong>" }}</p>
@@ -42,7 +42,7 @@ permalink: /professional/
 <div class="tags">{% for tag in paper.tags %}<button class="tag" type="button" aria-pressed="false">{{ tag | escape }}</button>{% endfor %}</div></li>
 {% endfor %}
 </ul>
-{% if site.data.publications.size > 1 %}<button class="more" type="button" aria-expanded="false" aria-controls="paper-list">See more</button>
+{% if site.data.publications.size > 1 %}<button class="more" type="button" aria-expanded="false" aria-controls="paper-list">See all {{ site.data.publications.size }} publications</button>
 <noscript><style>#paper-list.folded li:nth-child(n) { display: block; max-height: none; opacity: 1; mask: none; } #publications .more { display: none; }</style></noscript>{% endif %}
 </div>
 </section>
@@ -52,14 +52,14 @@ permalink: /professional/
 <section id="presentations">
 <h2>Presentations</h2>
 <div>
-{% assign n = 0 %}<ul class="papers folded" id="talk-list" data-shown="2">
+{% assign n = 0 %}<ul class="papers folded" id="talk-list" data-all='{{ site.data.presentations | map: "items" | map: "title" | size }} presentations' data-shown="2">
 {% for group in site.data.presentations %}{% for talk in group.items %}{% assign n = n | plus: 1 %}
 <li{% if forloop.first %} class="first"{% endif %}{% if n > 2 %} inert{% endif %}>{% if forloop.first %}<h3>{{ group.group | escape }}</h3>{% endif %}<b>{{ talk.title | escape }}</b>
 <p>{{ talk.people | escape | replace: "Dawn Celine Siaw Chern Poh", "<strong>Dawn Celine Siaw Chern Poh</strong>" }}</p>
 <p>{{ talk.kind | escape }}. {% if talk.event %}<i>{{ talk.event | escape }}</i>, {% endif %}{{ talk.details | escape }}</p></li>
 {% endfor %}{% endfor %}
 </ul>
-<button class="more" type="button" aria-expanded="false" aria-controls="talk-list">See more</button>
+<button class="more" type="button" aria-expanded="false" aria-controls="talk-list">See all {{ site.data.presentations | map: "items" | map: "title" | size }} presentations</button>
 <noscript><style>#talk-list.folded li:nth-child(n) { display: block; max-height: none; opacity: 1; mask: none; } #presentations .more { display: none; }</style></noscript>
 </div>
 </section>
@@ -69,14 +69,14 @@ permalink: /professional/
 <section id="awards">
 <h2>Awards</h2>
 <div>
-<ul class="papers{% if site.data.awards.size > 2 %} folded{% endif %}" id="award-list" data-shown="2">
+<ul class="papers{% if site.data.awards.size > 2 %} folded{% endif %}" id="award-list" data-all='{{ site.data.awards.size }} awards' data-shown="2">
 {% for award in site.data.awards %}
 <li{% if forloop.index > 2 %} inert{% endif %}><b>{{ award.title | escape }}</b>
 <p>{{ award.kind | escape }}, {{ award.date | escape }}</p>
 <p>{{ award.from | escape }}</p></li>
 {% endfor %}
 </ul>
-{% if site.data.awards.size > 2 %}<button class="more" type="button" aria-expanded="false" aria-controls="award-list">See more</button>
+{% if site.data.awards.size > 2 %}<button class="more" type="button" aria-expanded="false" aria-controls="award-list">See all {{ site.data.awards.size }} awards</button>
 <noscript><style>.papers.folded li:nth-child(n) { display: block; max-height: none; opacity: 1; mask: none; } #awards .more { display: none; }</style></noscript>{% endif %}
 </div>
 </section>
@@ -86,7 +86,7 @@ permalink: /professional/
 <h2>Skills</h2>
 {% if site.data.skills.size > 0 %}
 <div>
-<ul class="papers skills" data-rows="1" data-least="2">
+<ul class="papers skills" data-all="{{ site.data.skills.size }} skills" data-rows="1" data-least="2">
 {% for skill in site.data.skills %}
 <li><b>{{ skill.title | escape }}</b>
 {% for group in skill.groups %}<p{% if group.stacked %} class="stacked"{% endif %}><span>{{ group.label | escape }}</span> {{ group.tools | escape }}{% for link in group.links %}{% if link.url %}{% assign start = link.url | slice: 0 %}<a href="{% if start == '/' %}{{ link.url | relative_url }}{% else %}{{ link.url | escape }}{% endif %}">{{ link.text | escape }}</a>{% else %}<i>{{ link.text | escape }}</i>{% endif %}{% unless forloop.last or group.stacked %}, {% endunless %}{% endfor %}</p>
@@ -103,7 +103,7 @@ permalink: /professional/
 <section id="notable-figures">
 <h2>Notable Figures</h2>
 <div>
-<ul class="figures" data-rows="1">
+<ul class="figures" data-all="{{ site.data.figures.size }} notable figures" data-rows="1">
 {% for person in site.data.figures %}
 <li tabindex="0">{% include figures/{{ person.drawing }}.html %}
 <div><b>{{ person.name | escape }}</b><span>{{ person.years | escape }}</span><span>{{ person.known | escape }}</span></div></li>

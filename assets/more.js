@@ -1,16 +1,16 @@
-// See more shows the whole list; See less folds it back. The list says how many stay in view with data-shown
-document.querySelectorAll('.more').forEach(function (more) {
+// See all shows the whole list; See less folds it back. data-all says what is in it, such as 12 snippets. The list says how many stay in view with data-shown
+document.querySelectorAll('.more[aria-controls]').forEach(function (more) {
   var list = document.getElementById(more.getAttribute('aria-controls'));
   more.addEventListener('click', function () {
     var folded = list.classList.toggle('folded');
     [].slice.call(list.children, Number(list.dataset.shown)).forEach(function (li) { li.inert = folded; });
-    more.textContent = folded ? 'See more' : 'See less';
+    more.textContent = folded ? 'See all ' + list.dataset.all : 'See less';
     more.setAttribute('aria-expanded', String(!folded));
     if (folded) more.scrollIntoView({ block: 'nearest' });
   });
 });
 
-// A list with data-rows folds by what fits on the screen: that many rows stay in view, the next one fades, the rest wait behind See more.
+// A list with data-rows folds by what fits on the screen: that many rows stay in view, the next one fades, the rest wait behind See all.
 // data-items names what the rows are made of when they stand in groups; a group's heading folds with its first row
 document.querySelectorAll('[data-rows]').forEach(function (list) {
   var items = [].slice.call(list.dataset.items ? list.querySelectorAll(list.dataset.items) : list.children);
@@ -42,7 +42,7 @@ document.querySelectorAll('[data-rows]').forEach(function (list) {
       g.classList.toggle('faint', first.contains('peek'));
     });
     more.hidden = rows.length <= shown || list.classList.contains('found');
-    more.textContent = folded ? 'See more' : 'See less';
+    more.textContent = folded ? 'See all ' + list.dataset.all : 'See less';
     more.setAttribute('aria-expanded', String(!folded));
   }
 
@@ -62,6 +62,18 @@ document.querySelectorAll('[data-rows]').forEach(function (list) {
   }).observe(list);
 });
 
+// A book near the right end of its shelf moves left as it is picked up, just far enough for its cover to stay in view
+document.querySelectorAll('.shelf li').forEach(function (book) {
+  var shelf = book.parentNode;
+  function room() {
+    var cover = book.querySelector('.cover').offsetWidth;
+    var right = book.getBoundingClientRect().left + book.offsetWidth * .75 + cover * .8 + 8;
+    shelf.style.setProperty('--s', Math.max(0, Math.round(right - shelf.getBoundingClientRect().right + 24)));
+  }
+  book.addEventListener('pointerenter', room);
+  book.addEventListener('focus', room);
+});
+
 // Under a row too long for the page, something shows how far along it you are. Under books it is a slim ruler: the line there
 // stands tall, and the ones beside it rise a little. Under cassettes it is a plain slim bar. Both can be dragged or clicked
 document.querySelectorAll('.shelf, .rack').forEach(function (shelf) {
@@ -72,7 +84,7 @@ document.querySelectorAll('.shelf, .rack').forEach(function (shelf) {
   ruler.setAttribute('aria-hidden', 'true');
   shelf.after(ruler);
 
-  // how far it scrolls
+  // how far it scrolls, measured to the last item where it stands, as books that move aside make the shelf seem longer
   function most() {
     var last = shelf.lastElementChild;
     return last.offsetLeft + last.offsetWidth - shelf.offsetLeft + parseFloat(getComputedStyle(shelf).paddingRight) - shelf.clientWidth;
@@ -111,7 +123,6 @@ document.querySelectorAll('.shelf, .rack').forEach(function (shelf) {
   ruler.addEventListener('pointermove', function (e) { if (ruler.hasPointerCapture(e.pointerId)) move(e); });
   ruler.addEventListener('lostpointercapture', function () { shelf.style.scrollSnapType = ''; });
   shelf.addEventListener('scroll', lay, { passive: true });
-  shelf.addEventListener('transitionend', lay);   // a book that opens makes the row longer
   new ResizeObserver(lay).observe(shelf);
   lay();
 });

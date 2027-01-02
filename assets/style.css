@@ -59,6 +59,7 @@ main:not(:has(> section)) + footer { margin-top: 72px; }
 /* Section names sit in the margin, content beside them */
 section { display: grid; grid-template-columns: 200px 1fr; padding: 28px 0 72px; border-top: 1px solid var(--line); }
 section h2, section p { margin: 0; font-size: 17px; }
+.n { font-weight: 400; color: var(--quiet); white-space: nowrap; }   /* how many there are, beside a title */
 section h2 small { display: block; margin-top: 2px; font-size: inherit; font-weight: 400; color: var(--quiet); }
 section ul { list-style: none; margin: 0; padding: 0; }
 section li + li { margin-top: 14px; }
@@ -71,14 +72,16 @@ section li + li { margin-top: 14px; }
 #contents { padding-bottom: 52px; }
 #contents ol { display: flex; list-style: none; margin: -8px 0 0 -7px; padding: 0; }
 #contents li { position: relative; flex: 1; margin: 0; transition: opacity .25s ease; }
-#contents button { display: block; width: 100%; padding: 8px 0 6px; border: 0; background: none; color: var(--ink); font: inherit; cursor: pointer; }
+#contents ol button { display: block; width: 100%; padding: 8px 0 6px; border: 0; background: none; color: var(--ink); font: inherit; cursor: pointer; }
 #contents svg { display: block; width: min(36px, 84%); height: auto; margin: 0 auto; fill: none; stroke: currentColor; stroke-width: 1.45; stroke-linecap: round; stroke-linejoin: round; }
 #contents .pip { stroke-width: 2.7; }
 #contents b { position: absolute; z-index: 1; top: 100%; left: 50%; translate: -50% 0; font: italic 600 19px/1.2 "Cormorant Garamond", serif; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .2s ease; }
-#contents button:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
+#contents ol button:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
 #contents li:last-child b { left: auto; right: 0; translate: none; }   /* its name is long, so it ends where the row does */
-#contents button:focus-visible b { opacity: 1; }
+#contents ol button:focus-visible b { opacity: 1; }
 #contents ol:has([aria-expanded=true]) li:not(:has([aria-expanded=true])) { opacity: .35; }
+#contents .all { margin-top: 44px; }
+@media (scripting: none) { #contents .all { display: none; } }
 @media (min-width: 720px) { #contents ol { margin: -8px -18px 0 -22px; } }
 @media (hover: hover) {
   #contents li:hover b { opacity: 1; }
@@ -86,7 +89,7 @@ section li + li { margin-top: 14px; }
   #contents li:hover:hover:hover:hover { opacity: 1; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  #contents button:is(:hover, :focus-visible) path:not(.pip) { stroke-dasharray: 1 1.1; animation: pen .45s calc(var(--i) * .12s) ease-out backwards; }
+  #contents ol button:is(:hover, :focus-visible) path:not(.pip) { stroke-dasharray: 1 1.1; animation: pen .45s calc(var(--i) * .12s) ease-out backwards; }
 }
 
 /* The small map beside an opened snippet picture */
@@ -144,7 +147,7 @@ section li + li { margin-top: 14px; }
 #snippets .folded li:nth-child(n+4) figure { aspect-ratio: 2; overflow: hidden; }
 #snippets .folded li:nth-child(n+7) { display: none; }
 /* the same quiet pill as on the Screen2Treat site, without its arrow */
-.more { display: block; margin: 20px auto 0; padding: 8px 18px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--ink); font: inherit; font-size: 14px; font-weight: 500; letter-spacing: .02em; line-height: 1.2; cursor: pointer; transition: border-color .2s ease; }
+.more { display: block; max-width: 100%; margin: 20px auto 0; padding: 8px 18px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--ink); font: inherit; font-size: 14px; font-weight: 500; letter-spacing: .02em; line-height: 1.2; cursor: pointer; transition: border-color .2s ease; }
 .more:is(:hover, :focus-visible) { border-color: var(--ink); }
 .more:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
 .more[hidden] { display: none; }
@@ -215,13 +218,15 @@ section li + li { margin-top: 14px; }
   #snippets figure { transform: none !important; }
 }
 
-/* Bookshelf: slim spines in a few soft colours, with only the title. --h and --w are the printed book's size in cm, drawn at 11px per cm */
+/* Bookshelf: slim spines in a few soft colours, with only the title, until one is picked up. --h and --w are the printed book's size in cm, drawn at 11px per cm */
 section h3 { margin: 0 0 14px; font-size: 17px; font-weight: 400; color: var(--quiet); }
 section h4 { margin: 0; font-size: 15px; font-weight: 400; }
+.ends { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-size: 15px; }   /* a shelf's name, and at the other end how many are still to read */
 .shelves .tier + .tier { margin-top: 40px; }
 ul + h3, .music + h3, .stream + h3 { margin-top: 56px; }
-/* each shelf is one row that scrolls sideways. The space above is for a book that rises, and its ribbon */
-.shelf { --cm: 11px; display: flex; align-items: flex-end; gap: 4px; padding: 30px 0 30px; overflow: auto hidden; scrollbar-width: none; background: linear-gradient(var(--line), var(--line)) 0 calc(100% - 29px) / 100% 1px no-repeat; }
+/* each shelf is one row that scrolls sideways. The space above leaves room for a book that is picked up, and the row reaches 24px past
+   the column for the same reason, showing only as wide as the column until then */
+.shelf { --cm: 11px; display: flex; align-items: flex-end; gap: 4px; margin: -24px -24px 0; padding: 62px 36px 33px; overflow: auto hidden; scroll-padding: 0 48px; scrollbar-width: none; clip-path: inset(0 24px); background: linear-gradient(var(--line), var(--line)) 50% calc(100% - 32px) / calc(100% - 48px) 1px no-repeat; }
 .shelf::-webkit-scrollbar { display: none; }
 /* a slim bar under a long row of cassettes: the light part is what is in view */
 .bar { position: relative; height: 24px; cursor: grab; touch-action: none; }
@@ -241,52 +246,67 @@ ul + h3, .music + h3, .stream + h3 { margin-top: 56px; }
 .ruler i.by1:nth-child(n) { height: 17px; opacity: 1; }
 .ruler i.here:nth-child(n) { width: 4px; height: 28px; margin: 0 -1.5px; background: var(--ink); opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .ruler i { transition: none; } }
-.shelf li { --thick: 24px; position: relative; flex: none; display: flex; width: var(--thick); height: calc(var(--h) * var(--cm)); margin: 0; color: #24262c; transition: width .45s cubic-bezier(.3, .7, .2, 1), translate .2s ease; }
+.shelf:has(li:is(:hover, :focus)) { clip-path: inset(0); }
+.shelf li { --thick: 24px; position: relative; flex: none; width: var(--thick); height: calc(var(--h) * var(--cm)); margin: 0; perspective: 1100px; cursor: grab; outline: none; }
 .shelf .long { --thick: 32px; }
-.pocket.long .spine { padding: 8px 0; font-size: 10.5px; }
+.long .pocket .spine { padding: 8px 0; font-size: 10.5px; }
 .tone0 { --c: #cfd8c9; }
 .tone1 { --c: #e8d3c5; }
 .tone2 { --c: #ccd7e0; }
 .tone3 { --c: #ece3cd; }
 .tone4 { --c: #dbd1de; }
-.spine { position: relative; flex: none; box-sizing: border-box; width: var(--thick); height: 100%; display: flex; align-items: center; gap: 8px; margin: 0; padding: 12px 0; border: 0; border-radius: 2px; background: var(--c); color: inherit; font: inherit; font-size: 11.5px; line-height: 1.15; text-align: left; writing-mode: vertical-rl; cursor: pointer; }
+/* Books not read yet stand at the end of their shelf, as outlines without a colour */
+.shelf .want { --c: #fff; }
+.book { position: absolute; inset: 0; pointer-events: none; transform-style: preserve-3d; transform-origin: 50% 100%; transition: transform .45s cubic-bezier(.2, .8, .3, 1); }
+.spine, .cover, .pages { position: absolute; box-sizing: border-box; background: var(--c); color: #24262c; border: 1px solid rgb(0 0 0 / .1); }
+.want :is(.spine, .cover) { background: var(--bg); border-color: var(--line); color: var(--quiet); }
+.want .cover { color: var(--ink); }
+.spine { inset: 0; display: flex; align-items: center; gap: 8px; padding: 12px 0; border-radius: 2px; font-size: 11.5px; line-height: 1.15; letter-spacing: .01em; writing-mode: vertical-rl; }
 .shelf b { font-weight: 600; }
-.spine b { font-weight: 400; letter-spacing: .01em; }
-.spine:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
+.spine b { font-weight: 400; }
 /* a book of the Bible has its place in it, 1 to 66, at the head of the spine and above the title on the cover */
 .number { font-style: normal; font-weight: 600; font-variant-numeric: tabular-nums; }
 .spine .number { flex: none; writing-mode: horizontal-tb; font-size: 10.5px; }
 .cover .number { margin-bottom: 3px; }
 .cover .number + b { font-size: 15.5px; }
-/* Books not read yet stand at the end of their shelf, as outlines without a colour */
-.want .spine { background: none; box-shadow: inset 0 0 0 1px var(--line); color: var(--quiet); }
-.shelf li:not(.want) + .want { margin-left: 28px; }
-:is(li:not(.want) + .want, .want:first-child)::before { content: "Want to read"; position: absolute; top: 100%; left: 0; padding-top: 7px; font-size: 13px; line-height: 1.4; white-space: nowrap; color: var(--quiet); }
-
-/* A book opens when its spine is clicked: its cover slides out beside the spine, in the same colour. books.js keeps one open at a time */
-.cover { position: absolute; top: 0; left: calc(var(--thick) - 2px); box-sizing: border-box; width: calc(var(--w) * var(--cm)); height: 100%; padding: 14px min(14px, calc(var(--w) * 1px)); display: flex; flex-direction: column; justify-content: space-between; border-left: 1px solid rgb(0 0 0 / .12); border-radius: 0 2px 2px 0; background: var(--c); font-size: min(17px, calc(var(--w) * 1.15px)); line-height: 1.15; clip-path: inset(0 100% 0 0); visibility: hidden; transition: clip-path .45s cubic-bezier(.3, .7, .2, 1), visibility 0s .45s; }
+.cover { top: 0; left: 100%; width: calc(var(--w) * var(--cm)); height: 100%; padding: 16px min(15px, calc(var(--w) * 1px)); display: flex; flex-direction: column; justify-content: space-between; font-size: min(18px, calc(var(--w) * 1.25px)); line-height: 1.15; transform-origin: 0 50%; transform: rotateY(90deg); }
 .cover span { font-size: 12px; }
 .cover small { display: block; margin-top: 5px; font-size: 12px; font-weight: 400; }
-.cover .read { align-self: flex-start; margin: 6px 0 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: 12px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-.cover .read:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
-.shelf .open { width: calc(var(--thick) + var(--w) * var(--cm) + 4px); }
-.open .cover { clip-path: inset(0); visibility: visible; transition-delay: 0s; }
-.open.want .spine { background: var(--c); box-shadow: none; color: inherit; }
-@media (hover: hover) { .shelf li:not(.open):hover { translate: 0 -6px; } }
-@media (prefers-reduced-motion: reduce) { .shelf li, .cover { transition: none; } }
+.pages { left: 0; bottom: 100%; width: 100%; height: calc(var(--w) * var(--cm)); background: repeating-linear-gradient(90deg, var(--bg) 0 2px, var(--line) 2px 3px); transform-origin: 50% 100%; transform: rotateX(90deg); }
+.shelf li:not(.want) + .want { margin-left: 28px; }
+.cover, .pages { visibility: hidden; transition: visibility 0s .45s; }
 
-/* The one-line drawing in the middle of a cover: one stroke, which draws itself when the book opens */
+/* Picking a book up: it lifts, comes forward and turns to show its cover; the books after it make room */
+.shelf li:is(:hover, :focus) { z-index: 1; }
+/* near the right end it moves left as it turns, so its cover stays on the page; --s, set by more.js, is how far */
+.shelf li:is(:hover, :focus) .book { transform: translate3d(calc(var(--s, 0) * -1px), -20px, 50px) rotateX(-7deg) rotateY(-42deg) rotateZ(-2deg); }
+.shelf li:is(:hover, :focus) :is(.cover, .pages) { visibility: visible; transition-delay: 0s; }
+.shelf li:is(:hover, :focus) ~ li .book { transform: translateX(calc(max(0px, var(--cm) * 10.5 - var(--s, 0) * 1px))); }
+.shelf:hover li:focus:not(:hover) .book { transform: none; }
+.shelf li:hover ~ li:focus:not(:hover) .book { transform: translateX(calc(max(0px, var(--cm) * 10.5 - var(--s, 0) * 1px))); }
+.shelf li:focus-visible .spine { outline: 2px solid var(--link); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .book { transition: none; } }
+
+/* A book with a note: it can be clicked open, from its spine or its cover */
+.shelf .noted { cursor: pointer; }
+.shelf .noted:is(:hover, :focus) .book { pointer-events: auto; }
+
+/* The one-line drawing in the middle of a cover: one stroke, which draws itself when the book is picked up */
 .drawn { flex: 1 1 0; min-height: 0; width: 100%; margin: 4px 0; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .drawn path { stroke-dasharray: 1 1.1; }
 /* a pocket book has no room between its words, so the drawing stands beside the author */
 .pocket .drawn { position: absolute; right: 8px; bottom: 12px; width: 40px; height: 40px; margin: 0; }
 .pocket .cover span { max-width: 56px; }
-.shelf .open .drawn path { animation: pen .9s .2s cubic-bezier(.45, 0, .3, 1) backwards; }
+.shelf li:is(:hover, :focus) .drawn path { animation: pen .9s .1s cubic-bezier(.45, 0, .3, 1) backwards; }
 @keyframes pen { from { stroke-dashoffset: 1.02; } }
 @media (prefers-reduced-motion: reduce) { .shelf li .drawn path { animation: none !important; } }
 
 /* One ribbon stands out of the top of the spine, with the number of reflections on it */
 .ribbon { position: absolute; bottom: calc(100% + 2px); left: 50%; box-sizing: border-box; min-width: 12px; height: 17px; padding: 5px 2px 0; writing-mode: horizontal-tb; background: var(--ink); color: var(--bg); font-size: 9px; font-style: normal; font-weight: 600; line-height: 1.1; text-align: center; clip-path: polygon(0 0, 50% 4px, 100% 0, 100% 100%, 0 100%); transform: translateX(-50%); }
+
+/* books that move aside for the one picked up may pass behind others, so their ribbons go until they are back */
+.ribbon { transition: opacity .2s ease; }
+.shelf li:is(:hover, :focus) ~ li .ribbon { opacity: 0; }
 
 /* The note from the author: a page torn out of a spiral notebook, with its ripped holes down the left */
 .note-link { padding: 0; border: 0; background: none; color: var(--quiet); font: 15px/1 var(--typed); cursor: pointer; }
@@ -295,7 +315,7 @@ ul + h3, .music + h3, .stream + h3 { margin-top: 56px; }
 .leaflet { width: min(880px, 90vw); rotate: -.7deg; filter: drop-shadow(0 16px 26px rgb(0 0 0 / .5)); animation: leaflet .4s cubic-bezier(.2, .8, .3, 1); }
 .ripped { max-height: calc(100dvh - 120px); overflow: auto; overscroll-behavior: contain; outline: none; background: var(--dotted) local, #fff; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='168'%3E%3Cpath d='M34 0L7 0L6.4 3L7.2 6L7.6 9L7.0 11.5L13.5 12.4A5.2 5.2 0 1 1 13.5 17.5L7.6 18.3L2.2 20L5.3 23L8.6 26L6.5 31L8.3 34L2.8 37L5.0 39.5L13.5 40.0A5.2 5.2 0 1 1 13.5 45.5L5.7 44.9L6.0 48L2.1 51L3.5 54L4.0 59L8.4 62L7.4 65L7.2 67.5L13.5 67.7A5.2 5.2 0 1 1 13.5 73.5L3.7 72.0L6.3 76L2.9 79L2.0 82L8.1 87L3.5 90L3.5 93L7.5 95.5L13.5 96.4A5.2 5.2 0 1 1 13.5 101.5L4.4 102.4L8.7 104L5.8 107L6.7 110L3.4 115L8.6 118L6.8 121L7.6 123.5L13.5 124.4A5.2 5.2 0 1 1 13.5 129.5L4.5 130.4L4.5 132L3.2 135L3.0 138L2.5 143L4.1 146L6.2 149L6.7 151.5L13.5 151.6A5.2 5.2 0 1 1 13.5 157.5L4.7 155.5L4.2 160L7.7 163L5.4 166L7 168L34 168z'/%3E%3C/svg%3E") 0 0 / 34px 168px repeat-y, linear-gradient(#000 0 0) 33px 0 / 100% 100% no-repeat; }
 @keyframes leaflet { from { opacity: 0; translate: 0 70px; rotate: -7deg; } }
-.letter { padding: 28px clamp(20px, 6vw, 44px) 24px clamp(46px, 9vw, 70px); color: #15171c; font: 15px/1.57 var(--typed); }
+.letter { padding: 24px clamp(20px, 6vw, 44px) 20px clamp(46px, 9vw, 70px); color: #15171c; font: 15px/1.57 var(--typed); }
 .letter p { margin: 0; white-space: pre-line; }
 .letter a { color: inherit; }
 .letter p + p { margin-top: 1.1em; }
@@ -308,6 +328,7 @@ ul + h3, .music + h3, .stream + h3 { margin-top: 56px; }
 @media (min-width: 720px) { .letter svg { float: right; width: 240px; margin: 0 0 14px 24px; } }
 @media (prefers-reduced-motion: reduce) { .leaflet { animation: none; } }
 @media (max-width: 480px) { .letter { font-size: 14px; line-height: 1.6; } .note-link { font-size: 14px; } }
+@media (max-width: 540px) { .note-link { position: absolute; top: calc(100% + 14px); right: 0; } }   /* under the links, where there is no room beside them */
 
 /* The open book. The first page lies still on the right; the cover and three blank leaves turn over to the left, on their left edge */
 .opener { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgb(0 0 0 / .96); overflow: hidden; }
@@ -879,9 +900,10 @@ section .care li + li { margin-top: 0; }
 @media (prefers-reduced-motion: reduce) { .care li { transition: none; } }
 
 /* Pointing at one book, cassette, tile, game or box dims the others in its section */
-.tablets li, .boxes li, .post li { transition: opacity .3s ease; }
+.spine, .tablets li, .boxes li, .post li { transition: opacity .3s ease; }
 .row li { transition: transform .25s ease, background-color .25s, color .25s, opacity .3s ease; }
 @media (hover: hover) {
+  #books:has(.shelf li:hover) .shelf li:not(:hover) .spine,
   .music:has(.rack li:hover) .rack li:not(:hover),
   .stream:has(.row li:hover) .row li:not(:hover),
   .figures:has(li:hover) li:not(:hover),
@@ -889,7 +911,7 @@ section .care li + li { margin-top: 0; }
   :is(.boxes, .posts, .cares):has(li:hover) li:not(:hover) { opacity: .25; }
 }
 .posts:has(li:focus-visible) li:not(:focus-visible, :hover) { opacity: .25; }
-@media (prefers-reduced-motion: reduce) { .row, .row li, .tablets li, .boxes li, .post li { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .spine, .row, .row li, .tablets li, .boxes li, .post li { transition: none; } }
 
 /* Projects with a preview picture */
 .projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 32px 24px; }

@@ -2,9 +2,9 @@
 # in_order: true on a shelf keeps the order written here instead.
 # subtitle: optional, shown only on the cover.
 # want: true marks a book you want to read. It moves to the right end of its shelf, as an outline. Remove the line once read.
-# drawing: the one-line drawing on the cover, a file in _includes/books. It draws itself when the book opens.
+# drawing: the one-line drawing on the cover, a file in _includes/books. It draws itself when the book is picked up.
 # notes: optional, a list of reflections, newest first, each with a date and text. The book gets a ribbon with their number,
-# and its cover has a link that opens them.
+# and opens to them when it is clicked.
 # year: when the first edition came out.
 # height and width: the first printed edition, in cm. thickness and short (a shorter author line) are kept but not shown.
 - heading: Non-Fiction
