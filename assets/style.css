@@ -104,17 +104,19 @@ header .menu nav { position: static; display: grid; grid-template-columns: auto 
 /* Prelims: a wall of sticky notes, in one section for each of the exam's categories, each category on its own colour of paper.
    A card has the question above a line and the answer under it, in red pen */
 .flags[hidden], .topic[hidden], .board [hidden] { display: none !important; }
-/* the sections at the top, like paints tried out on a palette: a thick stroke of oil paint for each, near the colour of its notes, with its name below. One with nothing in it yet is faint */
-section .flags { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 20px; }
+/* the sections at the top, like paints tried out on a palette: a thick stroke of oil paint for each, near the colour of its notes, with its name on it. One with nothing in it yet is faint */
+section .flags { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 12px; }
 section .flags li { margin: 0; }
-.flags button { display: flex; flex-direction: column; justify-content: flex-start; width: 100%; height: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: 12.5px; line-height: 1.35; text-align: left; cursor: pointer; transition: opacity .25s ease; }
-.flags i { display: block; width: 100%; max-width: 104px; aspect-ratio: 360 / 116; margin: 0 0 4px -3px; background: url(strokes.webp) calc(var(--x) * 100% / 3) calc(var(--y) * 100% / 3) / 400% 400%; }
-.flags small { margin-left: 2px; font-weight: 400; font-size: 11px; color: var(--quiet); }
-.flags .bare i { opacity: .32; }
-.flags .bare span { color: var(--quiet); }
-.flags button[aria-pressed=true] span { font-weight: 600; }
+.flags button { position: relative; display: flex; align-items: center; width: 100%; height: 100%; min-height: 62px; padding: 13px 24px 13px 26px; border: 0; background: none; color: #15171c; font: inherit; font-size: 13.5px; font-weight: 600; line-height: 1.25; text-align: left; cursor: pointer; transition: opacity .25s ease; }
+.flags i { position: absolute; inset: 0; background: url(strokes.webp) calc(var(--x) * 100% / 3) calc(var(--y) * 100% / 3) / 400% 400%; }
+.flags span { position: relative; }
+.flags small { margin-left: 2px; font-size: 11.5px; font-weight: 500; }
+.flags .bare { color: var(--quiet); color: color-mix(in srgb, var(--ink) 74%, transparent); font-weight: 500; }
+.flags .bare i { opacity: .27; }
+.flags button[aria-pressed=true] span { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+.flags button[aria-pressed=true] small { display: inline-block; }   /* not underlined */
 .flags:has([aria-pressed=true]) button[aria-pressed=false] { opacity: .4; }
-.flags button:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
+.flags button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 @media (hover: hover) { .flags:has(button:hover) button:not(:hover, [aria-pressed=true]) { opacity: .4; } .flags button:hover { opacity: 1 !important; } }
 .topic h2 { padding-right: 16px; }
 /* lettered in Dawn's own handwriting: a font drawn from photos of the paper notes */
@@ -205,8 +207,8 @@ section .board .kind.subjects { margin: auto 0 0; padding-top: 12px; }
 @media (max-width: 900px) and (min-width: 601px) { section .board { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } .board .single { min-height: 200px; } }
 @media (max-width: 760px) { .stages { grid-template-columns: minmax(0, 1fr); } .concept dl div { grid-template-columns: minmax(0, 1fr); gap: 8px; } }
 @media (max-width: 600px) {
-  section .flags { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 12px; }
-  .flags button { font-size: 12px; }
+  section .flags { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 8px; }
+  .flags button { min-height: 58px; padding: 13px 16px 13px 20px; font-size: 12.5px; }
   section .board { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   .board .single { min-height: 164px; padding: 14px 12px; font-size: calc(18.5px * var(--size, 1)); line-height: 1.2; }
   .board .concept { padding: 16px 16px 18px; }
