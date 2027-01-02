@@ -85,6 +85,9 @@
     - q: "Hyper<u>chylomicron</u>&shy;emia\nenzyme deficiency"
       tags: [Genetics, Metabolism, Pathology]
       a: "Lipoprotein lipase"
+    - q: "Rett syndrome\ngene"
+      tags: [Genetics, Pathology]
+      a: "MECP2"
     - q: "Receptor @ hepatocyte that binds HDL"
       tags: [Metabolism, Physiology]
       a: "SR-B1"

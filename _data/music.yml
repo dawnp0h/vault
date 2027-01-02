@@ -330,6 +330,24 @@
       picture: le-festin.webp
       pale: true
 
+    - title: Reflection
+      artist: Lea Salonga
+      singer: "Lea Salonga"
+      album: "Mulan"
+      released: June 1998        # the song in the film, by Matthew Wilder and David Zippel
+      video: GcC3rYEZv9o
+      chorus: 76-120
+      picture: reflection.webp
+
+    - title: Married Life
+      artist: Michael Giacchino
+      album: "Up"
+      released: May 2009
+      video: S1uWHjhluTI
+      chorus: 0-36               # no words: its main tune, which opens it
+      picture: married-life.webp
+      pale: true
+
 - heading: Mandopop
   tapes:
     - title: 你，好不好？
