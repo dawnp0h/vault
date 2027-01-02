@@ -39,5 +39,7 @@
 {% for contact in site.data.contact %}<a href="{{ contact.link | escape }}"{% unless contact.link contains 'mailto:' %} target="_blank" rel="noopener me"{% endunless %}>{{ contact.name | escape }}{% if contact.handle %} {{ contact.handle | escape }}{% endif %}</a>
 {% endfor %}</div>
 </footer>{% endif %}
-{% if page.url == '/personal/' %}{% include note.html %}{% endif %}</body>
+{% if page.url == '/personal/' %}{% include note.html %}{% endif %}
+<script src="{{ '/assets/sway.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+</body>
 </html>
