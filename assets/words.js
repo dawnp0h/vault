@@ -92,8 +92,8 @@ function look() {
   find.hidden = Boolean(typed);
   var said = quotes.filter(function (q) { return !(q.hidden = !holds(q, typed)); }).length;
   if (quotes.length) {
-    quotes[0].parentNode.hidden = !said;
-    quotes[0].parentNode.querySelector('.n').textContent = '(' + said + ')';
+    quotes[0].closest('.part').hidden = !said;
+    quotes[0].closest('.part').querySelector('.n').textContent = '(' + said + ')';
   }
   var count = sorts.reduce(function (sum, sort) { return sum + sort(chosen, typed); }, said);
   seek.querySelector('[role=status]').textContent = typed ? (count ? count + ' found' : 'Nothing found') : '';
