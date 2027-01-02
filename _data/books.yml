@@ -385,7 +385,6 @@
       height: 21        # NavPress paperback, 2009; width estimated
       width: 14
       thickness: 2
-      want: true
 
     - title: Why Is There Evil in the World (And So Much of It)?
       drawing: why-is-there-evil-in-the-world-and-so-much-of-it
@@ -467,7 +466,6 @@
       height: 19        # size of a small quarto of the time, estimated
       width: 14
       thickness: 3
-      want: true
 
 # Books of the Bible, in the order of the Protestant Bible: add each new one in its place.
 # They have no single author or first edition, so the part of the Bible stands in for the author and the sizes only set how they look.

@@ -84,7 +84,7 @@ permalink: /personal/
 <div class="ends"><h4>{{ shelf.heading | escape }} <span class="n">({{ read.size }})</span></h4>{% if want.size > 0 %}<span class="n">Want to read ({{ want.size }})</span>{% endif %}</div>
 <ul class="shelf">
 {% for book in books %}
-<li tabindex="0" class="tone{{ forloop.index0 | modulo: 5 }}{% if book.want %} want{% endif %}{% if book.notes %} noted{% endif %}{% if book.title.size > 32 %} long{% endif %}" style="--h:{{ book.height }};--w:{{ book.width }}">
+<li tabindex="0" class="tone{{ forloop.index0 | modulo: 5 }}{% if book.want %} want{% endif %}{% if book.notes %} noted{% endif %}{% if book.title.size > 30 %} long{% endif %}" style="--h:{{ book.height }};--w:{{ book.width }}">
 <div class="book{% if book.height < 15 %} pocket{% endif %}">
 <div class="spine" aria-hidden="true">{% if book.notes %}<i class="ribbon">{{ book.notes.size }}</i>{% endif %}{% if book.number %}<i class="number">{{ book.number }}</i>{% endif %}<b>{{ book.title | escape }}</b></div>
 <div class="cover">{% if book.number %}<i class="number">{{ book.number }}</i>{% endif %}<b>{{ book.title | escape }}{% if book.subtitle %}<small>{{ book.subtitle | escape }}</small>{% endif %}</b>{% if book.drawing %}{% include books/{{ book.drawing }}.html %}{% endif %}<span>{{ book.author | escape }}{% if book.year %}<br>{{ book.year }}{% endif %}</span></div>
