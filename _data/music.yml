@@ -320,6 +320,16 @@
       chorus: 80-112
       picture: perfect.webp
 
+    - title: Le Festin
+      artist: Camille
+      singer: "Camille"
+      album: "Ratatouille"
+      released: June 2007        # from Ratatouille, written by Michael Giacchino
+      video: G3lSONLLx70
+      chorus: 76-111
+      picture: le-festin.webp
+      pale: true
+
 - heading: Mandopop
   tapes:
     - title: 你，好不好？

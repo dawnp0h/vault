@@ -103,6 +103,15 @@
     - title: Ice Age
       year: 2002
       picture: ice-age.webp
+    - title: Moana
+      year: 2016
+      picture: moana.webp
+    - title: Tangled
+      year: 2010
+      picture: tangled.webp
+    - title: Ratatouille
+      year: 2007
+      picture: ratatouille.webp
 
 - heading: Film series
   items:

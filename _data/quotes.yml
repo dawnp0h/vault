@@ -1,0 +1,15 @@
+# Favourite quotes, the first part of Quotes, Vocabulary and Phrases, in the order they are shown
+# text and by are needed. source, year, link (where the source can be read), latin (the original words), earlier and about are not.
+- text: "I believe in Christianity as I believe that the sun has risen: not only because I see it, but because by it I see everything else."
+  by: C.S. Lewis
+  source: "“Is Theology Poetry?”, a paper read to the Oxford University Socratic Club on 6 November 1944, later printed in The Weight of Glory"
+- text: "Listen like you might be wrong."
+  by: Noah Eckstein
+  source: "“The Punchline”, Senior English Address, Harvard Commencement, 28 May 2026"
+  link: https://singjupost.com/noah-ecksteins-senior-english-address-harvard-commencement-2026-transcript/
+  recent: true        # puts "More recently" before the name
+  earlier: Adam Grant and Bob Sutton
+- text: "Rule your feelings, lest your feelings rule you."
+  by: Publilius Syrus
+  latin: "Animo imperato ne tibi animus imperet."
+  about: "It comes from his collection of moral maxims, the Sententiae, written in the first century BC. Publilius Syrus was a Roman mime performer and writer, and his short sayings were likely drawn from the moral lessons of his dramatic performances."

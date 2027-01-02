@@ -126,6 +126,12 @@
     - q: "Late separation (30 d) of umbilical cord"
       tags: [Immune Responses, Pathology]
       a: "Leukocyte adhesion deficiency (type 1)"
+    - q: "↓ neutrophils\npathogen: fungi"
+      tags: [Immune Responses, Pathology]
+      a: "Candida (systemic)\nAspergillus\nMucor"
+    - q: "IgA deficiency\nfalse test results"
+      tags: [Immune Responses, Pathology]
+      a: "Pregnancy test: false POSITIVE\nCeliac disease test: false NEGATIVE"
     - title: "SCID"
       tags: [Cellular Components, Immune Responses, Pathology]
       about: "3 types of defect"

@@ -6,7 +6,7 @@
     - { id: snippets, name: Snippets }
     - { id: filmography, name: Filmography, review: true }
     - { id: books, name: Books, review: true }
-    - { id: vocabulary, name: Vocabulary, review: true }   # left out while _data/vocabulary.yml has no words
+    - { id: vocabulary, name: "Quotes, Vocabulary and Phrases", review: true }   # left out while _data/vocabulary.yml has no words
     - { id: music, name: Music, review: true }
     - { id: board-games, name: Board Games, review: true }
     - { id: mobile-games, name: Mobile Games, review: true }
