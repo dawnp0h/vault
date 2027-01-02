@@ -743,3 +743,77 @@
     noun: chivalry
     adjective: chivalrous
     adverb: chivalrously
+- word: self-effacing
+  kind: [adjective]
+  british: ˌself ɪˈfeɪsɪŋ
+  meaning: "Modest, humble, or deflecting attention away from yourself."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/self-effacing
+  forms:
+    noun: self-effacement
+    adjective: self-effacing
+  fact: "Taylor Swift sings this word in “All Too Well (10 Minute Version)”, from her album Red (Taylor’s Version) (2021)."
+- word: sanctimoniously
+  kind: [adverb]
+  british: ˌsæŋktɪˈməʊniəsli
+  meaning: "In a way that shows you think you are better and more moral than other people."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/sanctimoniously
+  forms:
+    noun: sanctimoniousness
+    adjective: sanctimonious
+    adverb: sanctimoniously
+  fact: "Taylor Swift sings this word in “But Daddy I Love Him”, from her album The Tortured Poets Department (2024)."
+- word: propriety
+  kind: [noun]
+  british: prəˈpraɪəti
+  meaning: "Conformity to accepted social standards of behaviour or speech."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/propriety
+  forms:
+    noun: propriety
+  fact: "Taylor Swift sings this word in “Guilty as Sin?”, from her album The Tortured Poets Department (2024)."
+- word: illicit affairs
+  kind: [phrase]
+  key: illicit
+  british: ɪˈlɪsɪt
+  meaning: "Secret love affairs that the rules of society do not approve of."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/illicit
+  forms:
+    adjective: illicit
+    adverb: illicitly
+  fact: "“illicit affairs” is a song by Taylor Swift, from her album folklore (2020)."
+- word: fever dream
+  kind: [phrase]
+  key: fever
+  british: ˈfiːvə
+  meaning: "A vivid, strange dream that comes with a fever. Also, anything as strange and unreal as one."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/fever
+  forms:
+    noun: fever
+    adjective: feverish
+    adverb: feverishly
+  fact: "Taylor Swift and Phoebe Bridgers sing this phrase in “Nothing New”, from the album Red (Taylor’s Version) (2021)."
+- word: cut off my nose to spite my face
+  kind: [phrase]
+  key: spite
+  british: spaɪt
+  meaning: "To do something in anger to hurt someone else, and end up hurting myself."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/spite
+  forms:
+    noun: spite
+    verb: spite
+    adjective: spiteful
+    adverb: spitefully
+  fact: "Taylor Swift sings of this in “The Archer”, from her album Lover (2019)."
+- word: death by a thousand cuts
+  kind: [phrase]
+  key: thousand
+  british: ˈθaʊznd
+  meaning: "The slow end of something through many small hurts, none of them enough to end it alone."
+  dictionary: Oxford Learner’s Dictionaries
+  link: https://www.oxfordlearnersdictionaries.com/definition/english/thousand
+  fact: "“Death by a Thousand Cuts” is a song by Taylor Swift, from her album Lover (2019)."

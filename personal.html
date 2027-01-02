@@ -48,7 +48,7 @@ permalink: /personal/
 <h3>{{ group.heading | escape }} <span class="n">({{ group['items'].size }})</span></h3>
 <ul class="row">
 {% for item in group['items'] %}
-<li tabindex="0"{% if item.picture %} class="painted{% if item.notes %} noted{% endif %}"{% endif %}>{% if item.notes %}<i class="stub" aria-hidden="true">{{ item.notes.size }}</i>{% endif %}{% if item.picture %}<img src="{{ '/assets/films/' | append: item.picture | relative_url }}?v={{ site.time | date: '%s' }}" alt="" width="640" height="395" loading="lazy" data-film="{{ item.picture | remove: '.webp' }}">{% endif %}<b>{{ item.title | escape }}{% if item.original %} <small lang="zh">{{ item.original | escape }}</small>{% endif %}</b><time>{{ item.year }}</time>{% if item.notes %}<template>{% for note in item.notes %}<div><time>{% if forloop.length > 1 %}{{ forloop.index }}/{{ forloop.length }}<br>{% endif %}{{ note.date | escape }}</time><p>{{ note.text | escape }}</p></div>{% endfor %}</template>{% endif %}</li>
+<li tabindex="0"{% if item.picture %} class="painted{% if item.notes %} noted{% endif %}"{% endif %}>{% if item.notes %}<i class="stub" aria-hidden="true">{{ item.notes.size }}</i>{% endif %}{% if item.picture %}<img src="{{ '/assets/films/' | append: item.picture | relative_url }}?v={{ site.time | date: '%s' }}" alt="" width="640" height="395" loading="lazy" data-film="{{ item.picture | remove: '.webp' }}">{% endif %}<b>{{ item.title | escape }}{% if item.original %} <small lang="{{ item.lang | default: 'zh' }}">{{ item.original | escape }}</small>{% endif %}</b><time>{{ item.year }}</time>{% if item.notes %}<template>{% for note in item.notes %}<div><time>{% if forloop.length > 1 %}{{ forloop.index }}/{{ forloop.length }}<br>{% endif %}{{ note.date | escape }}</time><p>{{ note.text | escape }}</p></div>{% endfor %}</template>{% endif %}</li>
 {% endfor %}
 </ul>
 </div>
@@ -133,7 +133,7 @@ permalink: /personal/
 </div>
 <div class="drawer">
 <ul class="words">
-{% assign held = "" %}{% for card in cards %}{% assign letter = card.word | slice: 0 | upcase %}<li data-book="{{ card.book | escape }}"{% if forloop.first %} class="on"{% endif %}><button{% if card.word.size > 20 %} class="long"{% endif %} type="button" aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}"><i aria-hidden="true"{% if letter == held %} hidden{% endif %}>{{ letter | escape }}</i>{{ card.word | escape }}</button>
+{% assign held = "" %}{% for card in cards %}{% assign letter = card.word | slice: 0 | upcase %}<li data-book="{{ card.book | escape }}"{% if forloop.first %} class="on"{% endif %}><button{% if card.word.size > 20 %} class="long{% if card.word.size > 27 %} longer{% endif %}"{% endif %} type="button" aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}"><i aria-hidden="true"{% if letter == held %} hidden{% endif %}>{{ letter | escape }}</i>{{ card.word | escape }}</button>
 <div class="entry"><b>{{ card.word | escape }}</b><em>{{ card.kind | join: ", " | escape }}</em>
 {% if card.british %}<a class="say" href="{{ card.link | escape }}" target="_blank" rel="noopener" aria-label="Hear {{ card.word | escape }} in British English at {{ card.dictionary | escape }}"><svg viewBox="0 0 20 16" aria-hidden="true"><path d="M1 5.500v5h3.500L9 14.500v-13L4.500 5.500Z"/><path d="M12 5q2 3 0 6M15 2.500q4 5.500 0 11"/></svg><span>UK {% if card.key %}{{ card.key | escape }} {% endif %}/{{ card.british | escape }}/</span></a>{% endif %}
 <p>{{ card.meaning | escape }}</p>

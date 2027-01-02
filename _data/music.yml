@@ -318,6 +318,16 @@
       chorus: 64-80
       picture: look-what-you-made-me-do.webp
 
+    - title: illicit affairs
+      artist: Taylor Swift
+      singer: "Taylor Swift"
+      album: "folklore"
+      released: July 2020
+      video: MLV2SJKWk4M
+      chorus: 48-74
+      picture: illicit-affairs.webp
+      pale: true
+
     - title: I Like Me Better
       artist: Lauv
       singer: "Lauv"
@@ -326,7 +336,6 @@
       video: BcqxLCWn-CE
       chorus: 28-55
       picture: i-like-me-better.webp
-      pale: true
 
     - title: number one girl
       artist: Rosé
@@ -336,6 +345,7 @@
       video: pZ1NdE69VTs
       chorus: 42-71
       picture: number-one-girl.webp
+      pale: true
 
     - title: I Love You, I'm Sorry
       artist: Gracie Abrams
@@ -345,7 +355,6 @@
       video: uxjhN_Donfw
       chorus: 47-75
       picture: i-love-you-im-sorry.webp
-      pale: true
 
     - title: Golden
       artist: HUNTR/X
@@ -355,6 +364,7 @@
       video: yebNIHKAC4A
       chorus: 61-89
       picture: golden.webp
+      pale: true
 
     - title: Free
       artist: Rumi & Jinu
@@ -364,7 +374,6 @@
       video: fjOeJssZX_Q
       chorus: 63-92
       picture: free.webp
-      pale: true
 
     - title: Perfect
       artist: Ed Sheeran
@@ -374,6 +383,7 @@
       video: 2Vv-BfVoq4g
       chorus: 80-112
       picture: perfect.webp
+      pale: true
 
     - title: Le Festin
       artist: Camille
@@ -383,7 +393,6 @@
       video: G3lSONLLx70
       chorus: 76-111
       picture: le-festin.webp
-      pale: true
 
     - title: Reflection
       artist: Lea Salonga
@@ -393,6 +402,7 @@
       video: GcC3rYEZv9o
       chorus: 76-120
       picture: reflection.webp
+      pale: true
 
     - title: Married Life
       artist: Michael Giacchino
@@ -401,7 +411,6 @@
       video: S1uWHjhluTI
       chorus: 0-36               # no words: its main tune, which opens it
       picture: married-life.webp
-      pale: true
 
 - heading: K-Pop
   tapes:

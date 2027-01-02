@@ -1,6 +1,6 @@
 # Movies and shows under Reviews, one row of tiles per heading. Add an item under any heading, or a new heading.
 # picture: optional, an original painting in assets/films (never a still, a poster or the actors). The title and year show over it.
-# original: optional, its title in Chinese, shown smaller under the title.
+# original: optional, its title in Chinese, shown smaller under the title. For another language add lang, such as ko for Korean.
 # notes: optional, a list of reflections, newest first, each with a date and text. A black dot shows their number,
 # and a cinema ticket slides out with them printed on it when the painting is clicked. The item needs a picture.
 - heading: "Movies: Courage and survival"
@@ -79,6 +79,11 @@
     - title: Proxies
       year: 2026
       picture: proxies.webp
+    - title: Parasite
+      original: 기생충
+      lang: ko
+      year: 2019
+      picture: parasite.webp
 
 - heading: "Movies: Music and heroes"
   items:
@@ -143,7 +148,7 @@
       year: 2019
       picture: masterchef-junior.webp
 
-- heading: US dramas
+- heading: Western dramas
   items:
     - title: Adolescence
       year: 2025
