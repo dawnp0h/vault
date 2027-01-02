@@ -141,9 +141,12 @@
 
 - heading: TV shows
   items:
-    - title: Culinary Class Wars
+    - title: Culinary Class Wars, season 1
       year: 2024
       picture: culinary-class-wars.webp
+    - title: Culinary Class Wars, season 2
+      year: 2025
+      picture: culinary-class-wars-2.webp
     - title: MasterChef Junior (USA), season 7
       year: 2019
       picture: masterchef-junior.webp
